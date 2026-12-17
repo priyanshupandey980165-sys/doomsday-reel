@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Erbium × Doomsday — 20s Cinematic Promo Reel</title>
+  <title>Erbium × Doomsday — 25s High-Hook Promo Reel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@700;900&family=DM+Sans:wght@500;700;800&family=JetBrains+Mono:wght@600;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --doom-emerald: #10b981;
       --doom-bright: #4ade80;
-      --doom-dark: #03110b;
+      --doom-red: #ef4444;
       --erb-green: #5c8d6b;
       --erb-deep: #243a2c;
     }
@@ -38,7 +38,7 @@
       border-radius: 26px;
       overflow: hidden;
       background: #020805;
-      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.92), 0 0 0 1.5px rgba(74, 222, 128, 0.18);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.92), 0 0 0 1.5px rgba(74, 222, 128, 0.2);
       flex-shrink: 0;
     }
 
@@ -46,45 +46,27 @@
     body.clean-mode .controls { display: none !important; }
     body.clean-mode .stage-wrap { height: 100vh; border-radius: 0; box-shadow: none; }
 
-    /* Optional Uploaded Photo Backdrop Layer (Ken Burns Zoom) */
+    /* Optional Uploaded Photo Backdrop */
     .photo-bg {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      background-size: cover;
-      background-position: center;
-      opacity: 0;
-      transform: scale(1.02);
-      transition: opacity 0.45s ease;
-      filter: contrast(1.12) saturate(1.1) brightness(0.75);
+      position: absolute; inset: 0; z-index: 0;
+      background-size: cover; background-position: center;
+      opacity: 0; transform: scale(1.02);
+      transition: opacity 0.4s ease;
+      filter: contrast(1.14) saturate(1.12) brightness(0.72);
     }
-    .photo-bg.is-on {
-      opacity: 0.9;
-      animation: kenBurns 4.5s ease-out forwards;
-    }
-    @keyframes kenBurns {
-      from { transform: scale(1.02); }
-      to { transform: scale(1.14); }
-    }
+    .photo-bg.is-on { opacity: 0.9; animation: kenBurns 3.8s ease-out forwards; }
+    @keyframes kenBurns { from { transform: scale(1.02); } to { transform: scale(1.14); } }
 
     #fx-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 2;
-      pointer-events: none;
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: 2; pointer-events: none;
     }
 
-    /* Cinematic Black Bars */
+    /* Cinematic Letterbox Bars */
     .cinema-bar {
-      position: absolute;
-      left: 0; right: 0;
-      height: 7.2%;
-      background: #000;
-      z-index: 16;
-      pointer-events: none;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      position: absolute; left: 0; right: 0; height: 7%;
+      background: #000; z-index: 16; pointer-events: none;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .cinema-bar.top { top: 0; transform: translateY(-100%); }
     .cinema-bar.bot { bottom: 0; transform: translateY(100%); }
@@ -93,36 +75,25 @@
 
     .scanlines {
       position: absolute; inset: 0; z-index: 4; pointer-events: none;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(74, 222, 128, 0.025) 0px,
-        rgba(74, 222, 128, 0.025) 1px,
-        transparent 1px,
-        transparent 4px
-      );
-      opacity: 0.75;
-      transition: opacity 0.4s ease;
+      background: repeating-linear-gradient(to bottom, rgba(74, 222, 128, 0.028) 0px, rgba(74, 222, 128, 0.028) 1px, transparent 1px, transparent 4px);
+      opacity: 0.78; transition: opacity 0.35s ease;
     }
-
     .vignette {
       position: absolute; inset: 0; z-index: 5; pointer-events: none;
-      background: radial-gradient(circle at center, transparent 34%, rgba(0, 6, 3, 0.86) 100%);
-      transition: opacity 0.4s ease;
+      background: radial-gradient(circle at center, transparent 32%, rgba(0, 6, 3, 0.88) 100%);
+      transition: opacity 0.35s ease;
     }
-
     .stage-wrap.is-light .scanlines,
     .stage-wrap.is-light .vignette { opacity: 0; }
 
-    .flash-overlay {
-      position: absolute; inset: 0; z-index: 22; pointer-events: none;
-      background: #fff; opacity: 0;
-    }
-    .flash-overlay.pop { animation: flashPop 0.34s ease-out forwards; }
-    .flash-overlay.emerald { background: #4ade80; animation: flashPop 0.48s ease-out forwards; }
-    @keyframes flashPop { 0% { opacity: 0.86; } 100% { opacity: 0; } }
+    .flash-overlay { position: absolute; inset: 0; z-index: 22; pointer-events: none; background: #fff; opacity: 0; }
+    .flash-overlay.pop { animation: flashPop 0.32s ease-out forwards; }
+    .flash-overlay.emerald { background: #4ade80; animation: flashPop 0.44s ease-out forwards; }
+    .flash-overlay.red { background: #ef4444; animation: flashPop 0.4s ease-out forwards; }
+    @keyframes flashPop { 0% { opacity: 0.88; } 100% { opacity: 0; } }
 
-    .stage-wrap.shake-hard { animation: shakeHard 0.44s cubic-bezier(.36,.07,.19,.97) both; }
-    .stage-wrap.shake-soft { animation: shakeSoft 0.28s ease both; }
+    .stage-wrap.shake-hard { animation: shakeHard 0.42s cubic-bezier(.36,.07,.19,.97) both; }
+    .stage-wrap.shake-soft { animation: shakeSoft 0.25s ease both; }
     @keyframes shakeHard {
       10%, 90% { transform: translate3d(-5px, 3px, 0) scale(1.018); }
       20%, 80% { transform: translate3d(7px, -4px, 0) scale(1.024); }
@@ -136,9 +107,8 @@
     }
 
     .reel-progress {
-      position: absolute; top: 10px; left: 14px; right: 14px;
-      height: 3px; border-radius: 99px; background: rgba(255, 255, 255, 0.2);
-      z-index: 30; overflow: hidden;
+      position: absolute; top: 10px; left: 14px; right: 14px; height: 3px;
+      border-radius: 99px; background: rgba(255, 255, 255, 0.2); z-index: 30; overflow: hidden;
     }
     .reel-progress span { display: block; height: 100%; width: 0%; background: #4ade80; border-radius: 99px; }
     .stage-wrap.is-light .reel-progress { background: rgba(31, 46, 36, 0.14); }
@@ -148,14 +118,14 @@
     .scene {
       position: absolute; inset: 0; z-index: 10;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 36px 22px; text-align: center;
-      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+      padding: 36px 20px; text-align: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
     }
     .scene.active { opacity: 1; pointer-events: auto; }
 
     /* IDLE */
     #scene-idle {
-      background: radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.22), rgba(2, 8, 5, 0.94));
+      background: radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.24), rgba(2, 8, 5, 0.95));
       gap: 14px;
     }
     .idle-badge {
@@ -178,215 +148,301 @@
     }
     .idle-play-btn:hover { transform: scale(1.05); }
 
-    /* ===== SCENE 1 (0s - 4.0s): EMERALD GOTHIC PORTAL + 12.18.26 ===== */
-    #scene-portal { justify-content: center; gap: 18px; }
+    /* ===== SCENE 1 (0s - 2.3s): 0-SECOND INSTANT HOOK ===== */
+    #scene-hook { gap: 14px; }
+    .hook-alert {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 4px;
+      background: rgba(239, 68, 68, 0.92); color: #fff;
+      font-family: "JetBrains Mono", monospace; font-size: 0.74rem; font-weight: 800;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      box-shadow: 0 0 28px rgba(239, 68, 68, 0.85);
+      animation: blinkFast 0.36s steps(2) infinite;
+    }
+    @keyframes blinkFast { 50% { opacity: 0.45; } }
+    .hook-headline {
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 4.1rem; line-height: 0.92; letter-spacing: 0.03em; text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 0 34px rgba(239, 68, 68, 0.75), 0 8px 28px rgba(0, 0, 0, 0.95);
+      animation: slamIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .hook-headline span { color: #4ade80; text-shadow: 0 0 32px rgba(74, 222, 128, 0.8); }
+    .hook-sub {
+      font-family: "JetBrains Mono", monospace; font-size: 0.78rem;
+      letter-spacing: 0.24em; color: #fca5a5; text-transform: uppercase;
+      animation: fadeSlow 0.4s 0.2s ease both;
+    }
+
+    /* ===== SCENE 2 (2.3s - 5.2s): EMERALD GOTHIC PORTAL ===== */
+    #scene-portal { gap: 16px; }
     .portal-emblem {
-      width: 245px; height: 245px; position: relative;
-      display: grid; place-items: center;
-      filter: drop-shadow(0 0 36px rgba(34, 197, 94, 0.55));
-      animation: portalReveal 4s ease-out forwards;
+      width: 238px; height: 238px; position: relative; display: grid; place-items: center;
+      filter: drop-shadow(0 0 36px rgba(34, 197, 94, 0.6));
+      animation: portalReveal 3s ease-out forwards;
     }
-    .portal-emblem.hide-svg { opacity: 0.22; }
+    .portal-emblem.hide-svg { opacity: 0.2; }
     .portal-emblem svg { width: 100%; height: 100%; display: block; }
-    .portal-ring-spin {
-      transform-origin: 200px 200px;
-      animation: slowSpin 18s linear infinite;
-    }
+    .portal-ring-spin { transform-origin: 200px 200px; animation: slowSpin 14s linear infinite; }
     .portal-date {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.92rem;
-      font-weight: 800;
-      letter-spacing: 0.42em;
-      text-indent: 0.42em;
-      color: #bbf7d0;
-      text-shadow: 0 0 18px rgba(74, 222, 128, 0.95), 0 0 36px rgba(16, 185, 129, 0.7);
-      animation: fadeSlow 1.6s 0.4s ease both;
+      font-family: "JetBrains Mono", monospace; font-size: 0.9rem; font-weight: 800;
+      letter-spacing: 0.42em; text-indent: 0.42em; color: #bbf7d0;
+      text-shadow: 0 0 18px rgba(74, 222, 128, 0.95);
+      animation: fadeSlow 0.7s 0.2s ease both;
     }
     .portal-kicker {
-      font-family: "Cinzel", serif;
-      font-size: 0.84rem;
-      font-weight: 700;
-      letter-spacing: 0.28em;
-      color: rgba(187, 247, 208, 0.78);
-      text-transform: uppercase;
-      animation: fadeSlow 1.4s 0.9s ease both;
+      font-family: "Cinzel", serif; font-size: 1.2rem; font-weight: 900;
+      letter-spacing: 0.14em; color: #ffffff; text-transform: uppercase;
+      text-shadow: 0 0 22px rgba(16, 185, 129, 0.85);
+      animation: fadeSlow 0.7s 0.45s ease both;
     }
-    @keyframes portalReveal {
-      from { transform: scale(0.84); opacity: 0; }
-      to { transform: scale(1.06); opacity: 1; }
-    }
+    @keyframes portalReveal { from { transform: scale(0.84); opacity: 0; } to { transform: scale(1.06); opacity: 1; } }
     @keyframes slowSpin { to { transform: rotate(360deg); } }
     @keyframes fadeSlow { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* ===== SCENE 2 (4.0s - 8.0s): HOODED IRON MASK IN EMERALD MIST ===== */
-    #scene-mask { justify-content: space-between; padding: 12% 20px 13%; }
+    /* ===== SCENE 3 (5.2s - 8.2s): HOODED IRON MASK + CHAOS TICKER ===== */
+    #scene-mask { justify-content: space-between; padding: 11.5% 18px 12.5%; }
+    .chaos-strip {
+      width: 100%; display: flex; justify-content: space-between; gap: 6px;
+      font-family: "JetBrains Mono", monospace; font-size: 0.64rem; font-weight: 800;
+      letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .chaos-pill {
+      padding: 4px 8px; border-radius: 4px;
+      border: 1px solid rgba(239, 68, 68, 0.55); background: rgba(127, 29, 29, 0.45); color: #fca5a5;
+    }
+    .chaos-pill.green {
+      border-color: rgba(74, 222, 128, 0.5); background: rgba(6, 78, 59, 0.55); color: #86efac;
+    }
     .mask-wrap {
-      width: 278px; height: 295px; margin: auto 0;
-      position: relative; display: grid; place-items: center;
-      filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 34px rgba(16, 185, 129, 0.42));
-      animation: maskEmerge 4s ease-out forwards;
+      width: 266px; height: 282px; margin: auto 0; position: relative; display: grid; place-items: center;
+      filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.94)) drop-shadow(0 0 34px rgba(16, 185, 129, 0.45));
+      animation: maskEmerge 3.2s ease-out forwards;
     }
     .mask-wrap.hide-svg { opacity: 0; }
     .mask-wrap svg { width: 100%; height: 100%; display: block; }
-    .doom-eye {
-      fill: #020a06;
-      transition: fill 0.25s ease, filter 0.25s ease;
-    }
+    .doom-eye { fill: #020a06; transition: fill 0.2s ease, filter 0.2s ease; }
     .mask-wrap.eyes-lit .doom-eye {
       fill: #86efac;
-      filter: drop-shadow(0 0 12px #4ade80) drop-shadow(0 0 24px #22c55e);
+      filter: drop-shadow(0 0 12px #4ade80) drop-shadow(0 0 26px #22c55e);
     }
-    @keyframes maskEmerge {
-      from { transform: scale(0.9) translateY(14px); opacity: 0; }
-      to { transform: scale(1.05) translateY(0); opacity: 1; }
-    }
-    .mask-top-tag {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.26em;
-      color: #86efac; text-transform: uppercase;
-      padding: 5px 12px; border-radius: 4px;
-      border: 1px solid rgba(74, 222, 128, 0.45);
-      background: rgba(3, 24, 14, 0.72);
-    }
+    @keyframes maskEmerge { from { transform: scale(0.9) translateY(14px); opacity: 0; } to { transform: scale(1.06) translateY(0); opacity: 1; } }
     .mask-caption {
-      font-family: "Cinzel", serif;
-      font-size: 1.7rem; font-weight: 900; letter-spacing: 0.1em;
+      font-family: "Cinzel", serif; font-size: 1.65rem; font-weight: 900; letter-spacing: 0.1em;
       line-height: 1.1; text-transform: uppercase;
       background: linear-gradient(180deg, #ffffff 0%, #86efac 70%, #15803d 100%);
       -webkit-background-clip: text; color: transparent;
       filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.95));
-      animation: fadeSlow 0.8s 0.2s ease both;
     }
 
-    /* ===== SCENE 3 (8.0s - 11.4s): DOOMSDAY IS HERE + COUNTDOWN ===== */
+    /* ===== SCENE 4 (8.2s - 10.4s): FAST DOOMSDAY COUNTDOWN ===== */
     .doom-metal-sub {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.34em;
-      color: #86efac; margin-bottom: 10px;
+      font-family: "JetBrains Mono", monospace; font-size: 0.78rem; font-weight: 800;
+      letter-spacing: 0.34em; color: #86efac; margin-bottom: 8px;
       text-shadow: 0 0 16px rgba(34, 197, 94, 0.8);
     }
     .glitch-title {
-      position: relative;
-      font-family: "Anton", Impact, sans-serif;
-      font-size: 4.35rem; line-height: 0.92; letter-spacing: 0.04em; text-transform: uppercase;
+      position: relative; font-family: "Anton", Impact, sans-serif;
+      font-size: 4.3rem; line-height: 0.92; letter-spacing: 0.04em; text-transform: uppercase;
       background: linear-gradient(180deg, #f0fdf4 0%, #86efac 48%, #166534 100%);
       -webkit-background-clip: text; color: transparent;
       filter: drop-shadow(0 0 28px rgba(34, 197, 94, 0.65)) drop-shadow(0 10px 24px rgba(0, 0, 0, 0.95));
-      animation: slamIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: slamIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .glitch-title::before, .glitch-title::after {
       content: attr(data-text); position: absolute; inset: 0; pointer-events: none;
       -webkit-background-clip: initial; background: none;
     }
-    .glitch-title::before { color: rgba(74, 222, 128, 0.78); clip-path: inset(12% 0 58% 0); animation: glitchL 0.2s infinite alternate-reverse; }
-    .glitch-title::after { color: rgba(16, 185, 129, 0.75); clip-path: inset(60% 0 10% 0); animation: glitchR 0.18s infinite alternate; }
-    @keyframes slamIn { 0% { transform: scale(2.1); opacity: 0; filter: blur(8px); } 100% { transform: scale(1); opacity: 1; filter: blur(0); } }
+    .glitch-title::before { color: rgba(74, 222, 128, 0.78); clip-path: inset(12% 0 58% 0); animation: glitchL 0.18s infinite alternate-reverse; }
+    .glitch-title::after { color: rgba(239, 68, 68, 0.7); clip-path: inset(60% 0 10% 0); animation: glitchR 0.16s infinite alternate; }
+    @keyframes slamIn { 0% { transform: scale(2.15); opacity: 0; filter: blur(8px); } 100% { transform: scale(1); opacity: 1; filter: blur(0); } }
     @keyframes glitchL { 0% { transform: translate(-5px, -1px); } 100% { transform: translate(5px, 2px); } }
     @keyframes glitchR { 0% { transform: translate(5px, 1px); } 100% { transform: translate(-5px, -2px); } }
 
     .countdown-num {
-      margin-top: 22px; font-family: "JetBrains Mono", monospace;
-      font-size: 5.5rem; font-weight: 800; color: #4ade80;
+      margin-top: 18px; font-family: "JetBrains Mono", monospace;
+      font-size: 5.6rem; font-weight: 800; color: #4ade80;
       text-shadow: 0 0 42px rgba(74, 222, 128, 0.92), 0 0 80px rgba(16, 185, 129, 0.5);
-      min-height: 112px; display: grid; place-items: center;
+      min-height: 108px; display: grid; place-items: center;
     }
-    .countdown-num.pop { animation: countPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-    @keyframes countPop { 0% { transform: scale(2); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .countdown-num.pop { animation: countPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    @keyframes countPop { 0% { transform: scale(2.1); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
-    /* ===== SCENE 4 (11.4s - 15.2s): COMEDY TWIST ===== */
-    #scene-twist { background: radial-gradient(circle at 50% 35%, #2b1810 0%, #110907 100%); gap: 14px; }
+    /* ===== SCENE 5 (10.4s - 12.8s): RECORD SCRATCH TWIST ===== */
+    #scene-twist { background: radial-gradient(circle at 50% 42%, #3a1f0b 0%, #120906 100%); gap: 16px; }
     .twist-tag {
-      padding: 6px 15px; border-radius: 999px; background: #facc15; color: #111827;
-      font-weight: 800; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
-      transform: rotate(-3deg); animation: popBounce 0.36s cubic-bezier(0.34, 1.6, 0.64, 1) both;
+      padding: 7px 16px; border-radius: 999px; background: #facc15; color: #111827;
+      font-weight: 800; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
+      transform: rotate(-3deg); animation: popBounce 0.34s cubic-bezier(0.34, 1.6, 0.64, 1) both;
     }
     .twist-headline {
-      font-family: "Anton", sans-serif; font-size: 3.15rem; line-height: 1.02; color: #ffffff;
+      font-family: "Anton", sans-serif; font-size: 3.45rem; line-height: 0.98; color: #ffffff;
       text-transform: uppercase; letter-spacing: 0.02em;
-      animation: popBounce 0.42s 0.06s cubic-bezier(0.34, 1.5, 0.64, 1) both;
+      animation: popBounce 0.4s 0.06s cubic-bezier(0.34, 1.5, 0.64, 1) both;
     }
     .twist-headline span { color: #facc15; }
-    .excuses { width: 100%; margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
-    .bubble {
-      padding: 11px 15px; border-radius: 16px;
-      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: 0.87rem; font-weight: 700; text-align: left;
-      opacity: 0; transform: translateY(18px) scale(0.92);
+    .twist-bill-pill {
+      padding: 10px 20px; border-radius: 14px;
+      background: rgba(239, 68, 68, 0.22); border: 1.5px solid rgba(239, 68, 68, 0.65);
+      font-family: "JetBrains Mono", monospace; font-size: 1.25rem; font-weight: 800; color: #fecaca;
+      animation: popBounce 0.38s 0.16s cubic-bezier(0.34, 1.5, 0.64, 1) both;
     }
-    .bubble b { color: #fde047; margin-right: 6px; }
-    .bubble.show { animation: bubbleIn 0.34s cubic-bezier(0.34, 1.4, 0.64, 1) forwards; }
-    .bubble.right { align-self: flex-end; background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.45); }
-    @keyframes bubbleIn { to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes popBounce { 0% { transform: scale(0.45) rotate(-6deg); opacity: 0; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
 
-    /* ===== SCENE 5 (15.2s - 17.9s): ERBIUM APP MOCKUP ===== */
-    #scene-app { background: linear-gradient(160deg, #f5f8f2 0%, #e1efe5 100%); color: #1f2e24; gap: 14px; }
+    /* ===== SCENE 6 (12.8s - 16.8s): FRANTIC GROUP CHAT CHAOS ===== */
+    #scene-chat {
+      background: linear-gradient(165deg, #111b21 0%, #0b141a 100%);
+      justify-content: center; gap: 12px; padding: 24px 18px;
+    }
+    .chat-phone {
+      width: 100%; border-radius: 22px; overflow: hidden;
+      background: #0b141a; border: 1.5px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.7); text-align: left;
+    }
+    .chat-header {
+      padding: 13px 15px; background: #202c33;
+      display: flex; align-items: center; gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .chat-grp-av {
+      width: 34px; height: 34px; border-radius: 50%; background: #10b981;
+      display: grid; place-items: center; font-size: 1rem; flex-shrink: 0;
+    }
+    .chat-header b { display: block; font-size: 0.9rem; color: #e9edef; }
+    .chat-header small { display: block; font-size: 0.7rem; color: #8696a0; }
+    .chat-body {
+      padding: 14px 12px 16px; display: flex; flex-direction: column; gap: 10px;
+      min-height: 290px;
+    }
+    .c-msg {
+      max-width: 88%; padding: 9px 12px; border-radius: 14px;
+      background: #202c33; color: #e9edef; font-size: 0.84rem; line-height: 1.35;
+      opacity: 0; transform: translateY(16px) scale(0.92);
+    }
+    .c-msg b { display: block; font-size: 0.72rem; margin-bottom: 2px; }
+    .c-msg.m1 b { color: #38bdf8; }
+    .c-msg.m2 { align-self: flex-end; background: #005c4b; }
+    .c-msg.m2 b { color: #fde047; }
+    .c-msg.m3 b { color: #fb923c; }
+    .c-msg.show { animation: bubbleIn 0.3s cubic-bezier(0.34, 1.45, 0.64, 1) forwards; }
+    .c-sys {
+      align-self: center; margin-top: 4px;
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(239, 68, 68, 0.22); border: 1px solid rgba(239, 68, 68, 0.6);
+      color: #fca5a5; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.02em;
+      opacity: 0; transform: scale(0.6);
+    }
+    .c-sys.show { animation: stampPop 0.35s cubic-bezier(0.34, 1.6, 0.64, 1) forwards; }
+    @keyframes bubbleIn { to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes stampPop { to { opacity: 1; transform: scale(1); } }
+
+    /* ===== SCENE 7 (16.8s - 20.0s): ERBIUM LIVE BILL SPLIT ===== */
+    #scene-app { background: linear-gradient(160deg, #f5f8f2 0%, #dfeee3 100%); color: #1f2e24; gap: 13px; }
     .app-kicker {
-      font-family: "Sora", sans-serif; font-size: 0.82rem; font-weight: 800;
-      letter-spacing: 0.1em; text-transform: uppercase; color: var(--erb-green);
-      animation: fadeSlideUp 0.35s ease both;
+      font-family: "Sora", sans-serif; font-size: 0.8rem; font-weight: 800;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--erb-green);
+      animation: fadeSlideUp 0.3s ease both;
     }
     .app-headline {
-      font-family: "Sora", sans-serif; font-size: 1.65rem; font-weight: 800; line-height: 1.12;
-      color: #16241b; animation: fadeSlideUp 0.38s 0.05s ease both;
+      font-family: "Sora", sans-serif; font-size: 1.62rem; font-weight: 800; line-height: 1.12;
+      color: #16241b; animation: fadeSlideUp 0.35s 0.04s ease both;
     }
     .mock-card {
-      width: 100%; background: #ffffff; border-radius: 22px; padding: 18px;
-      border: 1.5px solid rgba(92, 141, 107, 0.35);
-      box-shadow: 0 20px 44px rgba(36, 58, 44, 0.15); text-align: left;
-      animation: cardPopUp 0.45s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+      width: 100%; background: #ffffff; border-radius: 22px; padding: 17px;
+      border: 1.5px solid rgba(92, 141, 107, 0.36);
+      box-shadow: 0 20px 44px rgba(36, 58, 44, 0.16); text-align: left;
+      animation: cardPopUp 0.42s 0.06s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .mock-top {
       display: flex; justify-content: space-between; align-items: center;
-      padding-bottom: 12px; border-bottom: 1.5px dashed rgba(31, 46, 36, 0.14); margin-bottom: 12px;
+      padding-bottom: 11px; border-bottom: 1.5px dashed rgba(31, 46, 36, 0.14); margin-bottom: 11px;
     }
-    .mock-top small { display: block; font-size: 0.72rem; color: #5d7163; font-weight: 700; }
-    .mock-top b { font-family: "Sora", sans-serif; font-size: 1.02rem; }
-    .mock-total { font-family: "JetBrains Mono", monospace; font-size: 1.38rem; font-weight: 800; color: var(--erb-deep); }
-    .split-list { display: flex; flex-direction: column; gap: 9px; }
+    .mock-top small { display: block; font-size: 0.7rem; color: #5d7163; font-weight: 700; }
+    .mock-top b { font-family: "Sora", sans-serif; font-size: 1rem; }
+    .mock-total { font-family: "JetBrains Mono", monospace; font-size: 1.4rem; font-weight: 800; color: var(--erb-deep); }
+    .split-list { display: flex; flex-direction: column; gap: 8px; }
     .split-item {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 9px 11px; border-radius: 13px; background: #f5f8f2; font-size: 0.85rem; font-weight: 700;
+      padding: 8px 11px; border-radius: 12px; background: #f5f8f2; font-size: 0.84rem; font-weight: 700;
     }
     .split-who { display: flex; align-items: center; gap: 8px; }
-    .split-av { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 0.85rem; background: #dcebe0; }
+    .split-av { width: 27px; height: 27px; border-radius: 50%; display: grid; place-items: center; font-size: 0.82rem; background: #dcebe0; }
     .split-amt { font-family: "JetBrains Mono", monospace; font-weight: 800; color: #16986d; }
     .settled-stamp {
-      margin-top: 13px; padding: 10px 14px; border-radius: 13px;
+      margin-top: 12px; padding: 10px 14px; border-radius: 13px;
       background: linear-gradient(135deg, #16986d, #0f7654); color: #fff;
-      font-family: "Sora", sans-serif; font-size: 0.86rem; font-weight: 800; text-align: center;
-      opacity: 0; transform: scale(0.85);
+      font-family: "Sora", sans-serif; font-size: 0.85rem; font-weight: 800; text-align: center;
+      opacity: 0; transform: scale(0.84);
     }
-    .settled-stamp.show { animation: stampPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-    @keyframes stampPop { to { opacity: 1; transform: scale(1); } }
-    @keyframes cardPopUp { from { opacity: 0; transform: translateY(28px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .settled-stamp.show { animation: stampPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    @keyframes cardPopUp { from { opacity: 0; transform: translateY(26px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* ===== SCENE 6 (17.9s - 20.0s): ERBIUM OUTRO ===== */
-    #scene-outro { background: radial-gradient(circle at 50% 38%, #edf6ef 0%, #dcebe0 100%); color: #16241b; gap: 14px; }
+    /* ===== SCENE 8 (20.0s - 22.8s): 3-FEATURE RAPID FLEX ===== */
+    #scene-features {
+      background: linear-gradient(160deg, #1f3327 0%, #101e16 100%);
+      color: #f0fdf4; gap: 14px;
+    }
+    .feat-head {
+      font-family: "Sora", sans-serif; font-size: 1.55rem; font-weight: 800; line-height: 1.12;
+      animation: fadeSlideUp 0.3s ease both;
+    }
+    .feat-head span { color: #86efac; }
+    .feat-stack { width: 100%; display: flex; flex-direction: column; gap: 11px; margin-top: 4px; }
+    .feat-card {
+      display: flex; align-items: center; gap: 13px; text-align: left;
+      padding: 14px 15px; border-radius: 17px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(134, 239, 172, 0.28);
+      opacity: 0; transform: translateX(-22px) scale(0.95);
+    }
+    .feat-card.show { animation: featIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes featIn { to { opacity: 1; transform: translateX(0) scale(1); } }
+    .feat-ico {
+      width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
+      background: rgba(74, 222, 128, 0.18); display: grid; place-items: center; font-size: 1.35rem;
+    }
+    .feat-card b { display: block; font-family: "Sora", sans-serif; font-size: 0.94rem; color: #fff; }
+    .feat-card small { display: block; font-size: 0.76rem; color: #bbf7d0; margin-top: 2px; }
+
+    /* ===== SCENE 9 (22.8s - 25.5s): OUTRO + VIRAL CTA ===== */
+    #scene-outro { background: radial-gradient(circle at 50% 38%, #eef7f0 0%, #d8e9dd 100%); color: #16241b; gap: 13px; }
     .outro-tile {
-      width: 112px; height: 112px; border-radius: 30px; overflow: hidden;
+      width: 108px; height: 108px; border-radius: 28px; overflow: hidden;
       box-shadow: 0 22px 46px rgba(53, 91, 65, 0.34);
-      animation: popBounce 0.55s cubic-bezier(0.34, 1.5, 0.64, 1) both;
+      animation: popBounce 0.5s cubic-bezier(0.34, 1.5, 0.64, 1) both;
     }
     .outro-tile svg { width: 100%; height: 100%; display: block; }
-    .outro-brand { font-family: "Sora", sans-serif; font-size: 2.55rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; animation: fadeSlideUp 0.4s 0.1s ease both; }
-    .outro-tag { font-size: 1.02rem; font-weight: 700; color: #466150; max-width: 260px; line-height: 1.35; animation: fadeSlideUp 0.4s 0.18s ease both; }
+    .outro-brand { font-family: "Sora", sans-serif; font-size: 2.45rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; animation: fadeSlideUp 0.38s 0.08s ease both; }
+    .outro-tag { font-size: 0.98rem; font-weight: 700; color: #466150; max-width: 260px; line-height: 1.32; animation: fadeSlideUp 0.38s 0.14s ease both; }
     .outro-url {
-      margin-top: 6px; padding: 12px 24px; border-radius: 999px; background: #1f2e24; color: #ffffff;
-      font-family: "JetBrains Mono", monospace; font-size: 1.08rem; font-weight: 800; letter-spacing: 0.03em;
-      box-shadow: 0 14px 32px rgba(31, 46, 36, 0.28); animation: popBounce 0.45s 0.25s cubic-bezier(0.34, 1.5, 0.64, 1) both;
+      padding: 12px 26px; border-radius: 999px; background: #1f2e24; color: #ffffff;
+      font-family: "JetBrains Mono", monospace; font-size: 1.12rem; font-weight: 800; letter-spacing: 0.03em;
+      box-shadow: 0 14px 32px rgba(31, 46, 36, 0.28);
+      animation: popBounce 0.44s 0.2s cubic-bezier(0.34, 1.5, 0.64, 1) both;
     }
-    .outro-sub { font-size: 0.78rem; font-weight: 700; color: #5c7163; letter-spacing: 0.06em; text-transform: uppercase; animation: fadeSlideUp 0.4s 0.32s ease both; }
+    .outro-cta {
+      margin-top: 4px; padding: 8px 14px; border-radius: 12px;
+      background: rgba(92, 141, 107, 0.16); border: 1px dashed rgba(53, 91, 65, 0.45);
+      font-size: 0.78rem; font-weight: 800; color: #243a2c;
+      animation: fadeSlideUp 0.38s 0.28s ease both;
+    }
 
     /* ===== STUDIO CONTROLS ===== */
     .controls {
-      width: 345px; max-height: 92vh; overflow-y: auto;
-      background: #0b1410; border: 1px solid rgba(74, 222, 128, 0.16);
+      width: 350px; max-height: 92vh; overflow-y: auto;
+      background: #0b1410; border: 1px solid rgba(74, 222, 128, 0.18);
       border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px;
     }
-    .controls h2 { font-family: "Sora", sans-serif; font-size: 1.12rem; color: #ecfdf5; }
-    .controls p { font-size: 0.77rem; line-height: 1.45; color: #94a3b8; }
+    .controls h2 { font-family: "Sora", sans-serif; font-size: 1.1rem; color: #ecfdf5; }
+    .controls p { font-size: 0.76rem; line-height: 1.45; color: #94a3b8; }
+    .prompter-box {
+      padding: 11px 12px; border-radius: 12px;
+      background: rgba(250, 204, 21, 0.12); border: 1.5px solid rgba(250, 204, 21, 0.45);
+      min-height: 66px;
+    }
+    .prompter-box small { display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; color: #fde047; text-transform: uppercase; margin-bottom: 4px; }
+    .prompter-box b { display: block; font-size: 0.83rem; line-height: 1.38; color: #fff; }
     .ctrl-btn {
       width: 100%; padding: 11px 14px; border-radius: 12px; border: 0;
       font-family: "Sora", sans-serif; font-size: 0.84rem; font-weight: 700; cursor: pointer;
@@ -399,19 +455,10 @@
     .ctrl-btn.ghost { background: rgba(255, 255, 255, 0.07); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.12); }
     .ctrl-row { display: flex; flex-direction: column; gap: 5px; }
     .ctrl-row label { font-size: 0.69rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; }
-    .ctrl-row select {
-      width: 100%; padding: 8px 10px; border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.15); background: #050b08; color: #fff; font-size: 0.78rem;
-    }
     .btn-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .mini-status { font-size: 0.71rem; color: #86efac; font-weight: 600; }
     .toggle-line { display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; font-weight: 600; color: #cbd5e1; padding: 3px 2px; }
     .toggle-line input { width: 16px; height: 16px; accent-color: #10b981; }
-    .tip-box {
-      padding: 10px 12px; border-radius: 12px;
-      background: rgba(16, 185, 129, 0.1); border: 1px dashed rgba(74, 222, 128, 0.35);
-      font-size: 0.72rem; line-height: 1.45; color: #bbf7d0;
-    }
 
     @media (max-width: 860px) {
       body { flex-direction: column; overflow-y: auto; }
@@ -436,13 +483,20 @@
 
     <!-- IDLE -->
     <section class="scene active" id="scene-idle">
-      <div class="idle-badge">20s Doomsday Edition</div>
+      <div class="idle-badge">25s High-Hook Reel · 9 Scenes</div>
       <div class="idle-title">DOOMSDAY<br>× ERBIUM</div>
-      <p style="font-size:0.84rem;color:#94a3b8;max-width:260px;">Emerald Gothic Portal, Hooded Iron Mask, Arcane Lightning, Bass SFX &amp; Voiceover.</p>
-      <button class="idle-play-btn" id="btn-stage-play">▶ Play 20s Reel</button>
+      <p style="font-size:0.84rem;color:#94a3b8;max-width:260px;">0-Second Hook, Gothic Portal, Iron Mask, Group Chat Chaos, Live Bill Split &amp; Feature Flex.</p>
+      <button class="idle-play-btn" id="btn-stage-play">▶ Play 25s Reel</button>
     </section>
 
-    <!-- SCENE 1 (0s - 4.0s): EMERALD GOTHIC PORTAL + 12.18.26 -->
+    <!-- SCENE 1 (0s - 2.3s): 0-SECOND SLAM HOOK -->
+    <section class="scene" id="scene-hook">
+      <div class="hook-alert">⚠ BREAKING ALERT · 12.18.26</div>
+      <div class="hook-headline">THE WORLD<br>ENDS <span>TONIGHT.</span></div>
+      <div class="hook-sub">FINAL TRANSMISSION</div>
+    </section>
+
+    <!-- SCENE 2 (2.3s - 5.2s): EMERALD GOTHIC PORTAL -->
     <section class="scene" id="scene-portal">
       <div class="portal-emblem" id="portal-emblem">
         <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -460,11 +514,7 @@
             </linearGradient>
             <clipPath id="innerPortal"><circle cx="200" cy="200" r="142"/></clipPath>
           </defs>
-
-          <!-- Stained Glass Emerald Backlight -->
           <circle cx="200" cy="200" r="144" fill="url(#stainedGlow)"/>
-
-          <!-- Gothic Cathedral Window Mullions -->
           <g clip-path="url(#innerPortal)" stroke="#05110b" stroke-width="6.5" fill="none" opacity="0.9">
             <path d="M90 40 Q125 180 95 360"/>
             <path d="M145 40 Q165 180 140 360"/>
@@ -474,30 +524,28 @@
             <path d="M55 245 Q200 195 345 245"/>
             <path d="M115 350 Q200 100 285 350" stroke-width="5"/>
           </g>
-
-          <!-- Heavy Forged Iron Outer Ring with Arcane Runes -->
           <circle cx="200" cy="200" r="158" fill="none" stroke="url(#forgedIron)" stroke-width="32"/>
           <circle cx="200" cy="200" r="143" fill="none" stroke="#4ade80" stroke-opacity="0.4" stroke-width="2"/>
           <g class="portal-ring-spin" fill="none" stroke="#86efac" stroke-opacity="0.55" stroke-width="2">
             <circle cx="200" cy="200" r="160" stroke-dasharray="10 18 4 14"/>
             <circle cx="200" cy="200" r="172" stroke-opacity="0.28" stroke-dasharray="24 20"/>
           </g>
-
-          <!-- Forged Dark Chevron / Emblem Core -->
           <path d="M196 58 L236 58 L302 332 L254 332 L238 258 L152 258 L130 332 L82 332 Z M168 216 L228 216 L202 118 Z"
                 fill="url(#forgedIron)" stroke="#4ade80" stroke-opacity="0.45" stroke-width="2.5" stroke-linejoin="round"/>
-          <!-- Sharp Emerald Arrow Cut -->
           <path d="M172 248 L272 248 L244 218 L286 248 L244 278 Z" fill="#04120b" stroke="#4ade80" stroke-width="2"/>
         </svg>
       </div>
       <div class="portal-date">DOOMSDAY 12.18.26</div>
-      <div class="portal-kicker">THE END BEGINS</div>
+      <div class="portal-kicker">NO AVENGERS. NO MERCY.</div>
     </section>
 
-    <!-- SCENE 2 (4.0s - 8.0s): HOODED IRON MASK IN EMERALD FOG -->
+    <!-- SCENE 3 (5.2s - 8.2s): HOODED IRON MASK + CHAOS TICKER -->
     <section class="scene" id="scene-mask">
-      <div class="mask-top-tag">LATVERIA // PROTOCOL 68</div>
-
+      <div class="chaos-strip">
+        <span class="chaos-pill">NETWORKS: DEAD</span>
+        <span class="chaos-pill green">PROTOCOL 68</span>
+        <span class="chaos-pill">CITIES: FALLING</span>
+      </div>
       <div class="mask-wrap" id="doom-mask">
         <svg viewBox="0 0 360 390" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
@@ -517,32 +565,18 @@
               <stop offset="100%" stop-color="#064e3b" stop-opacity="0.1"/>
             </linearGradient>
           </defs>
-
-          <!-- Dark Emerald Hood & Cloak Shoulders -->
           <path d="M180 18 C92 18 42 108 32 238 L10 388 L350 388 L328 238 C318 108 268 18 180 18 Z"
                 fill="url(#cloakGrad)" stroke="#22c55e" stroke-opacity="0.32" stroke-width="2"/>
-          <!-- Deep Hood Interior Shadow -->
           <path d="M180 42 C114 42 74 115 74 226 C74 290 120 330 180 330 C240 330 286 290 286 226 C286 115 246 42 180 42 Z"
                 fill="#010805"/>
-
-          <!-- Sculpted Iron Faceplate -->
           <path d="M180 74 L240 94 L256 172 L242 252 L214 292 L180 304 L146 292 L118 252 L104 172 L120 94 Z"
                 fill="url(#maskMetal)" stroke="#6ee7b7" stroke-opacity="0.32" stroke-width="2"/>
-          <!-- Emerald Rim Highlight on Mask -->
           <path d="M180 78 L234 96 L248 168 L180 156 L112 168 L126 96 Z" fill="url(#metalLight)"/>
-
-          <!-- Heavy Brow Plates -->
           <path d="M116 146 L172 158 L172 134 L122 122 Z" fill="#111827" stroke="#4ade80" stroke-opacity="0.35" stroke-width="1.5"/>
           <path d="M244 146 L188 158 L188 134 L238 122 Z" fill="#111827" stroke="#4ade80" stroke-opacity="0.35" stroke-width="1.5"/>
-
-          <!-- Nose Bridge -->
           <path d="M172 140 L188 140 L195 212 L180 220 L165 212 Z" fill="#374151" stroke="#030712" stroke-width="1.8"/>
-
-          <!-- Iconic Eye Slits (Light up Emerald!) -->
           <path class="doom-eye" d="M126 164 L168 171 L160 183 L130 177 Z"/>
           <path class="doom-eye" d="M234 164 L192 171 L200 183 L230 177 Z"/>
-
-          <!-- Cheek Armor Plates & Rivets -->
           <path d="M112 192 L160 218 L148 272 L122 246 Z" fill="#1f2937" opacity="0.88" stroke="#030712" stroke-width="1.5"/>
           <path d="M248 192 L200 218 L212 272 L238 246 Z" fill="#1f2937" opacity="0.88" stroke="#030712" stroke-width="1.5"/>
           <g fill="#9ca3af" opacity="0.75">
@@ -550,18 +584,12 @@
             <circle cx="122" cy="212" r="2.6"/><circle cx="238" cy="212" r="2.6"/>
             <circle cx="136" cy="254" r="2.6"/><circle cx="224" cy="254" r="2.6"/>
           </g>
-
-          <!-- Menacing Iron Mouth Grille -->
           <path d="M144 238 L216 238 L208 274 L152 274 Z" fill="#060c09" stroke="#6b7280" stroke-width="2"/>
           <g stroke="#4b5563" stroke-width="2.6">
-            <line x1="158" y1="240" x2="158" y2="272"/>
-            <line x1="170" y1="240" x2="170" y2="272"/>
-            <line x1="180" y1="240" x2="180" y2="272"/>
-            <line x1="190" y1="240" x2="190" y2="272"/>
+            <line x1="158" y1="240" x2="158" y2="272"/><line x1="170" y1="240" x2="170" y2="272"/>
+            <line x1="180" y1="240" x2="180" y2="272"/><line x1="190" y1="240" x2="190" y2="272"/>
             <line x1="202" y1="240" x2="202" y2="272"/>
           </g>
-
-          <!-- Hood Draped Scarf & Ornate Cloak Clasps + Chain -->
           <path d="M62 296 Q180 356 298 296 L326 386 L34 386 Z" fill="#062c19" stroke="#22c55e" stroke-opacity="0.3" stroke-width="2"/>
           <path d="M108 352 Q180 374 252 352" fill="none" stroke="#9ca3af" stroke-width="4" stroke-dasharray="8 5"/>
           <circle cx="96" cy="348" r="22" fill="#1f2937" stroke="#9ca3af" stroke-width="3.5"/>
@@ -570,29 +598,43 @@
           <rect x="255" y="339" width="18" height="18" rx="3" fill="none" stroke="#4ade80" stroke-opacity="0.65" stroke-width="2"/>
         </svg>
       </div>
-
       <div class="mask-caption">NO HERO CAN<br>SAVE YOU NOW.</div>
     </section>
 
-    <!-- SCENE 3 (8.0s - 11.4s): DOOMSDAY IS HERE + 3 2 1 -->
+    <!-- SCENE 4 (8.2s - 10.4s): FAST DOOMSDAY COUNTDOWN -->
     <section class="scene" id="scene-doom">
       <div class="doom-metal-sub">12 · 18 · 26</div>
       <div class="glitch-title" data-text="DOOMSDAY IS HERE.">DOOMSDAY<br>IS HERE.</div>
       <div class="countdown-num" id="cd-num">3</div>
     </section>
 
-    <!-- SCENE 4 (11.4s - 15.2s): COMEDY TWIST -->
+    <!-- SCENE 5 (10.4s - 12.8s): RECORD SCRATCH COMEDY TWIST -->
     <section class="scene" id="scene-twist">
       <div class="twist-tag">WAIT A SECOND...</div>
-      <div class="twist-headline">BUT WHO'S PAYING<br>THE <span>LAST DINNER?</span> 💀</div>
-      <div class="excuses">
-        <div class="bubble" id="b1"><b>Rohan:</b> "Bhai theater ke bahar UPI nahi chal raha 😭"</div>
-        <div class="bubble right" id="b2"><b>Aman:</b> "Popcorn ke ₹1,200 maine diye the bro!"</div>
-        <div class="bubble" id="b3"><b>Kabir:</b> "Doom aa gaya, ab hisaab chhod de 💀"</div>
+      <div class="twist-headline">WHO'S PAYING<br>THE <span>LAST DINNER?</span> 💀</div>
+      <div class="twist-bill-pill">TOTAL BILL: ₹4,800.00</div>
+    </section>
+
+    <!-- SCENE 6 (12.8s - 16.8s): FRANTIC GROUP CHAT EXCUSES + LEFT GROUP PUNCHLINE -->
+    <section class="scene" id="scene-chat">
+      <div class="chat-phone">
+        <div class="chat-header">
+          <div class="chat-grp-av">🍕</div>
+          <div>
+            <b>Doomsday Squad (4)</b>
+            <small>Rohan, Aman, Dev, Kabir...</small>
+          </div>
+        </div>
+        <div class="chat-body">
+          <div class="c-msg m1" id="c1"><b>Rohan</b>Bhai mera UPI server down hai 😭</div>
+          <div class="c-msg m2" id="c2"><b>Aman</b>Popcorn ke ₹1,200 maine diye the bro!</div>
+          <div class="c-msg m3" id="c3"><b>Dev</b>Tu abhi de de, agle janam mein pakka 💀</div>
+          <div class="c-sys" id="c4">🚫 Kabir left the group</div>
+        </div>
       </div>
     </section>
 
-    <!-- SCENE 5 (15.2s - 17.9s): ERBIUM BILL SPLIT UI -->
+    <!-- SCENE 7 (16.8s - 20.0s): ERBIUM LIVE BILL SPLIT -->
     <section class="scene" id="scene-app">
       <div class="app-kicker">No Drama. Just Math.</div>
       <div class="app-headline">Split it in 2 seconds<br>with Erbium.</div>
@@ -602,7 +644,7 @@
             <small>🎬 DOOMSDAY IMAX &amp; DINNER</small>
             <b>Squad Outing · 4 Friends</b>
           </div>
-          <div class="mock-total">₹4,800</div>
+          <div class="mock-total" id="live-total">₹0</div>
         </div>
         <div class="split-list">
           <div class="split-item"><span class="split-who"><span class="split-av">😎</span> You (Paid)</span><span class="split-amt">+₹3,600</span></div>
@@ -614,7 +656,26 @@
       </div>
     </section>
 
-    <!-- SCENE 6 (17.9s - 20.0s): ERBIUM OUTRO -->
+    <!-- SCENE 8 (20.0s - 22.8s): 3-FEATURE RAPID FLEX -->
+    <section class="scene" id="scene-features">
+      <div class="feat-head">Everything your squad<br>actually <span>needs.</span></div>
+      <div class="feat-stack">
+        <div class="feat-card" id="f1">
+          <div class="feat-ico">🍕</div>
+          <div><b>Exact ₹, % &amp; Itemized Splits</b><small>Who ate what? Split down to the last rupee.</small></div>
+        </div>
+        <div class="feat-card" id="f2">
+          <div class="feat-ico">🧾</div>
+          <div><b>Pro PDF Receipt Studio</b><small>Share clean group statements on WhatsApp.</small></div>
+        </div>
+        <div class="feat-card" id="f3">
+          <div class="feat-ico">⚡</div>
+          <div><b>100% Free · Zero Ads Forever</b><small>No paywalls, no 3-expense daily limit.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 9 (22.8s - 25.5s): OUTRO + VIRAL CTA -->
     <section class="scene" id="scene-outro">
       <div class="outro-tile">
         <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
@@ -636,63 +697,59 @@
       <div class="outro-brand">Erbium</div>
       <div class="outro-tag">Split bills before Doomsday.</div>
       <div class="outro-url">erbium.info</div>
-      <div class="outro-sub">Free · Zero Ads · Built by Team Erbium</div>
+      <div class="outro-cta">👇 Tag that dost who leaves the group!</div>
     </section>
   </div>
 
-  <!-- ===== STUDIO CONTROLS ===== -->
+  <!-- ===== STUDIO CONTROLS (Hidden during Download) ===== -->
   <aside class="controls">
-    <h2>🎬 Doomsday × Erbium Studio</h2>
-    <p>Emerald Gothic Portal, Hooded Iron Mask, Arcane Lightning, Bass SFX &amp; 1-Click 20s Video Export.</p>
+    <h2>🎬 Doomsday 25s Studio</h2>
+    <p>9 Rapid Scenes · Group Chat Comedy Twist · Live Teleprompter · 1-Click MP4 Export.</p>
 
-    <button class="ctrl-btn dl" id="btn-download">⬇ Auto-Record &amp; Download 20s Video</button>
-    <button class="ctrl-btn primary" id="btn-play">▶ Play / Replay 20s Reel</button>
+    <div class="prompter-box">
+      <small id="cue-time">🎙️ LIVE SCRIPT CUE (READY)</small>
+      <b id="cue-text">Hit Play or Record Mic — har scene ki line yahan live flash hogi!</b>
+    </div>
+
+    <button class="ctrl-btn dl" id="btn-download">⬇ Auto-Record &amp; Download 25s Video</button>
+    <button class="ctrl-btn primary" id="btn-play">▶ Play / Replay 25s Reel</button>
     <button class="ctrl-btn accent" id="btn-clean">📱 Clean 9:16 Mode (Esc to exit)</button>
     <button class="ctrl-btn ghost" id="btn-stop">⏹ Stop</button>
 
     <div class="ctrl-row">
-      <label>Optional: Use Your Own Doom Photos as BG</label>
+      <label>Your Voiceover (Upload MP3 or Record Mic)</label>
       <div class="btn-grid2">
-        <button class="ctrl-btn ghost" id="btn-img1" style="padding:8px;font-size:0.74rem;">🖼 Scene 1 Photo</button>
-        <button class="ctrl-btn ghost" id="btn-img2" style="padding:8px;font-size:0.74rem;">🖼 Scene 2 Photo</button>
+        <button class="ctrl-btn ghost" id="btn-upload-vo" style="padding:8px;font-size:0.74rem;">📁 Upload MP3</button>
+        <button class="ctrl-btn ghost" id="btn-rec-mic" style="padding:8px;font-size:0.74rem;">🎙️ Record Mic</button>
+      </div>
+      <input type="file" id="vo-file-inp" accept="audio/*" hidden />
+      <div class="mini-status" id="vo-status">Upload your voice MP3 or hit Record Mic ✓</div>
+    </div>
+
+    <div class="ctrl-row">
+      <label>Optional: Custom Doom Photos (Scene 2 &amp; 3)</label>
+      <div class="btn-grid2">
+        <button class="ctrl-btn ghost" id="btn-img1" style="padding:8px;font-size:0.74rem;">🖼 Portal Photo</button>
+        <button class="ctrl-btn ghost" id="btn-img2" style="padding:8px;font-size:0.74rem;">🖼 Mask Photo</button>
       </div>
       <input type="file" id="inp-img1" accept="image/*" hidden />
       <input type="file" id="inp-img2" accept="image/*" hidden />
       <div class="mini-status" id="img-status">Built-in Doom Portal &amp; Mask active ✓</div>
     </div>
 
-    <div class="ctrl-row">
-      <label for="voice-select">AI Voiceover (Best in Edge)</label>
-      <select id="voice-select"><option value="">Auto (Best Natural Voice)</option></select>
-    </div>
-
-    <div class="ctrl-row">
-      <label>Real Human / ElevenLabs Voice</label>
-      <div class="btn-grid2">
-        <button class="ctrl-btn ghost" id="btn-upload-vo" style="padding:8px;font-size:0.74rem;">📁 Upload MP3</button>
-        <button class="ctrl-btn ghost" id="btn-rec-mic" style="padding:8px;font-size:0.74rem;">🎙️ Record Mic</button>
-      </div>
-      <input type="file" id="vo-file-inp" accept="audio/*" hidden />
-      <div class="mini-status" id="vo-status">Using Smart Natural TTS</div>
-    </div>
-
     <label class="toggle-line">
-      <span>🎙️ Voiceover Enabled</span>
-      <input type="checkbox" id="chk-voice" checked />
-    </label>
-    <label class="toggle-line">
-      <span>🔊 Arcane Thunder, BRAAAM &amp; SFX</span>
+      <span>🔊 Thunder, BRAAAM &amp; Comedy SFX</span>
       <input type="checkbox" id="chk-sfx" checked />
     </label>
-
-    <div class="tip-box">
-      <b>Pro Tip:</b> Agar chaho toh apni <b>A-logo photo</b> ko Scene 1 aur <b>Doom mask photo</b> ko Scene 2 mein upload kar do — emerald mist, lightning aur bass SFX upar live chalenge!
-    </div>
+    <label class="toggle-line">
+      <span>🗣️ Fallback Browser TTS (If no MP3)</span>
+      <input type="checkbox" id="chk-tts" />
+    </label>
   </aside>
 
   <script>
     (() => {
-      const TOTAL_MS = 20000;
+      const TOTAL_MS = 25500;
       const stage = document.getElementById("stage");
       const flash = document.getElementById("flash");
       const progBar = document.getElementById("prog-bar");
@@ -702,22 +759,28 @@
       const photoBg1 = document.getElementById("photo-bg-1");
       const photoBg2 = document.getElementById("photo-bg-2");
       const imgStatus = document.getElementById("img-status");
-      const voiceSelect = document.getElementById("voice-select");
-      const chkVoice = document.getElementById("chk-voice");
+      const liveTotalEl = document.getElementById("live-total");
+      const cueTime = document.getElementById("cue-time");
+      const cueText = document.getElementById("cue-text");
       const chkSfx = document.getElementById("chk-sfx");
+      const chkTts = document.getElementById("chk-tts");
       const voStatus = document.getElementById("vo-status");
       const voFileInp = document.getElementById("vo-file-inp");
       const btnRecMic = document.getElementById("btn-rec-mic");
 
       let hasPhoto1 = false, hasPhoto2 = false;
+      let customVoiceAudio = null, customVoiceUrl = "";
 
       const scenes = {
         idle: document.getElementById("scene-idle"),
+        hook: document.getElementById("scene-hook"),
         portal: document.getElementById("scene-portal"),
         mask: document.getElementById("scene-mask"),
         doom: document.getElementById("scene-doom"),
         twist: document.getElementById("scene-twist"),
+        chat: document.getElementById("scene-chat"),
         app: document.getElementById("scene-app"),
+        features: document.getElementById("scene-features"),
         outro: document.getElementById("scene-outro")
       };
 
@@ -727,329 +790,24 @@
       document.getElementById("inp-img1").addEventListener("change", e => {
         const f = e.target.files?.[0]; if (!f) return;
         photoBg1.style.backgroundImage = `url("${URL.createObjectURL(f)}")`;
-        hasPhoto1 = true;
-        portalEmblem.classList.add("hide-svg");
-        imgStatus.textContent = "✓ Custom Scene 1 Photo Loaded!";
+        hasPhoto1 = true; portalEmblem.classList.add("hide-svg");
+        imgStatus.textContent = "✓ Custom Portal Photo Loaded!";
       });
       document.getElementById("inp-img2").addEventListener("change", e => {
         const f = e.target.files?.[0]; if (!f) return;
         photoBg2.style.backgroundImage = `url("${URL.createObjectURL(f)}")`;
-        hasPhoto2 = true;
-        doomMask.classList.add("hide-svg");
-        imgStatus.textContent = "✓ Custom Scene 2 Photo Loaded!";
+        hasPhoto2 = true; doomMask.classList.add("hide-svg");
+        imgStatus.textContent = "✓ Custom Mask Photo Loaded!";
       });
 
-      /* ================= 1. EMERALD MIST, ARCANE SPARKS & LIGHTNING CANVAS ================= */
-      const canvas = document.getElementById("fx-canvas");
-      const ctx = canvas.getContext("2d");
-      let bgMode = "portal"; // "portal" | "mask" | "doom" | "twist" | "light"
-      let lightningBolts = [];
-      let tAnim = 0;
-
-      function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.max(1, stage.clientWidth * dpr);
-        canvas.height = Math.max(1, stage.clientHeight * dpr);
-      }
-      resizeCanvas();
-      window.addEventListener("resize", resizeCanvas);
-
-      // Volumetric Emerald Fog Clouds
-      const fogPuffs = Array.from({ length: 14 }, (_, i) => ({
-        x: Math.random(),
-        y: 0.25 + Math.random() * 0.65,
-        r: 0.24 + Math.random() * 0.26,
-        vx: (Math.random() - 0.5) * 0.0014,
-        phase: i * 1.1,
-        alpha: 0.08 + Math.random() * 0.1
-      }));
-
-      // Floating Emerald Arcane Sparks
-      const sparks = Array.from({ length: 90 }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        r: Math.random() * 2.3 + 0.6,
-        vy: -(Math.random() * 0.0028 + 0.0006),
-        vx: (Math.random() - 0.5) * 0.0014,
-        a: Math.random() * 0.78 + 0.2,
-        bright: Math.random() > 0.45
-      }));
-
-      function spawnLightning(color = "#4ade80") {
-        const w = canvas.width, h = canvas.height;
-        const startX = w * (0.14 + Math.random() * 0.72);
-        const pts = [{ x: startX, y: 0 }];
-        let cx = startX, cy = 0;
-        for (let i = 1; i <= 12; i++) {
-          cx += (Math.random() - 0.5) * w * 0.19;
-          cy = (h * 0.78 * i) / 12;
-          pts.push({ x: cx, y: cy });
-        }
-        lightningBolts.push({ pts, life: 1.0, color });
-      }
-
-      function drawFx() {
-        tAnim += 0.016;
-        const w = canvas.width, h = canvas.height;
-        ctx.clearRect(0, 0, w, h);
-
-        if (bgMode === "portal" || bgMode === "mask" || bgMode === "doom") {
-          // Base Dark Emerald Atmosphere (semi-transparent if user uploaded custom photo)
-          const hasCustom = (bgMode === "portal" && hasPhoto1) || (bgMode === "mask" && hasPhoto2);
-          const bg = ctx.createRadialGradient(
-            w * (0.5 + Math.sin(tAnim * 0.45) * 0.12),
-            h * 0.45,
-            w * 0.05,
-            w * 0.5,
-            h * 0.5,
-            h * 0.78
-          );
-          if (bgMode === "doom") {
-            bg.addColorStop(0, "rgba(16, 185, 129, 0.34)");
-            bg.addColorStop(0.45, "rgba(4, 47, 29, 0.75)");
-            bg.addColorStop(1, "rgba(2, 8, 5, 0.96)");
-          } else {
-            bg.addColorStop(0, hasCustom ? "rgba(16, 185, 129, 0.14)" : "rgba(16, 185, 129, 0.26)");
-            bg.addColorStop(0.55, hasCustom ? "rgba(3, 24, 15, 0.32)" : "rgba(4, 24, 16, 0.88)");
-            bg.addColorStop(1, hasCustom ? "rgba(2, 8, 5, 0.65)" : "#010503");
-          }
-          ctx.fillStyle = bg;
-          ctx.fillRect(0, 0, w, h);
-
-          // Drifting Volumetric Emerald Fog
-          fogPuffs.forEach(f => {
-            f.x += f.vx;
-            if (f.x < -0.25) f.x = 1.25;
-            if (f.x > 1.25) f.x = -0.25;
-            const py = f.y + Math.sin(tAnim * 0.5 + f.phase) * 0.03;
-            const rad = f.r * w;
-            const fg = ctx.createRadialGradient(f.x * w, py * h, 0, f.x * w, py * h, rad);
-            fg.addColorStop(0, `rgba(34, 197, 94, ${f.alpha * (bgMode === "mask" ? 1.5 : 1.1)})`);
-            fg.addColorStop(0.55, `rgba(13, 148, 136, ${f.alpha * 0.55})`);
-            fg.addColorStop(1, "rgba(0, 0, 0, 0)");
-            ctx.fillStyle = fg;
-            ctx.beginPath();
-            ctx.arc(f.x * w, py * h, rad, 0, Math.PI * 2);
-            ctx.fill();
-          });
-
-          // Rising Arcane Emerald Sparks
-          sparks.forEach(p => {
-            p.x += p.vx; p.y += p.vy;
-            if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
-            if (p.x < 0) p.x = 1;
-            if (p.x > 1) p.x = 0;
-            ctx.beginPath();
-            ctx.arc(p.x * w, p.y * h, p.r * (w / 370), 0, Math.PI * 2);
-            ctx.fillStyle = p.bright
-              ? `rgba(187, 247, 208, ${p.a})`
-              : `rgba(34, 197, 94, ${p.a})`;
-            ctx.fill();
-          });
-
-          // Arcane Emerald Lightning Bolts
-          lightningBolts = lightningBolts.filter(b => b.life > 0.02);
-          lightningBolts.forEach(b => {
-            ctx.save();
-            ctx.strokeStyle = b.color;
-            ctx.shadowColor = "#22c55e";
-            ctx.shadowBlur = 24;
-            ctx.globalAlpha = b.life;
-            ctx.lineWidth = Math.max(2, w * 0.0075 * b.life);
-            ctx.beginPath();
-            b.pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
-            ctx.stroke();
-            ctx.restore();
-            b.life -= 0.068;
-          });
-        }
-        requestAnimationFrame(drawFx);
-      }
-      drawFx();
-
-      /* ================= 2. CINEMATIC WEB AUDIO SFX ENGINE ================= */
-      let audioCtx = null;
-      function getAudio() {
-        if (!audioCtx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AC();
-        }
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        return audioCtx;
-      }
-
-      function playDoomDrone(duration = 3.8) {
-        if (!chkSfx.checked) return;
-        const ac = getAudio(), now = ac.currentTime;
-        const master = ac.createGain();
-        master.gain.setValueAtTime(0.002, now);
-        master.gain.exponentialRampToValueAtTime(0.28, now + duration * 0.82);
-        master.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-        const filt = ac.createBiquadFilter();
-        filt.type = "lowpass";
-        filt.frequency.setValueAtTime(85, now);
-        filt.frequency.exponentialRampToValueAtTime(820, now + duration);
-
-        [38, 57, 76.5].forEach((f, i) => {
-          const osc = ac.createOscillator();
-          osc.type = i === 0 ? "sine" : "sawtooth";
-          osc.frequency.setValueAtTime(f, now);
-          osc.frequency.exponentialRampToValueAtTime(f * 1.18, now + duration);
-          osc.connect(filt);
-          osc.start(now);
-          osc.stop(now + duration + 0.08);
-        });
-        filt.connect(master); master.connect(ac.destination);
-      }
-
-      function playThunderBoom() {
-        if (!chkSfx.checked) return;
-        const ac = getAudio(), now = ac.currentTime;
-        const len = ac.sampleRate * 1.8;
-        const buf = ac.createBuffer(1, len, ac.sampleRate);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ac.sampleRate * 0.5));
-        const src = ac.createBufferSource(); src.buffer = buf;
-        const filt = ac.createBiquadFilter(); filt.type = "lowpass";
-        filt.frequency.setValueAtTime(1200, now); filt.frequency.exponentialRampToValueAtTime(90, now + 1.7);
-        const g = ac.createGain(); g.gain.setValueAtTime(0.42, now); g.gain.exponentialRampToValueAtTime(0.001, now + 1.8);
-        src.connect(filt); filt.connect(g); g.connect(ac.destination); src.start(now);
-
-        const sub = ac.createOscillator(), sg = ac.createGain();
-        sub.type = "sine"; sub.frequency.setValueAtTime(115, now); sub.frequency.exponentialRampToValueAtTime(24, now + 0.85);
-        sg.gain.setValueAtTime(0.58, now); sg.gain.exponentialRampToValueAtTime(0.001, now + 0.92);
-        sub.connect(sg); sg.connect(ac.destination); sub.start(now); sub.stop(now + 0.96);
-      }
-
-      function playBraam(duration = 2.5, freq = 48) {
-        if (!chkSfx.checked) return;
-        const ac = getAudio(), now = ac.currentTime;
-        const master = ac.createGain();
-        master.gain.setValueAtTime(0.001, now);
-        master.gain.exponentialRampToValueAtTime(0.35, now + 0.14);
-        master.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-        const filter = ac.createBiquadFilter();
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(130, now);
-        filter.frequency.exponentialRampToValueAtTime(780, now + 0.35);
-        filter.frequency.exponentialRampToValueAtTime(105, now + duration);
-
-        [freq, freq * 1.009, freq * 2, freq * 0.5].forEach((f, idx) => {
-          const osc = ac.createOscillator();
-          osc.type = idx === 3 ? "sine" : "sawtooth";
-          osc.frequency.setValueAtTime(f, now);
-          osc.frequency.exponentialRampToValueAtTime(f * 0.95, now + duration);
-          osc.connect(filter);
-          osc.start(now); osc.stop(now + duration + 0.05);
-        });
-        filter.connect(master); master.connect(ac.destination);
-      }
-
-      function playHit(pitch = 120) {
-        if (!chkSfx.checked) return;
-        const ac = getAudio(), now = ac.currentTime;
-        const osc = ac.createOscillator(), gain = ac.createGain();
-        osc.type = "sine"; osc.frequency.setValueAtTime(pitch, now); osc.frequency.exponentialRampToValueAtTime(28, now + 0.34);
-        gain.gain.setValueAtTime(0.54, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
-        osc.connect(gain); gain.connect(ac.destination); osc.start(now); osc.stop(now + 0.4);
-      }
-
-      function playRecordScratch() {
-        if (!chkSfx.checked) return;
-        const ac = getAudio(), now = ac.currentTime;
-        const osc = ac.createOscillator(), gain = ac.createGain(), filt = ac.createBiquadFilter();
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(980, now);
-        osc.frequency.exponentialRampToValueAtTime(200, now + 0.11);
-        osc.frequency.exponentialRampToValueAtTime(1320, now + 0.22);
-        osc.frequency.exponentialRampToValueAtTime(140, now + 0.36);
-        filt.type = "bandpass"; filt.frequency.setValueAtTime(1450, now); filt.Q.setValueAtTime(2.5, now);
-        gain.gain.setValueAtTime(0.3, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
-        osc.connect(filt); filt.connect(gain); gain.connect(ac.destination);
-        osc.start(now); osc.stop(now + 0.4);
-      }
-
-      function playPop(freq = 540) {
-        if (!chkSfx.checked) return;
-        const ac = getAudio(), now = ac.currentTime;
-        const osc = ac.createOscillator(), gain = ac.createGain();
-        osc.type = "triangle"; osc.frequency.setValueAtTime(freq, now); osc.frequency.exponentialRampToValueAtTime(freq * 1.5, now + 0.08);
-        gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-        osc.connect(gain); gain.connect(ac.destination); osc.start(now); osc.stop(now + 0.11);
-      }
-
-      function playSuccessChord() {
-        if (!chkSfx.checked) return;
-        const ac = getAudio(), now = ac.currentTime;
-        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-          const osc = ac.createOscillator(), gain = ac.createGain(), t = now + i * 0.06;
-          osc.type = "sine"; osc.frequency.setValueAtTime(f, t);
-          gain.gain.setValueAtTime(0.001, t); gain.gain.linearRampToValueAtTime(0.14, t + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
-          osc.connect(gain); gain.connect(ac.destination); osc.start(t); osc.stop(t + 0.6);
-        });
-      }
-
-      /* ================= 3. SMARTER VOICEOVER + MIC / MP3 ================= */
-      let voices = [], customVoiceAudio = null, customVoiceUrl = "";
-
-      function rankVoice(v) {
-        const n = v.name || "";
-        if (/Online \(Natural\)/i.test(n) && /Andrew|Brian|Guy|Christopher|Ryan|Steffan|Prabhat/i.test(n)) return 100;
-        if (/Online \(Natural\)/i.test(n)) return 90;
-        if (/Google UK English Male|Google US English/i.test(n)) return 80;
-        if (/Natural|Neural/i.test(n)) return 75;
-        if (/Daniel|Alex|Rishi|David/i.test(n)) return 60;
-        return 20;
-      }
-
-      function loadVoices() {
-        voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
-        if (!voices.length) return;
-        const enVoices = voices.filter(v => /en/i.test(v.lang)).sort((a, b) => rankVoice(b) - rankVoice(a));
-        const prev = voiceSelect.value;
-        voiceSelect.innerHTML = `<option value="">Auto (Best Natural Voice)</option>`;
-        enVoices.forEach(v => {
-          const opt = document.createElement("option");
-          opt.value = v.name;
-          opt.textContent = `${v.name.replace(/Microsoft | Online \(Natural\)/g, "").trim()} (${v.lang})`;
-          voiceSelect.appendChild(opt);
-        });
-        if (prev) voiceSelect.value = prev;
-      }
-      if ("speechSynthesis" in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
-
-      function pickBestVoice() {
-        if (voiceSelect.value) {
-          const exact = voices.find(v => v.name === voiceSelect.value);
-          if (exact) return exact;
-        }
-        return voices.filter(v => /en/i.test(v.lang)).sort((a, b) => rankVoice(b) - rankVoice(a))[0] || voices[0] || null;
-      }
-
-      function speak(text, { rate = 0.95, pitch = 0.92 } = {}) {
-        if (!chkVoice.checked || customVoiceAudio || !("speechSynthesis" in window)) return;
-        try {
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(text);
-          const v = pickBestVoice();
-          if (v) u.voice = v;
-          u.lang = v?.lang || "en-IN";
-          const isNatural = v && /Natural|Neural|Google/i.test(v.name);
-          u.rate = rate;
-          u.pitch = isNatural ? Math.max(0.86, Math.min(1.06, pitch)) : pitch;
-          window.speechSynthesis.speak(u);
-        } catch {}
-      }
-
+      // Voiceover Upload & Mic Recorder
       document.getElementById("btn-upload-vo").addEventListener("click", () => voFileInp.click());
       voFileInp.addEventListener("change", e => {
         const f = e.target.files?.[0]; if (!f) return;
         if (customVoiceUrl) URL.revokeObjectURL(customVoiceUrl);
         customVoiceUrl = URL.createObjectURL(f);
         customVoiceAudio = new Audio(customVoiceUrl);
-        voStatus.textContent = `✓ Custom Voice: ${f.name.slice(0, 26)}`;
+        voStatus.textContent = `✓ Voice Loaded: ${f.name.slice(0, 26)}`;
         e.target.value = "";
       });
 
@@ -1072,25 +830,234 @@
           };
           micRec.start();
           btnRecMic.textContent = "⏹ Stop Mic";
-          voStatus.textContent = "🔴 Recording... speak along with the 20s reel!";
-          const prevVo = chkVoice.checked; chkVoice.checked = false;
+          voStatus.textContent = "🔴 Recording... follow the yellow script cue!";
+          const oldTts = chkTts.checked; chkTts.checked = false;
           playReel();
-          setTimeout(() => { chkVoice.checked = prevVo; if (micRec?.state === "recording") micRec.stop(); }, TOTAL_MS + 200);
+          setTimeout(() => { chkTts.checked = oldTts; if (micRec?.state === "recording") micRec.stop(); }, TOTAL_MS + 250);
         } catch { alert("Mic permission allow karein apni voice record karne ke liye."); }
       });
 
-      /* ================= 4. 20-SECOND DOOMSDAY TIMELINE ================= */
-      let timers = [], progRaf = 0;
+      /* ================= 1. EMERALD MIST, SPARKS & LIGHTNING CANVAS ================= */
+      const canvas = document.getElementById("fx-canvas");
+      const ctx = canvas.getContext("2d");
+      let bgMode = "hook", lightningBolts = [], tAnim = 0;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, stage.clientWidth * dpr);
+        canvas.height = Math.max(1, stage.clientHeight * dpr);
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      const fogPuffs = Array.from({ length: 14 }, (_, i) => ({
+        x: Math.random(), y: 0.22 + Math.random() * 0.68, r: 0.24 + Math.random() * 0.26,
+        vx: (Math.random() - 0.5) * 0.0016, phase: i * 1.1, alpha: 0.09 + Math.random() * 0.1
+      }));
+      const sparks = Array.from({ length: 95 }, () => ({
+        x: Math.random(), y: Math.random(), r: Math.random() * 2.3 + 0.6,
+        vy: -(Math.random() * 0.003 + 0.0007), vx: (Math.random() - 0.5) * 0.0016,
+        a: Math.random() * 0.8 + 0.2, bright: Math.random() > 0.42
+      }));
+
+      function spawnLightning(color = "#4ade80") {
+        const w = canvas.width, h = canvas.height;
+        const startX = w * (0.14 + Math.random() * 0.72);
+        const pts = [{ x: startX, y: 0 }];
+        let cx = startX, cy = 0;
+        for (let i = 1; i <= 12; i++) {
+          cx += (Math.random() - 0.5) * w * 0.2;
+          cy = (h * 0.8 * i) / 12;
+          pts.push({ x: cx, y: cy });
+        }
+        lightningBolts.push({ pts, life: 1.0, color });
+      }
+
+      function drawFx() {
+        tAnim += 0.016;
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        if (["hook", "portal", "mask", "doom"].includes(bgMode)) {
+          const hasCustom = (bgMode === "portal" && hasPhoto1) || (bgMode === "mask" && hasPhoto2);
+          const bg = ctx.createRadialGradient(w * (0.5 + Math.sin(tAnim * 0.5) * 0.12), h * 0.45, w * 0.05, w * 0.5, h * 0.5, h * 0.78);
+          if (bgMode === "hook") {
+            bg.addColorStop(0, "rgba(185, 28, 28, 0.42)");
+            bg.addColorStop(0.5, "rgba(6, 46, 28, 0.86)");
+            bg.addColorStop(1, "#020604");
+          } else if (bgMode === "doom") {
+            bg.addColorStop(0, "rgba(16, 185, 129, 0.36)");
+            bg.addColorStop(0.45, "rgba(4, 47, 29, 0.78)");
+            bg.addColorStop(1, "rgba(2, 8, 5, 0.96)");
+          } else {
+            bg.addColorStop(0, hasCustom ? "rgba(16, 185, 129, 0.14)" : "rgba(16, 185, 129, 0.26)");
+            bg.addColorStop(0.55, hasCustom ? "rgba(3, 24, 15, 0.32)" : "rgba(4, 24, 16, 0.88)");
+            bg.addColorStop(1, hasCustom ? "rgba(2, 8, 5, 0.65)" : "#010503");
+          }
+          ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+          fogPuffs.forEach(f => {
+            f.x += f.vx;
+            if (f.x < -0.25) f.x = 1.25; if (f.x > 1.25) f.x = -0.25;
+            const py = f.y + Math.sin(tAnim * 0.5 + f.phase) * 0.03, rad = f.r * w;
+            const fg = ctx.createRadialGradient(f.x * w, py * h, 0, f.x * w, py * h, rad);
+            fg.addColorStop(0, `rgba(34, 197, 94, ${f.alpha * (bgMode === "mask" ? 1.55 : 1.1)})`);
+            fg.addColorStop(0.55, `rgba(13, 148, 136, ${f.alpha * 0.55})`);
+            fg.addColorStop(1, "rgba(0, 0, 0, 0)");
+            ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(f.x * w, py * h, rad, 0, Math.PI * 2); ctx.fill();
+          });
+
+          sparks.forEach(p => {
+            p.x += p.vx; p.y += p.vy;
+            if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+            if (p.x < 0) p.x = 1; if (p.x > 1) p.x = 0;
+            ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.r * (w / 370), 0, Math.PI * 2);
+            ctx.fillStyle = bgMode === "hook" && !p.bright
+              ? `rgba(248, 113, 113, ${p.a})`
+              : p.bright ? `rgba(187, 247, 208, ${p.a})` : `rgba(34, 197, 94, ${p.a})`;
+            ctx.fill();
+          });
+
+          lightningBolts = lightningBolts.filter(b => b.life > 0.02);
+          lightningBolts.forEach(b => {
+            ctx.save();
+            ctx.strokeStyle = b.color; ctx.shadowColor = b.color; ctx.shadowBlur = 24;
+            ctx.globalAlpha = b.life; ctx.lineWidth = Math.max(2, w * 0.0075 * b.life);
+            ctx.beginPath();
+            b.pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+            ctx.stroke(); ctx.restore();
+            b.life -= 0.07;
+          });
+        }
+        requestAnimationFrame(drawFx);
+      }
+      drawFx();
+
+      /* ================= 2. CINEMATIC + COMEDY SFX ENGINE ================= */
+      let audioCtx = null;
+      function getAudio() {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playBraam(duration = 2.2, freq = 48) {
+        if (!chkSfx.checked) return;
+        const ac = getAudio(), now = ac.currentTime;
+        const master = ac.createGain(), filt = ac.createBiquadFilter();
+        master.gain.setValueAtTime(0.001, now);
+        master.gain.exponentialRampToValueAtTime(0.34, now + 0.12);
+        master.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        filt.type = "lowpass";
+        filt.frequency.setValueAtTime(140, now);
+        filt.frequency.exponentialRampToValueAtTime(780, now + 0.3);
+        filt.frequency.exponentialRampToValueAtTime(100, now + duration);
+        [freq, freq * 1.009, freq * 2, freq * 0.5].forEach((f, idx) => {
+          const osc = ac.createOscillator();
+          osc.type = idx === 3 ? "sine" : "sawtooth";
+          osc.frequency.setValueAtTime(f, now);
+          osc.frequency.exponentialRampToValueAtTime(f * 0.95, now + duration);
+          osc.connect(filt); osc.start(now); osc.stop(now + duration + 0.05);
+        });
+        filt.connect(master); master.connect(ac.destination);
+      }
+
+      function playThunderBoom() {
+        if (!chkSfx.checked) return;
+        const ac = getAudio(), now = ac.currentTime, len = ac.sampleRate * 1.6;
+        const buf = ac.createBuffer(1, len, ac.sampleRate), data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ac.sampleRate * 0.45));
+        const src = ac.createBufferSource(); src.buffer = buf;
+        const filt = ac.createBiquadFilter(); filt.type = "lowpass";
+        filt.frequency.setValueAtTime(1200, now); filt.frequency.exponentialRampToValueAtTime(90, now + 1.5);
+        const g = ac.createGain(); g.gain.setValueAtTime(0.42, now); g.gain.exponentialRampToValueAtTime(0.001, now + 1.6);
+        src.connect(filt); filt.connect(g); g.connect(ac.destination); src.start(now);
+        playHit(115);
+      }
+
+      function playHit(pitch = 125) {
+        if (!chkSfx.checked) return;
+        const ac = getAudio(), now = ac.currentTime;
+        const osc = ac.createOscillator(), gain = ac.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(pitch, now); osc.frequency.exponentialRampToValueAtTime(26, now + 0.32);
+        gain.gain.setValueAtTime(0.55, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        osc.connect(gain); gain.connect(ac.destination); osc.start(now); osc.stop(now + 0.38);
+      }
+
+      function playRecordScratch() {
+        if (!chkSfx.checked) return;
+        const ac = getAudio(), now = ac.currentTime;
+        const osc = ac.createOscillator(), gain = ac.createGain(), filt = ac.createBiquadFilter();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(980, now);
+        osc.frequency.exponentialRampToValueAtTime(190, now + 0.11);
+        osc.frequency.exponentialRampToValueAtTime(1360, now + 0.22);
+        osc.frequency.exponentialRampToValueAtTime(135, now + 0.36);
+        filt.type = "bandpass"; filt.frequency.setValueAtTime(1450, now); filt.Q.setValueAtTime(2.5, now);
+        gain.gain.setValueAtTime(0.32, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+        osc.connect(filt); filt.connect(gain); gain.connect(ac.destination); osc.start(now); osc.stop(now + 0.4);
+      }
+
+      function playPop(freq = 560) {
+        if (!chkSfx.checked) return;
+        const ac = getAudio(), now = ac.currentTime;
+        const osc = ac.createOscillator(), gain = ac.createGain();
+        osc.type = "triangle"; osc.frequency.setValueAtTime(freq, now); osc.frequency.exponentialRampToValueAtTime(freq * 1.5, now + 0.08);
+        gain.gain.setValueAtTime(0.2, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.connect(gain); gain.connect(ac.destination); osc.start(now); osc.stop(now + 0.11);
+      }
+
+      // Funny "left the group" descending boop
+      function playLeaveTone() {
+        if (!chkSfx.checked) return;
+        const ac = getAudio(), now = ac.currentTime;
+        const osc = ac.createOscillator(), gain = ac.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.exponentialRampToValueAtTime(160, now + 0.28);
+        gain.gain.setValueAtTime(0.26, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+        osc.connect(gain); gain.connect(ac.destination); osc.start(now); osc.stop(now + 0.34);
+      }
+
+      function playSuccessChord() {
+        if (!chkSfx.checked) return;
+        const ac = getAudio(), now = ac.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          const osc = ac.createOscillator(), gain = ac.createGain(), t = now + i * 0.055;
+          osc.type = "sine"; osc.frequency.setValueAtTime(f, t);
+          gain.gain.setValueAtTime(0.001, t); gain.gain.linearRampToValueAtTime(0.14, t + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+          osc.connect(gain); gain.connect(ac.destination); osc.start(t); osc.stop(t + 0.55);
+        });
+      }
+
+      function fallbackSpeak(text, rate = 1.0) {
+        if (!chkTts.checked || customVoiceAudio || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.rate = rate;
+          window.speechSynthesis.speak(u);
+        } catch {}
+      }
+
+      /* ================= 3. 25.5-SECOND HIGH-HOOK TIMELINE (9 SCENES) ================= */
+      let timers = [], progRaf = 0, countRaf = 0;
+
+      function setCue(timeStr, line) {
+        if (cueTime) cueTime.textContent = `🎙️ CUE · ${timeStr}`;
+        if (cueText) cueText.textContent = line;
+      }
 
       function setScene(key) {
         Object.entries(scenes).forEach(([k, el]) => el.classList.toggle("active", k === key));
         const light = key === "app" || key === "outro";
-        const cinema = key === "portal" || key === "mask" || key === "doom";
+        const cinema = ["hook", "portal", "mask", "doom"].includes(key);
         stage.classList.toggle("is-light", light);
         stage.classList.toggle("is-cinema", cinema);
         photoBg1.classList.toggle("is-on", key === "portal" && hasPhoto1);
         photoBg2.classList.toggle("is-on", key === "mask" && hasPhoto2);
-        bgMode = light ? "light" : key === "twist" ? "twist" : key === "mask" ? "mask" : key === "doom" ? "doom" : "portal";
+        bgMode = light || key === "features" ? "light" : ["twist", "chat"].includes(key) ? "twist" : key;
       }
 
       function triggerFlash(kind = "pop") {
@@ -1105,15 +1072,29 @@
         stage.classList.add(hard ? "shake-hard" : "shake-soft");
       }
 
+      function animateTotalCounter(target = 4800, dur = 750) {
+        const t0 = performance.now();
+        const step = now => {
+          const p = Math.min(1, (now - t0) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = Math.round(target * eased);
+          if (liveTotalEl) liveTotalEl.textContent = "₹" + val.toLocaleString("en-IN");
+          if (p < 1) countRaf = requestAnimationFrame(step);
+        };
+        countRaf = requestAnimationFrame(step);
+      }
+
       function stopReel() {
         timers.forEach(clearTimeout); timers = [];
-        cancelAnimationFrame(progRaf);
+        cancelAnimationFrame(progRaf); cancelAnimationFrame(countRaf);
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         if (customVoiceAudio) { customVoiceAudio.pause(); customVoiceAudio.currentTime = 0; }
         progBar.style.width = "0%";
+        if (liveTotalEl) liveTotalEl.textContent = "₹0";
         lightningBolts = [];
         doomMask.classList.remove("eyes-lit");
-        ["b1", "b2", "b3", "settled-stamp"].forEach(id => document.getElementById(id)?.classList.remove("show"));
+        ["c1", "c2", "c3", "c4", "f1", "f2", "f3", "settled-stamp"].forEach(id => document.getElementById(id)?.classList.remove("show"));
+        setCue("READY", "Hit Play or Record Mic — har scene ki line yahan live flash hogi!");
         setScene("idle");
       }
 
@@ -1122,7 +1103,7 @@
       function playReel() {
         stopReel();
         const startTime = performance.now();
-        if (chkVoice.checked && customVoiceAudio) { customVoiceAudio.currentTime = 0; customVoiceAudio.play().catch(() => {}); }
+        if (customVoiceAudio) { customVoiceAudio.currentTime = 0; customVoiceAudio.play().catch(() => {}); }
 
         const tickProg = now => {
           const pct = Math.min(100, ((now - startTime) / TOTAL_MS) * 100);
@@ -1131,95 +1112,127 @@
         };
         progRaf = requestAnimationFrame(tickProg);
 
-        // 0.0s — SCENE 1: EMERALD GOTHIC PORTAL + 12.18.26
-        setScene("portal");
-        playDoomDrone(3.9);
-        speak("December eighteen... the shadows awaken.", { rate: 0.88, pitch: 0.86 });
+        // 0.0s — SCENE 1: 0-SECOND SLAM HOOK
+        setScene("hook");
+        triggerFlash("red");
+        triggerShake(true);
+        spawnLightning("#ef4444");
+        playBraam(2.2, 52);
+        playHit(130);
+        setCue("0.0s – 2.3s (DEEP)", "“Duniya aaj raat khatam hone wali hai...”");
+        fallbackSpeak("The world ends tonight.", 0.92);
 
-        schedule(2200, () => { spawnLightning("#4ade80"); playHit(90); });
+        // 2.3s — SCENE 2: EMERALD GOTHIC PORTAL
+        schedule(2300, () => {
+          triggerFlash("emerald");
+          setScene("portal");
+          spawnLightning("#4ade80");
+          playBraam(2.6, 46);
+          setCue("2.3s – 5.2s (HEAVY)", "“December eighteen... na koi Avenger bachega, na koi mercy.”");
+          fallbackSpeak("December eighteen. No Avengers. No mercy.", 0.92);
+        });
 
-        // 4.0s — SCENE 2: HOODED IRON MASK IN EMERALD MIST
-        schedule(4000, () => {
+        // 5.2s — SCENE 3: HOODED IRON MASK + CHAOS TICKER
+        schedule(5200, () => {
           triggerFlash("emerald");
           triggerShake(true);
           setScene("mask");
           playThunderBoom();
           spawnLightning("#86efac");
-          speak("No hero can save you now.", { rate: 0.9, pitch: 0.85 });
+          setCue("5.2s – 8.2s (VILLAIN)", "“Networks dead, shehar jal rahe hain... ab koi hero tumhe nahi bacha sakta.”");
+          fallbackSpeak("Networks dead. No hero can save you now.", 0.94);
         });
 
-        // 5.6s — Mask Eyes Ignite Emerald Green!
-        schedule(5600, () => {
+        schedule(6400, () => {
           doomMask.classList.add("eyes-lit");
           spawnLightning("#4ade80");
           triggerShake(false);
           playHit(115);
         });
 
-        // 8.0s — SCENE 3: DOOMSDAY IS HERE + 3 · 2 · 1
-        schedule(8000, () => {
+        // 8.2s — SCENE 4: FAST DOOMSDAY 3 · 2 · 1
+        schedule(8200, () => {
           triggerFlash("emerald");
           triggerShake(true);
           setScene("doom");
           spawnLightning("#bbf7d0");
-          cdNum.textContent = "3";
-          cdNum.className = "countdown-num pop";
-          playBraam(2.6, 46);
-          playHit(130);
-          speak("Doomsday is here.", { rate: 0.88, pitch: 0.85 });
+          cdNum.textContent = "3"; cdNum.className = "countdown-num pop";
+          playBraam(2.1, 45); playHit(135);
+          setCue("8.2s – 10.4s (FAST)", "“Doomsday is here! Three... two... one...”");
+          fallbackSpeak("Doomsday is here! Three, two, one.", 1.05);
         });
 
-        schedule(9150, () => {
-          triggerShake(false);
-          spawnLightning("#4ade80");
-          cdNum.textContent = "2";
-          cdNum.className = "countdown-num";
-          void cdNum.offsetWidth;
-          cdNum.classList.add("pop");
-          playHit(150);
+        schedule(8950, () => {
+          triggerShake(false); spawnLightning("#4ade80");
+          cdNum.textContent = "2"; cdNum.className = "countdown-num"; void cdNum.offsetWidth; cdNum.classList.add("pop");
+          playHit(155);
         });
 
-        schedule(10300, () => {
-          triggerShake(true);
-          spawnLightning("#bbf7d0");
-          cdNum.textContent = "1";
-          cdNum.className = "countdown-num";
-          void cdNum.offsetWidth;
-          cdNum.classList.add("pop");
-          playHit(175);
+        schedule(9650, () => {
+          triggerShake(true); spawnLightning("#bbf7d0");
+          cdNum.textContent = "1"; cdNum.className = "countdown-num"; void cdNum.offsetWidth; cdNum.classList.add("pop");
+          playHit(180);
         });
 
-        // 11.4s — SCENE 4: RECORD SCRATCH + COMEDY TWIST
-        schedule(11400, () => {
+        // 10.4s — SCENE 5: RECORD SCRATCH COMEDY TWIST
+        schedule(10400, () => {
           triggerFlash("pop");
           triggerShake(true);
           playRecordScratch();
           setScene("twist");
-          speak("Wait a second... who's paying for the last dinner?", { rate: 1.08, pitch: 1.05 });
+          setCue("10.4s – 12.8s (FUNNY!)", "“Oye ruk jaa bhai! Last dinner ka ₹4,800 ka bill kaun bharega?!”");
+          fallbackSpeak("Wait a second! Who's paying for the last dinner?", 1.1);
         });
 
-        schedule(12500, () => { document.getElementById("b1").classList.add("show"); playPop(520); });
-        schedule(13350, () => { document.getElementById("b2").classList.add("show"); playPop(610); });
-        schedule(14200, () => { document.getElementById("b3").classList.add("show"); playPop(700); });
+        // 12.8s — SCENE 6: FRANTIC GROUP CHAT + KABIR LEFT GROUP
+        schedule(12800, () => {
+          setScene("chat");
+          setCue("12.8s – 16.8s (FAST GOSSIP)", "“Ek bolega UPI down hai, doosra popcorn ginaayega... aur teesra group chhod ke bhaag jaayega!”");
+          fallbackSpeak("One says UPI is down, one counts popcorn, and Kabir just left the group!", 1.08);
+        });
 
-        // 15.2s — SCENE 5: ERBIUM BILL SPLIT UI
-        schedule(15200, () => {
+        schedule(13100, () => { document.getElementById("c1").classList.add("show"); playPop(520); });
+        schedule(14000, () => { document.getElementById("c2").classList.add("show"); playPop(610); });
+        schedule(14900, () => { document.getElementById("c3").classList.add("show"); playPop(700); });
+        schedule(15800, () => {
+          document.getElementById("c4").classList.add("show");
+          triggerShake(false);
+          playLeaveTone();
+        });
+
+        // 16.8s — SCENE 7: ERBIUM LIVE BILL SPLIT
+        schedule(16800, () => {
           triggerFlash("pop");
           setScene("app");
           playSuccessChord();
-          speak("No drama. Split it in two seconds with Erbium.", { rate: 1.04, pitch: 1.02 });
+          animateTotalCounter(4800, 750);
+          setCue("16.8s – 20.0s (SMOOTH)", "“Drama chhodo, Erbium kholo — 2 second mein exact split aur 1-tap UPI QR se settle!”");
+          fallbackSpeak("No drama. Split it in two seconds with Erbium.", 1.05);
         });
 
-        schedule(16700, () => {
+        schedule(18550, () => {
           document.getElementById("settled-stamp").classList.add("show");
           playPop(840);
         });
 
-        // 17.9s — SCENE 6: ERBIUM OUTRO
-        schedule(17900, () => {
+        // 20.0s — SCENE 8: 3-FEATURE RAPID FLEX
+        schedule(20000, () => {
+          setScene("features");
+          setCue("20.0s – 22.8s (PUNCHY)", "“Itemized splits, PDF receipts, aur zero ads — sab bilkul free!”");
+          fallbackSpeak("Itemized splits, PDF receipts, and zero ads, completely free.", 1.06);
+        });
+
+        schedule(20200, () => { document.getElementById("f1").classList.add("show"); playPop(580); });
+        schedule(21000, () => { document.getElementById("f2").classList.add("show"); playPop(690); });
+        schedule(21800, () => { document.getElementById("f3").classList.add("show"); playPop(810); });
+
+        // 22.8s — SCENE 9: OUTRO + VIRAL CTA
+        schedule(22800, () => {
+          triggerFlash("pop");
           setScene("outro");
           playSuccessChord();
-          speak("Erbium dot info. Split bills before Doomsday.", { rate: 1.02, pitch: 1.0 });
+          setCue("22.8s – 25.5s (CTA)", "“Erbium dot info! Duniya khatam hone se pehle apna hisaab clear kar lo!”");
+          fallbackSpeak("Erbium dot info. Split bills before Doomsday.", 1.04);
         });
       }
 
@@ -1227,14 +1240,14 @@
       document.getElementById("btn-stage-play").addEventListener("click", playReel);
       document.getElementById("btn-stop").addEventListener("click", stopReel);
       document.getElementById("btn-clean").addEventListener("click", () => {
-        document.body.classList.add("clean-mode"); resizeCanvas(); stopReel(); setTimeout(playReel, 800);
+        document.body.classList.add("clean-mode"); resizeCanvas(); stopReel(); setTimeout(playReel, 700);
       });
       document.addEventListener("keydown", e => {
         if (e.key === "Escape") { document.body.classList.remove("clean-mode"); resizeCanvas(); }
         else if (e.code === "Space" && document.body.classList.contains("clean-mode")) { e.preventDefault(); playReel(); }
       });
 
-      /* ================= 5. 1-CLICK AUTO-RECORD & DOWNLOAD 20s VIDEO ================= */
+      /* ================= 4. 1-CLICK AUTO-RECORD & DOWNLOAD 25s VIDEO ================= */
       document.getElementById("btn-download").addEventListener("click", async () => {
         if (!navigator.mediaDevices?.getDisplayMedia) {
           alert("Direct video download laptop Chrome ya Edge par chalega.");
@@ -1267,7 +1280,7 @@
             const blob = new Blob(chunks, { type: mime || "video/webm" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
-            a.href = url; a.download = `erbium-doomsday-20s.${ext}`;
+            a.href = url; a.download = `erbium-doomsday-25s.${ext}`;
             document.body.appendChild(a); a.click(); a.remove();
             setTimeout(() => URL.revokeObjectURL(url), 3000);
           };
