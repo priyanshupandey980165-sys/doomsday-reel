@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Erbium × Doomsday — 12s Promo Reel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@500;700;800&family=JetBrains+Mono:wght@600;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --doom-green: #22c55e;
+      --doom-red: #ef4444;
+      --erb-green: #5c8d6b;
+      --erb-deep: #243a2c;
+      --erb-paper: #f5f8f2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #070a09;
+      color: #f8fafc;
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    /* ===== 9:16 REEL STAGE ===== */
+    .stage-wrap {
+      position: relative;
+      height: min(92vh, 840px);
+      aspect-ratio: 9 / 16;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #040706;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.85), 0 0 0 1.5px rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+
+    body.clean-mode {
+      padding: 0;
+      background: #000;
+    }
+    body.clean-mode .controls { display: none !important; }
+    body.clean-mode .stage-wrap {
+      height: 100vh;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    #fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .scanlines {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      opacity: 0.7;
+      transition: opacity 0.4s ease;
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 42%, rgba(0, 0, 0, 0.78) 100%);
+      transition: opacity 0.4s ease;
+    }
+
+    .stage-wrap.is-light .scanlines,
+    .stage-wrap.is-light .vignette { opacity: 0; }
+
+    .flash-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      background: #fff;
+      opacity: 0;
+    }
+    .flash-overlay.pop { animation: flashPop 0.35s ease-out forwards; }
+    .flash-overlay.red { background: #ef4444; animation: flashPop 0.45s ease-out forwards; }
+    @keyframes flashPop {
+      0% { opacity: 0.88; }
+      100% { opacity: 0; }
+    }
+
+    /* Screen Shake */
+    .stage-wrap.shake-hard { animation: shakeHard 0.38s cubic-bezier(.36,.07,.19,.97) both; }
+    .stage-wrap.shake-soft { animation: shakeSoft 0.28s ease both; }
+    @keyframes shakeHard {
+      10%, 90% { transform: translate3d(-4px, 2px, 0) scale(1.015); }
+      20%, 80% { transform: translate3d(6px, -3px, 0) scale(1.02); }
+      30%, 50%, 70% { transform: translate3d(-8px, 4px, 0) scale(1.02); }
+      40%, 60% { transform: translate3d(8px, -2px, 0) scale(1.015); }
+    }
+    @keyframes shakeSoft {
+      25% { transform: translate3d(-3px, 2px, 0); }
+      50% { transform: translate3d(3px, -2px, 0); }
+      75% { transform: translate3d(-2px, 1px, 0); }
+    }
+
+    /* Progress Bar at Top */
+    .reel-progress {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.18);
+      z-index: 30;
+      overflow: hidden;
+    }
+    .reel-progress span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: #fff;
+      border-radius: 99px;
+    }
+    .stage-wrap.is-light .reel-progress { background: rgba(31, 46, 36, 0.14); }
+    .stage-wrap.is-light .reel-progress span { background: var(--erb-green); }
+
+    /* ===== SCENES ===== */
+    .scene {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 24px;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .scene.active { opacity: 1; pointer-events: auto; }
+
+    /* Tap-to-Start Overlay (Idle) */
+    #scene-idle {
+      background: radial-gradient(circle at 50% 42%, rgba(34, 197, 94, 0.18), rgba(4, 7, 6, 0.94));
+      gap: 14px;
+    }
+    .idle-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.12);
+      color: #86efac;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .idle-title {
+      font-family: "Anton", sans-serif;
+      font-size: 2.8rem;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .idle-play-btn {
+      margin-top: 8px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: 0;
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: #fff;
+      font-family: "Sora", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(34, 197, 94, 0.4);
+      transition: transform 0.16s ease;
+    }
+    .idle-play-btn:hover { transform: scale(1.05); }
+
+    /* SCENE 1: APOCALYPTIC WARNING */
+    .alert-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(239, 68, 68, 0.8);
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      animation: blinkAlert 0.45s steps(2) infinite;
+      margin-bottom: 22px;
+    }
+    .alert-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #ef4444;
+      box-shadow: 0 0 10px #ef4444;
+    }
+    @keyframes blinkAlert { 50% { opacity: 0.45; } }
+
+    .warn-text {
+      font-family: "Sora", sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #d1fae5;
+      text-shadow: 0 0 24px rgba(34, 197, 94, 0.55);
+      animation: slowZoom 2.4s ease-out forwards;
+    }
+    .earth-orb {
+      width: 118px;
+      height: 118px;
+      margin: 26px 0 14px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 30%, #4ade80 0%, #166534 38%, #052e16 74%, #020617 100%);
+      box-shadow:
+        0 0 55px rgba(34, 197, 94, 0.45),
+        inset -20px -18px 34px rgba(0, 0, 0, 0.82),
+        0 0 0 1px rgba(134, 239, 172, 0.3);
+      position: relative;
+      animation: earthPulse 2.4s ease-out forwards;
+    }
+    .earth-orb::after {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 1px dashed rgba(239, 68, 68, 0.5);
+      animation: spinRing 5s linear infinite;
+    }
+    @keyframes earthPulse {
+      from { transform: scale(0.75); opacity: 0; }
+      to { transform: scale(1.08); opacity: 1; }
+    }
+    @keyframes spinRing { to { transform: rotate(360deg); } }
+    @keyframes slowZoom {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1.05); opacity: 1; }
+    }
+
+    /* SCENE 2: DOOMSDAY IS HERE + COUNTDOWN */
+    .glitch-title {
+      position: relative;
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 4.1rem;
+      line-height: 0.94;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #f0fdf4;
+      text-shadow: 0 0 36px rgba(34, 197, 94, 0.7), 0 8px 30px rgba(0, 0, 0, 0.9);
+      animation: slamIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .glitch-title::before,
+    .glitch-title::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .glitch-title::before {
+      color: #ef4444;
+      clip-path: inset(12% 0 56% 0);
+      animation: glitchL 0.24s infinite alternate-reverse;
+    }
+    .glitch-title::after {
+      color: #22c55e;
+      clip-path: inset(60% 0 10% 0);
+      animation: glitchR 0.2s infinite alternate;
+    }
+    @keyframes slamIn {
+      0% { transform: scale(2.1); opacity: 0; filter: blur(8px); }
+      100% { transform: scale(1); opacity: 1; filter: blur(0); }
+    }
+    @keyframes glitchL {
+      0% { transform: translate(-4px, -1px); }
+      100% { transform: translate(4px, 2px); }
+    }
+    @keyframes glitchR {
+      0% { transform: translate(4px, 1px); }
+      100% { transform: translate(-4px, -2px); }
+    }
+
+    .countdown-num {
+      margin-top: 26px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 5.2rem;
+      font-weight: 800;
+      color: #ef4444;
+      text-shadow: 0 0 40px rgba(239, 68, 68, 0.85);
+      min-height: 110px;
+      display: grid;
+      place-items: center;
+    }
+    .countdown-num.pop { animation: countPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    @keyframes countPop {
+      0% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* SCENE 3: COMEDY TWIST */
+    #scene-twist {
+      background: radial-gradient(circle at 50% 35%, #271710 0%, #120b09 100%);
+      gap: 14px;
+    }
+    .twist-tag {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #facc15;
+      color: #111827;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transform: rotate(-3deg);
+      animation: popBounce 0.36s cubic-bezier(0.34, 1.6, 0.64, 1) both;
+    }
+    .twist-headline {
+      font-family: "Anton", sans-serif;
+      font-size: 3.1rem;
+      line-height: 1.02;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      animation: popBounce 0.42s 0.06s cubic-bezier(0.34, 1.5, 0.64, 1) both;
+    }
+    .twist-headline span { color: #facc15; }
+    .excuses {
+      width: 100%;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bubble {
+      padding: 11px 15px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(18px) scale(0.92);
+    }
+    .bubble b { color: #fde047; margin-right: 6px; }
+    .bubble.show { animation: bubbleIn 0.34s cubic-bezier(0.34, 1.4, 0.64, 1) forwards; }
+    .bubble.right { align-self: flex-end; background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.45); }
+    @keyframes bubbleIn {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes popBounce {
+      0% { transform: scale(0.45) rotate(-6deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    /* SCENE 4: ERBIUM APP MOCKUP REVEAL */
+    #scene-app {
+      background: linear-gradient(160deg, #f5f8f2 0%, #e4f0e7 100%);
+      color: #1f2e24;
+      gap: 14px;
+    }
+    .app-kicker {
+      font-family: "Sora", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--erb-green);
+      animation: fadeSlideUp 0.35s ease both;
+    }
+    .app-headline {
+      font-family: "Sora", sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.12;
+      color: #16241b;
+      animation: fadeSlideUp 0.38s 0.05s ease both;
+    }
+    .mock-card {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 18px;
+      border: 1.5px solid rgba(92, 141, 107, 0.35);
+      box-shadow: 0 20px 44px rgba(36, 58, 44, 0.15);
+      text-align: left;
+      animation: cardPopUp 0.45s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .mock-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed rgba(31, 46, 36, 0.14);
+      margin-bottom: 12px;
+    }
+    .mock-top small { display: block; font-size: 0.72rem; color: #5d7163; font-weight: 700; }
+    .mock-top b { font-family: "Sora", sans-serif; font-size: 1.05rem; }
+    .mock-total {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--erb-deep);
+    }
+    .split-list { display: flex; flex-direction: column; gap: 9px; }
+    .split-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: 13px;
+      background: #f5f8f2;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .split-who { display: flex; align-items: center; gap: 8px; }
+    .split-av {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 0.85rem; background: #dcebe0;
+    }
+    .split-amt {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 800;
+      color: #16986d;
+    }
+    .settled-stamp {
+      margin-top: 13px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #16986d, #0f7654);
+      color: #fff;
+      font-family: "Sora", sans-serif;
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.85);
+    }
+    .settled-stamp.show { animation: stampPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    @keyframes stampPop { to { opacity: 1; transform: scale(1); } }
+    @keyframes cardPopUp {
+      from { opacity: 0; transform: translateY(28px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SCENE 5: ERBIUM OUTRO */
+    #scene-outro {
+      background: radial-gradient(circle at 50% 38%, #edf6ef 0%, #dcebe0 100%);
+      color: #16241b;
+      gap: 14px;
+    }
+    .outro-tile {
+      width: 112px;
+      height: 112px;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 22px 46px rgba(53, 91, 65, 0.34);
+      animation: popBounce 0.55s cubic-bezier(0.34, 1.5, 0.64, 1) both;
+    }
+    .outro-tile svg { width: 100%; height: 100%; display: block; }
+    .outro-brand {
+      font-family: "Sora", sans-serif;
+      font-size: 2.55rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      animation: fadeSlideUp 0.4s 0.1s ease both;
+    }
+    .outro-tag {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #466150;
+      max-width: 260px;
+      line-height: 1.35;
+      animation: fadeSlideUp 0.4s 0.18s ease both;
+    }
+    .outro-url {
+      margin-top: 6px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: #1f2e24;
+      color: #ffffff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      box-shadow: 0 14px 32px rgba(31, 46, 36, 0.28);
+      animation: popBounce 0.45s 0.25s cubic-bezier(0.34, 1.5, 0.64, 1) both;
+    }
+    .outro-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #5c7163;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      animation: fadeSlideUp 0.4s 0.32s ease both;
+    }
+
+    /* ===== SIDE STUDIO CONTROLS (Hidden in Clean Recording Mode) ===== */
+    .controls {
+      width: 320px;
+      background: #111815;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .controls h2 {
+      font-family: "Sora", sans-serif;
+      font-size: 1.15rem;
+      color: #ecfdf5;
+    }
+    .controls p {
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: #94a3b8;
+    }
+    .ctrl-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 0;
+      font-family: "Sora", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .ctrl-btn:active { transform: scale(0.97); }
+    .ctrl-btn.primary { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; }
+    .ctrl-btn.accent { background: #facc15; color: #111827; }
+    .ctrl-btn.ghost { background: rgba(255, 255, 255, 0.08); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.12); }
+    .ctrl-row { display: flex; flex-direction: column; gap: 6px; }
+    .ctrl-row label { font-size: 0.74rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; }
+    .ctrl-row select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #0a0f0d;
+      color: #fff;
+      font-size: 0.8rem;
+    }
+    .toggle-line {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.82rem; font-weight: 600; color: #cbd5e1;
+      padding: 6px 2px;
+    }
+    .toggle-line input { width: 17px; height: 17px; accent-color: #22c55e; }
+    .tip-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px dashed rgba(34, 197, 94, 0.4);
+      font-size: 0.75rem;
+      line-height: 1.48;
+      color: #bbf7d0;
+    }
+
+    @media (max-width: 820px) {
+      body { flex-direction: column; overflow-y: auto; }
+      .stage-wrap { height: 74vh; }
+      .controls { width: min(100%, 380px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 9:16 REEL CANVAS ===== -->
+  <div class="stage-wrap" id="stage">
+    <canvas id="fx-canvas"></canvas>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+    <div class="flash-overlay" id="flash"></div>
+    <div class="reel-progress"><span id="prog-bar"></span></div>
+
+    <!-- IDLE -->
+    <section class="scene active" id="scene-idle">
+      <div class="idle-badge">12s Auto Promo Reel</div>
+      <div class="idle-title">DOOMSDAY × ERBIUM</div>
+      <p style="font-size:0.86rem;color:#94a3b8;max-width:250px;">Includes cinematic bass SFX, glitch effects, record scratch &amp; AI voiceover.</p>
+      <button class="idle-play-btn" id="btn-stage-play">▶ Play Reel (With Voice)</button>
+    </section>
+
+    <!-- SCENE 1: APOCALYPTIC WARNING -->
+    <section class="scene" id="scene-warn">
+      <div class="alert-pill"><span class="alert-dot"></span>GLOBAL ALERT // DEC 2026</div>
+      <div class="earth-orb"></div>
+      <div class="warn-text">THE END IS NEAR</div>
+    </section>
+
+    <!-- SCENE 2: DOOMSDAY IS HERE + COUNTDOWN -->
+    <section class="scene" id="scene-doom">
+      <div class="glitch-title" data-text="DOOMSDAY IS HERE.">DOOMSDAY<br>IS HERE.</div>
+      <div class="countdown-num" id="cd-num">3</div>
+    </section>
+
+    <!-- SCENE 3: COMEDY TWIST -->
+    <section class="scene" id="scene-twist">
+      <div class="twist-tag">WAIT A SECOND...</div>
+      <div class="twist-headline">BUT WHO'S PAYING<br>THE <span>LAST DINNER?</span> 💀</div>
+      <div class="excuses">
+        <div class="bubble" id="b1"><b>Rohan:</b> "Bhai mera UPI server down hai 😭"</div>
+        <div class="bubble right" id="b2"><b>Aman:</b> "Main washroom jaake aata hoon..."</div>
+        <div class="bubble" id="b3"><b>Kabir:</b> "Tu de de, duniya bachi toh de dunga 💀"</div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: ERBIUM LIVE SPLIT UI -->
+    <section class="scene" id="scene-app">
+      <div class="app-kicker">No Drama. Just Math.</div>
+      <div class="app-headline">Split it in 2 seconds<br>with Erbium.</div>
+      <div class="mock-card">
+        <div class="mock-top">
+          <div>
+            <small>🍕 LAST DINNER · 4 FRIENDS</small>
+            <b>Doomsday Squad</b>
+          </div>
+          <div class="mock-total">₹4,800</div>
+        </div>
+        <div class="split-list">
+          <div class="split-item"><span class="split-who"><span class="split-av">😎</span> You (Paid)</span><span class="split-amt">+₹3,600</span></div>
+          <div class="split-item"><span class="split-who"><span class="split-av">🦊</span> Rohan</span><span class="split-amt">₹1,200</span></div>
+          <div class="split-item"><span class="split-who"><span class="split-av">🚀</span> Aman</span><span class="split-amt">₹1,200</span></div>
+          <div class="split-item"><span class="split-who"><span class="split-av">🐼</span> Kabir</span><span class="split-amt">₹1,200</span></div>
+        </div>
+        <div class="settled-stamp" id="settled-stamp">✓ 1-Tap UPI QR · All Settled!</div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: OUTRO LOGO REVEAL -->
+    <section class="scene" id="scene-outro">
+      <div class="outro-tile">
+        <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gOut" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#659b75"/>
+              <stop offset="100%" stop-color="#355b41"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" fill="url(#gOut)"/>
+          <text x="72" y="128" fill="#fff" opacity="0.82" font-family="JetBrains Mono, monospace" font-size="48" font-weight="700">68</text>
+          <text x="440" y="130" text-anchor="end" fill="#fff" opacity="0.92" font-family="DM Sans, sans-serif" font-size="56" font-weight="800">₹</text>
+          <text x="256" y="312" text-anchor="middle" fill="#fff" font-family="Sora, sans-serif" font-size="184" font-weight="800">Er</text>
+          <circle cx="192" cy="378" r="15" fill="#fff"/>
+          <circle cx="320" cy="378" r="15" fill="#fff"/>
+          <path d="M222 396 Q256 428 290 396" stroke="#fff" stroke-width="14" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="outro-brand">Erbium</div>
+      <div class="outro-tag">Split bills before the world ends.</div>
+      <div class="outro-url">erbium.info</div>
+      <div class="outro-sub">Free · Zero Ads · Built by Team Erbium</div>
+    </section>
+  </div>
+
+  <!-- ===== STUDIO CONTROLS ===== -->
+  <aside class="controls">
+    <h2>🎬 Erbium Reel Studio</h2>
+    <p>Zero video editing needed. Cinematic bass SFX, glitch audio &amp; voiceover built right in.</p>
+
+    <button class="ctrl-btn primary" id="btn-play">▶ Play / Replay Reel</button>
+    <button class="ctrl-btn accent" id="btn-clean">📱 Clean 9:16 Mode (For Recording)</button>
+    <button class="ctrl-btn ghost" id="btn-stop">⏹ Stop</button>
+
+    <div class="ctrl-row">
+      <label for="voice-select">Voiceover Narrator</label>
+      <select id="voice-select"><option value="">Auto (Best English Voice)</option></select>
+    </div>
+
+    <label class="toggle-line">
+      <span>🎙️ AI Voiceover</span>
+      <input type="checkbox" id="chk-voice" checked />
+    </label>
+    <label class="toggle-line">
+      <span>🔊 Cinematic SFX &amp; Bass</span>
+      <input type="checkbox" id="chk-sfx" checked />
+    </label>
+
+    <div class="tip-box">
+      <b>MP4 Reel kaise banayein (0 editing):</b><br>
+      1. <b>Clean 9:16 Mode</b> dabao (yeh panel chhup jaayega — <b>Esc</b> se wapas aata hai).<br>
+      2. Laptop par <b>Win + Alt + R</b> (ya phone ka Screen Recorder with Internal Audio) ON karo.<br>
+      3. Reel apne aap 1 sec baad voice + SFX ke saath chalegi — bas 9:16 crop karke Instagram/Shorts par daal do!
+    </div>
+  </aside>
+
+  <script>
+    (() => {
+      const stage = document.getElementById("stage");
+      const flash = document.getElementById("flash");
+      const progBar = document.getElementById("prog-bar");
+      const cdNum = document.getElementById("cd-num");
+      const voiceSelect = document.getElementById("voice-select");
+      const chkVoice = document.getElementById("chk-voice");
+      const chkSfx = document.getElementById("chk-sfx");
+
+      const scenes = {
+        idle: document.getElementById("scene-idle"),
+        warn: document.getElementById("scene-warn"),
+        doom: document.getElementById("scene-doom"),
+        twist: document.getElementById("scene-twist"),
+        app: document.getElementById("scene-app"),
+        outro: document.getElementById("scene-outro")
+      };
+
+      /* ================= 1. CANVAS APOCALYPTIC PARTICLES ================= */
+      const canvas = document.getElementById("fx-canvas");
+      const ctx = canvas.getContext("2d");
+      let bgMode = "doom"; // "doom" | "twist" | "light"
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = stage.clientWidth * Math.min(window.devicePixelRatio || 1, 2);
+        canvas.height = stage.clientHeight * Math.min(window.devicePixelRatio || 1, 2);
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      for (let i = 0; i < 75; i++) {
+        particles.push({
+          x: Math.random(),
+          y: Math.random(),
+          r: Math.random() * 2.4 + 0.6,
+          vy: -(Math.random() * 0.0022 + 0.0005),
+          vx: (Math.random() - 0.5) * 0.001,
+          a: Math.random() * 0.7 + 0.25,
+          hue: Math.random() > 0.35 ? 142 : 0 // Doomsday green + red embers
+        });
+      }
+
+      let tAnim = 0;
+      function drawBg() {
+        tAnim += 0.015;
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        if (bgMode === "doom") {
+          const grd = ctx.createRadialGradient(
+            w * (0.5 + Math.sin(tAnim * 0.6) * 0.12),
+            h * 0.38,
+            w * 0.05,
+            w * 0.5,
+            h * 0.5,
+            h * 0.75
+          );
+          grd.addColorStop(0, "rgba(22, 101, 52, 0.55)");
+          grd.addColorStop(0.45, "rgba(127, 29, 29, 0.28)");
+          grd.addColorStop(1, "#030605");
+          ctx.fillStyle = grd;
+          ctx.fillRect(0, 0, w, h);
+
+          for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+            if (p.x < 0) p.x = 1;
+            if (p.x > 1) p.x = 0;
+            ctx.beginPath();
+            ctx.arc(p.x * w, p.y * h, p.r * (w / 360), 0, Math.PI * 2);
+            ctx.fillStyle = p.hue === 142
+              ? `rgba(74, 222, 128, ${p.a})`
+              : `rgba(248, 113, 113, ${p.a})`;
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(drawBg);
+      }
+      drawBg();
+
+      /* ================= 2. WEB AUDIO CINEMATIC SFX ENGINE ================= */
+      let audioCtx = null;
+      function getAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      // Avengers / Hans Zimmer style deep BRAAAM horn
+      function playBraam(duration = 2.1, freq = 55) {
+        if (!chkSfx.checked) return;
+        const ac = getAudio(), now = ac.currentTime;
+        const master = ac.createGain();
+        master.gain.setValueAtTime(0.001, now);
+        master.gain.exponentialRampToValueAtTime(0.32, now + 0.14);
+        master.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        const filter = ac.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(140, now);
+        filter.frequency.exponentialRampToValueAtTime(680, now + 0.35);
+        filter.frequency.exponentialRampToValueAtTime(110, now + duration);
+
+        [freq, freq * 1.008, freq * 2, freq * 0.5].forEach((f, idx) => {
+          const osc = ac.createOscillator();
+          osc.type = idx === 3 ? "sine" : "sawtooth";
+          osc.frequency.setValueAtTime(f, now);
+          osc.frequency.exponentialRampToValueAtTime(f * 0.96, now + duration);
+          osc.connect(filter);
+          osc.start(now);
+          osc.stop(now + duration + 0.05);
+        });
+
+        filter.connect(master);
+        master.connect(ac.destination);
+      }
+
+      // Deep countdown impact thud
+      function playHit(pitch = 110) {
+        if (!chkSfx.checked) return;
+        const ac = getAudio(), now = ac.currentTime;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(pitch, now);
+        osc.frequency.exponentialRampToValueAtTime(28, now + 0.32);
+        gain.gain.setValueAtTime(0.5, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + 0.38);
+      }
+
+      // Record Scratch for the Comedy Twist!
+      function playRecordScratch() {
+        if (!chkSfx.checked) return;
+        const ac = getAudio(), now = ac.currentTime;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(920, now);
+        osc.frequency.exponentialRampToValueAtTime(210, now + 0.11);
+        osc.frequency.exponentialRampToValueAtTime(1250, now + 0.21);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.34);
+
+        const filt = ac.createBiquadFilter();
+        filt.type = "bandpass";
+        filt.frequency.setValueAtTime(1400, now);
+        filt.Q.setValueAtTime(2.5, now);
+
+        gain.gain.setValueAtTime(0.28, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+
+        osc.connect(filt);
+        filt.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + 0.38);
+      }
+
+      // Chat bubble pop
+      function playPop(freq = 540) {
+        if (!chkSfx.checked) return;
+        const ac = getAudio(), now = ac.currentTime;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.5, now + 0.08);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + 0.11);
+      }
+
+      // Clean fintech UPI success chord
+      function playSuccessChord() {
+        if (!chkSfx.checked) return;
+        const ac = getAudio(), now = ac.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          const t = now + i * 0.06;
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.14, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(t);
+          osc.stop(t + 0.6);
+        });
+      }
+
+      /* ================= 3. VOICEOVER ENGINE (WEB SPEECH API) ================= */
+      let voices = [];
+      function loadVoices() {
+        voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+        if (!voices.length) return;
+        const prev = voiceSelect.value;
+        voiceSelect.innerHTML = `<option value="">Auto (Best English Voice)</option>`;
+        voices
+          .filter(v => /en/i.test(v.lang))
+          .forEach((v, idx) => {
+            const opt = document.createElement("option");
+            opt.value = v.name;
+            opt.textContent = `${v.name} (${v.lang})`;
+            voiceSelect.appendChild(opt);
+          });
+        if (prev) voiceSelect.value = prev;
+      }
+      if ("speechSynthesis" in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+
+      function pickBestVoice() {
+        if (voiceSelect.value) {
+          const exact = voices.find(v => v.name === voiceSelect.value);
+          if (exact) return exact;
+        }
+        return (
+          voices.find(v => /Google US English|Microsoft Guy|Microsoft Ryan|Daniel|Alex/i.test(v.name)) ||
+          voices.find(v => /en-IN|en-US|en-GB/i.test(v.lang)) ||
+          voices[0] ||
+          null
+        );
+      }
+
+      function speak(text, { rate = 1.0, pitch = 1.0, volume = 1.0 } = {}) {
+        if (!chkVoice.checked || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          const v = pickBestVoice();
+          if (v) u.voice = v;
+          u.lang = v?.lang || "en-IN";
+          u.rate = rate;
+          u.pitch = pitch;
+          u.volume = volume;
+          window.speechSynthesis.speak(u);
+        } catch {}
+      }
+
+      /* ================= 4. TIMELINE DIRECTOR (12.8 SECONDS) ================= */
+      let timers = [];
+      let progRaf = 0;
+
+      function setScene(key) {
+        Object.entries(scenes).forEach(([k, el]) => el.classList.toggle("active", k === key));
+        const light = key === "app" || key === "outro";
+        stage.classList.toggle("is-light", light);
+        bgMode = light ? "light" : key === "twist" ? "twist" : "doom";
+      }
+
+      function triggerFlash(isRed = false) {
+        flash.className = "flash-overlay";
+        void flash.offsetWidth;
+        flash.classList.add(isRed ? "red" : "pop");
+      }
+
+      function triggerShake(hard = true) {
+        stage.classList.remove("shake-hard", "shake-soft");
+        void stage.offsetWidth;
+        stage.classList.add(hard ? "shake-hard" : "shake-soft");
+      }
+
+      function stopReel() {
+        timers.forEach(clearTimeout);
+        timers = [];
+        cancelAnimationFrame(progRaf);
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        progBar.style.width = "0%";
+        ["b1", "b2", "b3", "settled-stamp"].forEach(id => document.getElementById(id)?.classList.remove("show"));
+        setScene("idle");
+      }
+
+      function schedule(ms, fn) {
+        timers.push(setTimeout(fn, ms));
+      }
+
+      function playReel() {
+        stopReel();
+        const TOTAL_MS = 12800;
+        const startTime = performance.now();
+
+        const tickProg = now => {
+          const pct = Math.min(100, ((now - startTime) / TOTAL_MS) * 100);
+          progBar.style.width = pct + "%";
+          if (pct < 100) progRaf = requestAnimationFrame(tickProg);
+        };
+        progRaf = requestAnimationFrame(tickProg);
+
+        // 0.0s — SCENE 1: APOCALYPTIC WARNING
+        setScene("warn");
+        playBraam(2.4, 52);
+        speak("Warning... the end is near.", { rate: 0.88, pitch: 0.65 });
+
+        // 2.4s — SCENE 2: DOOMSDAY IS HERE + COUNTDOWN
+        schedule(2400, () => {
+          triggerFlash(true);
+          triggerShake(true);
+          setScene("doom");
+          cdNum.textContent = "3";
+          cdNum.className = "countdown-num pop";
+          playBraam(2.2, 46);
+          playHit(130);
+          speak("Doomsday is here.", { rate: 0.9, pitch: 0.6 });
+        });
+
+        schedule(3350, () => {
+          triggerShake(false);
+          cdNum.textContent = "2";
+          cdNum.className = "countdown-num";
+          void cdNum.offsetWidth;
+          cdNum.classList.add("pop");
+          playHit(145);
+        });
+
+        schedule(4250, () => {
+          triggerShake(true);
+          cdNum.textContent = "1";
+          cdNum.className = "countdown-num";
+          void cdNum.offsetWidth;
+          cdNum.classList.add("pop");
+          playHit(165);
+        });
+
+        // 5.1s — SCENE 3: COMEDY TWIST (RECORD SCRATCH!)
+        schedule(5100, () => {
+          triggerFlash(false);
+          triggerShake(true);
+          playRecordScratch();
+          setScene("twist");
+          speak("Wait... but who's paying for the last dinner?", { rate: 1.12, pitch: 1.12 });
+        });
+
+        schedule(6000, () => { document.getElementById("b1").classList.add("show"); playPop(520); });
+        schedule(6650, () => { document.getElementById("b2").classList.add("show"); playPop(610); });
+        schedule(7300, () => { document.getElementById("b3").classList.add("show"); playPop(700); });
+
+        // 8.1s — SCENE 4: ERBIUM BILL SPLIT REVEAL
+        schedule(8100, () => {
+          triggerFlash(false);
+          setScene("app");
+          playSuccessChord();
+          speak("Split it in two seconds with Erbium.", { rate: 1.08, pitch: 1.05 });
+        });
+
+        schedule(9400, () => {
+          document.getElementById("settled-stamp").classList.add("show");
+          playPop(820);
+        });
+
+        // 10.3s — SCENE 5: OUTRO LOGO & URL
+        schedule(10300, () => {
+          setScene("outro");
+          playSuccessChord();
+          speak("Erbium dot info. Split bills before the world ends.", { rate: 1.06, pitch: 1.02 });
+        });
+      }
+
+      document.getElementById("btn-play").addEventListener("click", playReel);
+      document.getElementById("btn-stage-play").addEventListener("click", playReel);
+      document.getElementById("btn-stop").addEventListener("click", stopReel);
+
+      document.getElementById("btn-clean").addEventListener("click", () => {
+        document.body.classList.add("clean-mode");
+        resizeCanvas();
+        stopReel();
+        setTimeout(playReel, 900);
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          document.body.classList.remove("clean-mode");
+          resizeCanvas();
+        } else if (e.code === "Space" && document.body.classList.contains("clean-mode")) {
+          e.preventDefault();
+          playReel();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+<script>
+    (() => {
+      const controls = document.querySelector(".controls");
+      const stage = document.getElementById("stage");
+      const playBtn = document.getElementById("btn-play");
+      const stopBtn = document.getElementById("btn-stop");
+      if (!controls || !stage || !playBtn) return;
+
+      const dlBtn = document.createElement("button");
+      dlBtn.className = "ctrl-btn primary";
+      dlBtn.style.background = "linear-gradient(135deg, #ef4444, #b91c1c)";
+      dlBtn.textContent = "⬇ Auto-Record & Download Video";
+      controls.insertBefore(dlBtn, controls.querySelector(".ctrl-btn"));
+
+      dlBtn.addEventListener("click", async () => {
+        if (!navigator.mediaDevices?.getDisplayMedia) {
+          alert("Direct video download laptop Chrome ya Edge par chalega.");
+          return;
+        }
+        let stream = null;
+        try {
+          stream = await navigator.mediaDevices.getDisplayMedia({
+            video: { frameRate: 60 },
+            audio: true,
+            preferCurrentTab: true
+          });
+
+          document.body.classList.add("clean-mode");
+          window.dispatchEvent(new Event("resize"));
+          await new Promise(r => setTimeout(r, 250));
+
+          // Chrome mein exact 9:16 reel frame auto-crop (zero black bars)
+          try {
+            if (window.CropTarget && typeof CropTarget.fromElement === "function") {
+              const target = await CropTarget.fromElement(stage);
+              const vTrack = stream.getVideoTracks()[0];
+              if (vTrack && typeof vTrack.cropTo === "function") {
+                await vTrack.cropTo(target);
+              }
+            }
+          } catch {}
+
+          const mime = [
+            "video/mp4;codecs=avc1,mp4a.40.2",
+            "video/mp4",
+            "video/webm;codecs=vp9,opus",
+            "video/webm"
+          ].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || "";
+
+          const rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+          const chunks = [];
+          rec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+          rec.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            document.body.classList.remove("clean-mode");
+            window.dispatchEvent(new Event("resize"));
+            const ext = mime.includes("mp4") ? "mp4" : "webm";
+            const blob = new Blob(chunks, { type: mime || "video/webm" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `erbium-doomsday-reel.${ext}`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 3000);
+          };
+
+          rec.start();
+          setTimeout(() => playBtn.click(), 300);
+
+          setTimeout(() => {
+            if (rec.state !== "inactive") rec.stop();
+            stopBtn?.click();
+          }, 13600);
+        } catch {
+          stream?.getTracks().forEach(t => t.stop());
+          document.body.classList.remove("clean-mode");
+          window.dispatchEvent(new Event("resize"));
+        }
+      });
+    })();
+  </script>
