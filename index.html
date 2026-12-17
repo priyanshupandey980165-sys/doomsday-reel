@@ -5,22 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Erbium × Doomsday — 20s Cinematic Promo Reel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@500;700;800&family=JetBrains+Mono:wght@600;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@700;900&family=DM+Sans:wght@500;700;800&family=JetBrains+Mono:wght@600;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --doom-green: #22c55e;
-      --doom-red: #ef4444;
+      --doom-emerald: #10b981;
+      --doom-bright: #4ade80;
+      --doom-dark: #03110b;
       --erb-green: #5c8d6b;
       --erb-deep: #243a2c;
-      --erb-paper: #f5f8f2;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      background: #050807;
-      color: #f8fafc;
+      background: #030705;
+      color: #f0fdf4;
       font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       display: flex;
       align-items: center;
@@ -37,8 +37,8 @@
       aspect-ratio: 9 / 16;
       border-radius: 26px;
       overflow: hidden;
-      background: #020406;
-      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.9), 0 0 0 1.5px rgba(255, 255, 255, 0.12);
+      background: #020805;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.92), 0 0 0 1.5px rgba(74, 222, 128, 0.18);
       flex-shrink: 0;
     }
 
@@ -46,23 +46,45 @@
     body.clean-mode .controls { display: none !important; }
     body.clean-mode .stage-wrap { height: 100vh; border-radius: 0; box-shadow: none; }
 
+    /* Optional Uploaded Photo Backdrop Layer (Ken Burns Zoom) */
+    .photo-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.02);
+      transition: opacity 0.45s ease;
+      filter: contrast(1.12) saturate(1.1) brightness(0.75);
+    }
+    .photo-bg.is-on {
+      opacity: 0.9;
+      animation: kenBurns 4.5s ease-out forwards;
+    }
+    @keyframes kenBurns {
+      from { transform: scale(1.02); }
+      to { transform: scale(1.14); }
+    }
+
     #fx-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 1;
+      z-index: 2;
+      pointer-events: none;
     }
 
-    /* Cinematic Black Bars (Retract on Comedy Twist) */
+    /* Cinematic Black Bars */
     .cinema-bar {
       position: absolute;
       left: 0; right: 0;
-      height: 7.5%;
+      height: 7.2%;
       background: #000;
-      z-index: 15;
+      z-index: 16;
       pointer-events: none;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .cinema-bar.top { top: 0; transform: translateY(-100%); }
     .cinema-bar.bot { bottom: 0; transform: translateY(100%); }
@@ -70,21 +92,21 @@
     .stage-wrap.is-cinema .cinema-bar.bot { transform: translateY(0); }
 
     .scanlines {
-      position: absolute; inset: 0; z-index: 3; pointer-events: none;
+      position: absolute; inset: 0; z-index: 4; pointer-events: none;
       background: repeating-linear-gradient(
         to bottom,
-        rgba(255, 255, 255, 0.025) 0px,
-        rgba(255, 255, 255, 0.025) 1px,
+        rgba(74, 222, 128, 0.025) 0px,
+        rgba(74, 222, 128, 0.025) 1px,
         transparent 1px,
         transparent 4px
       );
-      opacity: 0.7;
+      opacity: 0.75;
       transition: opacity 0.4s ease;
     }
 
     .vignette {
-      position: absolute; inset: 0; z-index: 4; pointer-events: none;
-      background: radial-gradient(circle at center, transparent 38%, rgba(0, 0, 0, 0.82) 100%);
+      position: absolute; inset: 0; z-index: 5; pointer-events: none;
+      background: radial-gradient(circle at center, transparent 34%, rgba(0, 6, 3, 0.86) 100%);
       transition: opacity 0.4s ease;
     }
 
@@ -95,10 +117,9 @@
       position: absolute; inset: 0; z-index: 22; pointer-events: none;
       background: #fff; opacity: 0;
     }
-    .flash-overlay.pop { animation: flashPop 0.36s ease-out forwards; }
-    .flash-overlay.red { background: #ef4444; animation: flashPop 0.5s ease-out forwards; }
-    .flash-overlay.amber { background: #fb923c; animation: flashPop 0.55s ease-out forwards; }
-    @keyframes flashPop { 0% { opacity: 0.92; } 100% { opacity: 0; } }
+    .flash-overlay.pop { animation: flashPop 0.34s ease-out forwards; }
+    .flash-overlay.emerald { background: #4ade80; animation: flashPop 0.48s ease-out forwards; }
+    @keyframes flashPop { 0% { opacity: 0.86; } 100% { opacity: 0; } }
 
     .stage-wrap.shake-hard { animation: shakeHard 0.44s cubic-bezier(.36,.07,.19,.97) both; }
     .stage-wrap.shake-soft { animation: shakeSoft 0.28s ease both; }
@@ -119,7 +140,7 @@
       height: 3px; border-radius: 99px; background: rgba(255, 255, 255, 0.2);
       z-index: 30; overflow: hidden;
     }
-    .reel-progress span { display: block; height: 100%; width: 0%; background: #fff; border-radius: 99px; }
+    .reel-progress span { display: block; height: 100%; width: 0%; background: #4ade80; border-radius: 99px; }
     .stage-wrap.is-light .reel-progress { background: rgba(31, 46, 36, 0.14); }
     .stage-wrap.is-light .reel-progress span { background: var(--erb-green); }
 
@@ -127,103 +148,153 @@
     .scene {
       position: absolute; inset: 0; z-index: 10;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 36px 24px; text-align: center;
-      opacity: 0; pointer-events: none; transition: opacity 0.28s ease;
+      padding: 36px 22px; text-align: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
     }
     .scene.active { opacity: 1; pointer-events: auto; }
 
     /* IDLE */
     #scene-idle {
-      background: radial-gradient(circle at 50% 42%, rgba(34, 197, 94, 0.18), rgba(2, 4, 6, 0.92));
+      background: radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.22), rgba(2, 8, 5, 0.94));
       gap: 14px;
     }
     .idle-badge {
       padding: 6px 14px; border-radius: 999px;
-      border: 1px solid rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.45); background: rgba(16, 185, 129, 0.14);
       color: #86efac; font-family: "JetBrains Mono", monospace; font-size: 0.72rem;
-      letter-spacing: 0.12em; text-transform: uppercase;
+      letter-spacing: 0.14em; text-transform: uppercase;
     }
-    .idle-title { font-family: "Anton", sans-serif; font-size: 2.9rem; letter-spacing: 0.04em; line-height: 1; text-transform: uppercase; }
+    .idle-title {
+      font-family: "Cinzel", serif; font-size: 2.3rem; font-weight: 900;
+      letter-spacing: 0.08em; line-height: 1.08;
+      background: linear-gradient(180deg, #ecfdf5 0%, #4ade80 65%, #166534 100%);
+      -webkit-background-clip: text; color: transparent;
+    }
     .idle-play-btn {
       margin-top: 8px; padding: 14px 28px; border-radius: 999px; border: 0;
-      background: linear-gradient(135deg, #22c55e, #15803d); color: #fff;
+      background: linear-gradient(135deg, #10b981, #065f46); color: #fff;
       font-family: "Sora", sans-serif; font-size: 0.95rem; font-weight: 800; cursor: pointer;
-      box-shadow: 0 12px 32px rgba(34, 197, 94, 0.4); transition: transform 0.16s ease;
+      box-shadow: 0 12px 34px rgba(16, 185, 129, 0.45); transition: transform 0.16s ease;
     }
     .idle-play-btn:hover { transform: scale(1.05); }
 
-    /* SCENE 1: DEEP SPACE EARTH + ORBITAL HUD */
-    #scene-space { justify-content: space-between; padding: 11.5% 22px 12%; }
-    .hud-top {
-      width: 100%; display: flex; align-items: center; justify-content: space-between;
-      font-family: "JetBrains Mono", monospace; font-size: 0.68rem; letter-spacing: 0.12em;
-      color: rgba(148, 255, 196, 0.85); text-transform: uppercase;
+    /* ===== SCENE 1 (0s - 4.0s): EMERALD GOTHIC PORTAL + 12.18.26 ===== */
+    #scene-portal { justify-content: center; gap: 18px; }
+    .portal-emblem {
+      width: 245px; height: 245px; position: relative;
+      display: grid; place-items: center;
+      filter: drop-shadow(0 0 36px rgba(34, 197, 94, 0.55));
+      animation: portalReveal 4s ease-out forwards;
     }
-    .hud-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 10px; border-radius: 4px;
-      border: 1px solid rgba(239, 68, 68, 0.75); background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5; font-weight: 800; animation: blinkAlert 0.55s steps(2) infinite;
+    .portal-emblem.hide-svg { opacity: 0.22; }
+    .portal-emblem svg { width: 100%; height: 100%; display: block; }
+    .portal-ring-spin {
+      transform-origin: 200px 200px;
+      animation: slowSpin 18s linear infinite;
     }
-    .hud-dot { width: 7px; height: 7px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 10px #ef4444; }
-    @keyframes blinkAlert { 50% { opacity: 0.4; } }
+    .portal-date {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.42em;
+      text-indent: 0.42em;
+      color: #bbf7d0;
+      text-shadow: 0 0 18px rgba(74, 222, 128, 0.95), 0 0 36px rgba(16, 185, 129, 0.7);
+      animation: fadeSlow 1.6s 0.4s ease both;
+    }
+    .portal-kicker {
+      font-family: "Cinzel", serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: rgba(187, 247, 208, 0.78);
+      text-transform: uppercase;
+      animation: fadeSlow 1.4s 0.9s ease both;
+    }
+    @keyframes portalReveal {
+      from { transform: scale(0.84); opacity: 0; }
+      to { transform: scale(1.06); opacity: 1; }
+    }
+    @keyframes slowSpin { to { transform: rotate(360deg); } }
+    @keyframes fadeSlow { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    .space-bottom { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    .space-date {
-      font-family: "JetBrains Mono", monospace; font-size: 0.78rem; font-weight: 800;
-      letter-spacing: 0.24em; color: #f87171;
+    /* ===== SCENE 2 (4.0s - 8.0s): HOODED IRON MASK IN EMERALD MIST ===== */
+    #scene-mask { justify-content: space-between; padding: 12% 20px 13%; }
+    .mask-wrap {
+      width: 278px; height: 295px; margin: auto 0;
+      position: relative; display: grid; place-items: center;
+      filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 34px rgba(16, 185, 129, 0.42));
+      animation: maskEmerge 4s ease-out forwards;
     }
-    .space-caption {
-      font-family: "Sora", sans-serif; font-size: 1.5rem; font-weight: 800;
-      letter-spacing: 0.16em; text-transform: uppercase; color: #f0fdf4;
-      text-shadow: 0 0 28px rgba(34, 197, 94, 0.6), 0 4px 18px rgba(0, 0, 0, 0.9);
-      animation: slowZoom 3.5s ease-out forwards;
+    .mask-wrap.hide-svg { opacity: 0; }
+    .mask-wrap svg { width: 100%; height: 100%; display: block; }
+    .doom-eye {
+      fill: #020a06;
+      transition: fill 0.25s ease, filter 0.25s ease;
     }
-    @keyframes slowZoom { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1.06); opacity: 1; } }
+    .mask-wrap.eyes-lit .doom-eye {
+      fill: #86efac;
+      filter: drop-shadow(0 0 12px #4ade80) drop-shadow(0 0 24px #22c55e);
+    }
+    @keyframes maskEmerge {
+      from { transform: scale(0.9) translateY(14px); opacity: 0; }
+      to { transform: scale(1.05) translateY(0); opacity: 1; }
+    }
+    .mask-top-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.26em;
+      color: #86efac; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 4px;
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      background: rgba(3, 24, 14, 0.72);
+    }
+    .mask-caption {
+      font-family: "Cinzel", serif;
+      font-size: 1.7rem; font-weight: 900; letter-spacing: 0.1em;
+      line-height: 1.1; text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 0%, #86efac 70%, #15803d 100%);
+      -webkit-background-clip: text; color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.95));
+      animation: fadeSlow 0.8s 0.2s ease both;
+    }
 
-    /* SCENE 2: METEOR IMPACT & APOCALYPSE */
-    #scene-impact { justify-content: space-between; padding: 12% 22px 13%; }
-    .impact-warn {
-      padding: 6px 14px; border-radius: 4px;
-      background: rgba(239, 68, 68, 0.9); color: #fff;
-      font-family: "JetBrains Mono", monospace; font-size: 0.74rem; font-weight: 800;
-      letter-spacing: 0.18em; box-shadow: 0 0 28px rgba(239, 68, 68, 0.8);
+    /* ===== SCENE 3 (8.0s - 11.4s): DOOMSDAY IS HERE + COUNTDOWN ===== */
+    .doom-metal-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.34em;
+      color: #86efac; margin-bottom: 10px;
+      text-shadow: 0 0 16px rgba(34, 197, 94, 0.8);
     }
-    .impact-title {
-      font-family: "Anton", Impact, sans-serif; font-size: 3.1rem; line-height: 0.98;
-      letter-spacing: 0.04em; text-transform: uppercase; color: #fff;
-      text-shadow: 0 0 32px rgba(249, 115, 22, 0.85), 0 8px 26px rgba(0, 0, 0, 0.95);
+    .glitch-title {
+      position: relative;
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 4.35rem; line-height: 0.92; letter-spacing: 0.04em; text-transform: uppercase;
+      background: linear-gradient(180deg, #f0fdf4 0%, #86efac 48%, #166534 100%);
+      -webkit-background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 28px rgba(34, 197, 94, 0.65)) drop-shadow(0 10px 24px rgba(0, 0, 0, 0.95));
       animation: slamIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .impact-sub {
-      margin-top: 6px; font-family: "JetBrains Mono", monospace; font-size: 0.76rem;
-      letter-spacing: 0.16em; color: #fed7aa; text-transform: uppercase;
+    .glitch-title::before, .glitch-title::after {
+      content: attr(data-text); position: absolute; inset: 0; pointer-events: none;
+      -webkit-background-clip: initial; background: none;
     }
-
-    /* SCENE 3: DOOMSDAY IS HERE + COUNTDOWN */
-    .glitch-title {
-      position: relative; font-family: "Anton", Impact, sans-serif;
-      font-size: 4.3rem; line-height: 0.92; letter-spacing: 0.03em; text-transform: uppercase;
-      color: #f0fdf4; text-shadow: 0 0 38px rgba(34, 197, 94, 0.75), 0 8px 30px rgba(0, 0, 0, 0.95);
-      animation: slamIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .glitch-title::before, .glitch-title::after { content: attr(data-text); position: absolute; inset: 0; pointer-events: none; }
-    .glitch-title::before { color: #ef4444; clip-path: inset(12% 0 56% 0); animation: glitchL 0.22s infinite alternate-reverse; }
-    .glitch-title::after { color: #22c55e; clip-path: inset(60% 0 10% 0); animation: glitchR 0.18s infinite alternate; }
-    @keyframes slamIn { 0% { transform: scale(2.15); opacity: 0; filter: blur(8px); } 100% { transform: scale(1); opacity: 1; filter: blur(0); } }
+    .glitch-title::before { color: rgba(74, 222, 128, 0.78); clip-path: inset(12% 0 58% 0); animation: glitchL 0.2s infinite alternate-reverse; }
+    .glitch-title::after { color: rgba(16, 185, 129, 0.75); clip-path: inset(60% 0 10% 0); animation: glitchR 0.18s infinite alternate; }
+    @keyframes slamIn { 0% { transform: scale(2.1); opacity: 0; filter: blur(8px); } 100% { transform: scale(1); opacity: 1; filter: blur(0); } }
     @keyframes glitchL { 0% { transform: translate(-5px, -1px); } 100% { transform: translate(5px, 2px); } }
     @keyframes glitchR { 0% { transform: translate(5px, 1px); } 100% { transform: translate(-5px, -2px); } }
 
     .countdown-num {
       margin-top: 22px; font-family: "JetBrains Mono", monospace;
-      font-size: 5.4rem; font-weight: 800; color: #ef4444;
-      text-shadow: 0 0 44px rgba(239, 68, 68, 0.9); min-height: 112px; display: grid; place-items: center;
+      font-size: 5.5rem; font-weight: 800; color: #4ade80;
+      text-shadow: 0 0 42px rgba(74, 222, 128, 0.92), 0 0 80px rgba(16, 185, 129, 0.5);
+      min-height: 112px; display: grid; place-items: center;
     }
     .countdown-num.pop { animation: countPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
     @keyframes countPop { 0% { transform: scale(2); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
-    /* SCENE 4: COMEDY TWIST */
-    #scene-twist { background: radial-gradient(circle at 50% 35%, #2b1810 0%, #120a08 100%); gap: 14px; }
+    /* ===== SCENE 4 (11.4s - 15.2s): COMEDY TWIST ===== */
+    #scene-twist { background: radial-gradient(circle at 50% 35%, #2b1810 0%, #110907 100%); gap: 14px; }
     .twist-tag {
       padding: 6px 15px; border-radius: 999px; background: #facc15; color: #111827;
       font-weight: 800; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
@@ -239,7 +310,7 @@
     .bubble {
       padding: 11px 15px; border-radius: 16px;
       background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: 0.88rem; font-weight: 700; text-align: left;
+      font-size: 0.87rem; font-weight: 700; text-align: left;
       opacity: 0; transform: translateY(18px) scale(0.92);
     }
     .bubble b { color: #fde047; margin-right: 6px; }
@@ -248,8 +319,8 @@
     @keyframes bubbleIn { to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes popBounce { 0% { transform: scale(0.45) rotate(-6deg); opacity: 0; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
 
-    /* SCENE 5: ERBIUM APP MOCKUP REVEAL */
-    #scene-app { background: linear-gradient(160deg, #f5f8f2 0%, #e4f0e7 100%); color: #1f2e24; gap: 14px; }
+    /* ===== SCENE 5 (15.2s - 17.9s): ERBIUM APP MOCKUP ===== */
+    #scene-app { background: linear-gradient(160deg, #f5f8f2 0%, #e1efe5 100%); color: #1f2e24; gap: 14px; }
     .app-kicker {
       font-family: "Sora", sans-serif; font-size: 0.82rem; font-weight: 800;
       letter-spacing: 0.1em; text-transform: uppercase; color: var(--erb-green);
@@ -270,7 +341,7 @@
       padding-bottom: 12px; border-bottom: 1.5px dashed rgba(31, 46, 36, 0.14); margin-bottom: 12px;
     }
     .mock-top small { display: block; font-size: 0.72rem; color: #5d7163; font-weight: 700; }
-    .mock-top b { font-family: "Sora", sans-serif; font-size: 1.05rem; }
+    .mock-top b { font-family: "Sora", sans-serif; font-size: 1.02rem; }
     .mock-total { font-family: "JetBrains Mono", monospace; font-size: 1.38rem; font-weight: 800; color: var(--erb-deep); }
     .split-list { display: flex; flex-direction: column; gap: 9px; }
     .split-item {
@@ -291,7 +362,7 @@
     @keyframes cardPopUp { from { opacity: 0; transform: translateY(28px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* SCENE 6: ERBIUM OUTRO */
+    /* ===== SCENE 6 (17.9s - 20.0s): ERBIUM OUTRO ===== */
     #scene-outro { background: radial-gradient(circle at 50% 38%, #edf6ef 0%, #dcebe0 100%); color: #16241b; gap: 14px; }
     .outro-tile {
       width: 112px; height: 112px; border-radius: 30px; overflow: hidden;
@@ -310,36 +381,36 @@
 
     /* ===== STUDIO CONTROLS ===== */
     .controls {
-      width: 340px; max-height: 92vh; overflow-y: auto;
-      background: #101614; border: 1px solid rgba(255, 255, 255, 0.1);
+      width: 345px; max-height: 92vh; overflow-y: auto;
+      background: #0b1410; border: 1px solid rgba(74, 222, 128, 0.16);
       border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px;
     }
     .controls h2 { font-family: "Sora", sans-serif; font-size: 1.12rem; color: #ecfdf5; }
-    .controls p { font-size: 0.78rem; line-height: 1.45; color: #94a3b8; }
+    .controls p { font-size: 0.77rem; line-height: 1.45; color: #94a3b8; }
     .ctrl-btn {
       width: 100%; padding: 11px 14px; border-radius: 12px; border: 0;
-      font-family: "Sora", sans-serif; font-size: 0.85rem; font-weight: 700; cursor: pointer;
-      transition: transform 0.14s ease, opacity 0.14s ease;
+      font-family: "Sora", sans-serif; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+      transition: transform 0.14s ease;
     }
     .ctrl-btn:active { transform: scale(0.97); }
     .ctrl-btn.dl { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; }
-    .ctrl-btn.primary { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; }
+    .ctrl-btn.primary { background: linear-gradient(135deg, #10b981, #047857); color: #fff; }
     .ctrl-btn.accent { background: #facc15; color: #111827; }
-    .ctrl-btn.ghost { background: rgba(255, 255, 255, 0.08); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.12); }
+    .ctrl-btn.ghost { background: rgba(255, 255, 255, 0.07); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.12); }
     .ctrl-row { display: flex; flex-direction: column; gap: 5px; }
-    .ctrl-row label { font-size: 0.7rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; }
+    .ctrl-row label { font-size: 0.69rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; }
     .ctrl-row select {
       width: 100%; padding: 8px 10px; border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.15); background: #080d0b; color: #fff; font-size: 0.78rem;
+      border: 1px solid rgba(255, 255, 255, 0.15); background: #050b08; color: #fff; font-size: 0.78rem;
     }
-    .voice-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .voice-status { font-size: 0.72rem; color: #86efac; font-weight: 600; }
+    .btn-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mini-status { font-size: 0.71rem; color: #86efac; font-weight: 600; }
     .toggle-line { display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; font-weight: 600; color: #cbd5e1; padding: 3px 2px; }
-    .toggle-line input { width: 16px; height: 16px; accent-color: #22c55e; }
+    .toggle-line input { width: 16px; height: 16px; accent-color: #10b981; }
     .tip-box {
       padding: 10px 12px; border-radius: 12px;
-      background: rgba(34, 197, 94, 0.09); border: 1px dashed rgba(34, 197, 94, 0.35);
-      font-size: 0.73rem; line-height: 1.45; color: #bbf7d0;
+      background: rgba(16, 185, 129, 0.1); border: 1px dashed rgba(74, 222, 128, 0.35);
+      font-size: 0.72rem; line-height: 1.45; color: #bbf7d0;
     }
 
     @media (max-width: 860px) {
@@ -351,8 +422,10 @@
 </head>
 <body>
 
-  <!-- ===== 9:16 REEL CANVAS ===== -->
+  <!-- ===== 9:16 REEL STAGE ===== -->
   <div class="stage-wrap" id="stage">
+    <div class="photo-bg" id="photo-bg-1"></div>
+    <div class="photo-bg" id="photo-bg-2"></div>
     <canvas id="fx-canvas"></canvas>
     <div class="cinema-bar top"></div>
     <div class="cinema-bar bot"></div>
@@ -363,59 +436,171 @@
 
     <!-- IDLE -->
     <section class="scene active" id="scene-idle">
-      <div class="idle-badge">20s Cinematic Promo Reel</div>
-      <div class="idle-title">DOOMSDAY × ERBIUM</div>
-      <p style="font-size:0.85rem;color:#94a3b8;max-width:255px;">3D-style space Earth, meteor strike, lightning, cinematic bass SFX &amp; voiceover.</p>
+      <div class="idle-badge">20s Doomsday Edition</div>
+      <div class="idle-title">DOOMSDAY<br>× ERBIUM</div>
+      <p style="font-size:0.84rem;color:#94a3b8;max-width:260px;">Emerald Gothic Portal, Hooded Iron Mask, Arcane Lightning, Bass SFX &amp; Voiceover.</p>
       <button class="idle-play-btn" id="btn-stage-play">▶ Play 20s Reel</button>
     </section>
 
-    <!-- SCENE 1 (0s - 3.8s): DEEP SPACE EARTH + ORBITAL ALERT -->
-    <section class="scene" id="scene-space">
-      <div class="hud-top">
-        <span>ORBIT // SAT-68</span>
-        <span class="hud-pill"><span class="hud-dot"></span>ANOMALY</span>
+    <!-- SCENE 1 (0s - 4.0s): EMERALD GOTHIC PORTAL + 12.18.26 -->
+    <section class="scene" id="scene-portal">
+      <div class="portal-emblem" id="portal-emblem">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="stainedGlow" cx="50%" cy="48%" r="52%">
+              <stop offset="0%" stop-color="#bbf7d0" stop-opacity="0.95"/>
+              <stop offset="35%" stop-color="#22c55e" stop-opacity="0.72"/>
+              <stop offset="72%" stop-color="#064e3b" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#020c07" stop-opacity="1"/>
+            </radialGradient>
+            <linearGradient id="forgedIron" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#374151"/>
+              <stop offset="45%" stop-color="#111827"/>
+              <stop offset="100%" stop-color="#050b08"/>
+            </linearGradient>
+            <clipPath id="innerPortal"><circle cx="200" cy="200" r="142"/></clipPath>
+          </defs>
+
+          <!-- Stained Glass Emerald Backlight -->
+          <circle cx="200" cy="200" r="144" fill="url(#stainedGlow)"/>
+
+          <!-- Gothic Cathedral Window Mullions -->
+          <g clip-path="url(#innerPortal)" stroke="#05110b" stroke-width="6.5" fill="none" opacity="0.9">
+            <path d="M90 40 Q125 180 95 360"/>
+            <path d="M145 40 Q165 180 140 360"/>
+            <path d="M255 40 Q235 180 260 360"/>
+            <path d="M310 40 Q275 180 305 360"/>
+            <path d="M55 145 Q200 95 345 145"/>
+            <path d="M55 245 Q200 195 345 245"/>
+            <path d="M115 350 Q200 100 285 350" stroke-width="5"/>
+          </g>
+
+          <!-- Heavy Forged Iron Outer Ring with Arcane Runes -->
+          <circle cx="200" cy="200" r="158" fill="none" stroke="url(#forgedIron)" stroke-width="32"/>
+          <circle cx="200" cy="200" r="143" fill="none" stroke="#4ade80" stroke-opacity="0.4" stroke-width="2"/>
+          <g class="portal-ring-spin" fill="none" stroke="#86efac" stroke-opacity="0.55" stroke-width="2">
+            <circle cx="200" cy="200" r="160" stroke-dasharray="10 18 4 14"/>
+            <circle cx="200" cy="200" r="172" stroke-opacity="0.28" stroke-dasharray="24 20"/>
+          </g>
+
+          <!-- Forged Dark Chevron / Emblem Core -->
+          <path d="M196 58 L236 58 L302 332 L254 332 L238 258 L152 258 L130 332 L82 332 Z M168 216 L228 216 L202 118 Z"
+                fill="url(#forgedIron)" stroke="#4ade80" stroke-opacity="0.45" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Sharp Emerald Arrow Cut -->
+          <path d="M172 248 L272 248 L244 218 L286 248 L244 278 Z" fill="#04120b" stroke="#4ade80" stroke-width="2"/>
+        </svg>
       </div>
-      <div class="space-bottom">
-        <div class="space-date">DECEMBER 2026</div>
-        <div class="space-caption">THE END IS NEAR</div>
-      </div>
+      <div class="portal-date">DOOMSDAY 12.18.26</div>
+      <div class="portal-kicker">THE END BEGINS</div>
     </section>
 
-    <!-- SCENE 2 (3.8s - 7.5s): METEOR IMPACT & CRACKED EARTH -->
-    <section class="scene" id="scene-impact">
-      <div class="impact-warn">⚠ IMPACT DETECTED · LEVEL 9</div>
-      <div>
-        <div class="impact-title">THE SKY IS<br>FALLING.</div>
-        <div class="impact-sub">NO SIGNAL · NO ESCAPE</div>
+    <!-- SCENE 2 (4.0s - 8.0s): HOODED IRON MASK IN EMERALD FOG -->
+    <section class="scene" id="scene-mask">
+      <div class="mask-top-tag">LATVERIA // PROTOCOL 68</div>
+
+      <div class="mask-wrap" id="doom-mask">
+        <svg viewBox="0 0 360 390" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="cloakGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#14532d"/>
+              <stop offset="50%" stop-color="#052e16"/>
+              <stop offset="100%" stop-color="#021109"/>
+            </linearGradient>
+            <linearGradient id="maskMetal" x1="0.15" y1="0" x2="0.85" y2="1">
+              <stop offset="0%" stop-color="#9ca3af"/>
+              <stop offset="28%" stop-color="#4b5563"/>
+              <stop offset="58%" stop-color="#1f2937"/>
+              <stop offset="100%" stop-color="#0a120e"/>
+            </linearGradient>
+            <linearGradient id="metalLight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#d1fae5" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#064e3b" stop-opacity="0.1"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Dark Emerald Hood & Cloak Shoulders -->
+          <path d="M180 18 C92 18 42 108 32 238 L10 388 L350 388 L328 238 C318 108 268 18 180 18 Z"
+                fill="url(#cloakGrad)" stroke="#22c55e" stroke-opacity="0.32" stroke-width="2"/>
+          <!-- Deep Hood Interior Shadow -->
+          <path d="M180 42 C114 42 74 115 74 226 C74 290 120 330 180 330 C240 330 286 290 286 226 C286 115 246 42 180 42 Z"
+                fill="#010805"/>
+
+          <!-- Sculpted Iron Faceplate -->
+          <path d="M180 74 L240 94 L256 172 L242 252 L214 292 L180 304 L146 292 L118 252 L104 172 L120 94 Z"
+                fill="url(#maskMetal)" stroke="#6ee7b7" stroke-opacity="0.32" stroke-width="2"/>
+          <!-- Emerald Rim Highlight on Mask -->
+          <path d="M180 78 L234 96 L248 168 L180 156 L112 168 L126 96 Z" fill="url(#metalLight)"/>
+
+          <!-- Heavy Brow Plates -->
+          <path d="M116 146 L172 158 L172 134 L122 122 Z" fill="#111827" stroke="#4ade80" stroke-opacity="0.35" stroke-width="1.5"/>
+          <path d="M244 146 L188 158 L188 134 L238 122 Z" fill="#111827" stroke="#4ade80" stroke-opacity="0.35" stroke-width="1.5"/>
+
+          <!-- Nose Bridge -->
+          <path d="M172 140 L188 140 L195 212 L180 220 L165 212 Z" fill="#374151" stroke="#030712" stroke-width="1.8"/>
+
+          <!-- Iconic Eye Slits (Light up Emerald!) -->
+          <path class="doom-eye" d="M126 164 L168 171 L160 183 L130 177 Z"/>
+          <path class="doom-eye" d="M234 164 L192 171 L200 183 L230 177 Z"/>
+
+          <!-- Cheek Armor Plates & Rivets -->
+          <path d="M112 192 L160 218 L148 272 L122 246 Z" fill="#1f2937" opacity="0.88" stroke="#030712" stroke-width="1.5"/>
+          <path d="M248 192 L200 218 L212 272 L238 246 Z" fill="#1f2937" opacity="0.88" stroke="#030712" stroke-width="1.5"/>
+          <g fill="#9ca3af" opacity="0.75">
+            <circle cx="128" cy="112" r="2.8"/><circle cx="232" cy="112" r="2.8"/>
+            <circle cx="122" cy="212" r="2.6"/><circle cx="238" cy="212" r="2.6"/>
+            <circle cx="136" cy="254" r="2.6"/><circle cx="224" cy="254" r="2.6"/>
+          </g>
+
+          <!-- Menacing Iron Mouth Grille -->
+          <path d="M144 238 L216 238 L208 274 L152 274 Z" fill="#060c09" stroke="#6b7280" stroke-width="2"/>
+          <g stroke="#4b5563" stroke-width="2.6">
+            <line x1="158" y1="240" x2="158" y2="272"/>
+            <line x1="170" y1="240" x2="170" y2="272"/>
+            <line x1="180" y1="240" x2="180" y2="272"/>
+            <line x1="190" y1="240" x2="190" y2="272"/>
+            <line x1="202" y1="240" x2="202" y2="272"/>
+          </g>
+
+          <!-- Hood Draped Scarf & Ornate Cloak Clasps + Chain -->
+          <path d="M62 296 Q180 356 298 296 L326 386 L34 386 Z" fill="#062c19" stroke="#22c55e" stroke-opacity="0.3" stroke-width="2"/>
+          <path d="M108 352 Q180 374 252 352" fill="none" stroke="#9ca3af" stroke-width="4" stroke-dasharray="8 5"/>
+          <circle cx="96" cy="348" r="22" fill="#1f2937" stroke="#9ca3af" stroke-width="3.5"/>
+          <rect x="87" y="339" width="18" height="18" rx="3" fill="none" stroke="#4ade80" stroke-opacity="0.65" stroke-width="2"/>
+          <circle cx="264" cy="348" r="22" fill="#1f2937" stroke="#9ca3af" stroke-width="3.5"/>
+          <rect x="255" y="339" width="18" height="18" rx="3" fill="none" stroke="#4ade80" stroke-opacity="0.65" stroke-width="2"/>
+        </svg>
       </div>
+
+      <div class="mask-caption">NO HERO CAN<br>SAVE YOU NOW.</div>
     </section>
 
-    <!-- SCENE 3 (7.5s - 11.2s): DOOMSDAY IS HERE + 3 2 1 -->
+    <!-- SCENE 3 (8.0s - 11.4s): DOOMSDAY IS HERE + 3 2 1 -->
     <section class="scene" id="scene-doom">
+      <div class="doom-metal-sub">12 · 18 · 26</div>
       <div class="glitch-title" data-text="DOOMSDAY IS HERE.">DOOMSDAY<br>IS HERE.</div>
       <div class="countdown-num" id="cd-num">3</div>
     </section>
 
-    <!-- SCENE 4 (11.2s - 15.0s): COMEDY TWIST -->
+    <!-- SCENE 4 (11.4s - 15.2s): COMEDY TWIST -->
     <section class="scene" id="scene-twist">
       <div class="twist-tag">WAIT A SECOND...</div>
       <div class="twist-headline">BUT WHO'S PAYING<br>THE <span>LAST DINNER?</span> 💀</div>
       <div class="excuses">
-        <div class="bubble" id="b1"><b>Rohan:</b> "Bhai mera UPI server down hai 😭"</div>
-        <div class="bubble right" id="b2"><b>Aman:</b> "Main washroom jaake aata hoon..."</div>
-        <div class="bubble" id="b3"><b>Kabir:</b> "Tu de de, duniya bachi toh de dunga 💀"</div>
+        <div class="bubble" id="b1"><b>Rohan:</b> "Bhai theater ke bahar UPI nahi chal raha 😭"</div>
+        <div class="bubble right" id="b2"><b>Aman:</b> "Popcorn ke ₹1,200 maine diye the bro!"</div>
+        <div class="bubble" id="b3"><b>Kabir:</b> "Doom aa gaya, ab hisaab chhod de 💀"</div>
       </div>
     </section>
 
-    <!-- SCENE 5 (15.0s - 17.8s): ERBIUM BILL SPLIT UI -->
+    <!-- SCENE 5 (15.2s - 17.9s): ERBIUM BILL SPLIT UI -->
     <section class="scene" id="scene-app">
       <div class="app-kicker">No Drama. Just Math.</div>
       <div class="app-headline">Split it in 2 seconds<br>with Erbium.</div>
       <div class="mock-card">
         <div class="mock-top">
           <div>
-            <small>🍕 LAST DINNER · 4 FRIENDS</small>
-            <b>Doomsday Squad</b>
+            <small>🎬 DOOMSDAY IMAX &amp; DINNER</small>
+            <b>Squad Outing · 4 Friends</b>
           </div>
           <div class="mock-total">₹4,800</div>
         </div>
@@ -429,7 +614,7 @@
       </div>
     </section>
 
-    <!-- SCENE 6 (17.8s - 20.0s): ERBIUM OUTRO -->
+    <!-- SCENE 6 (17.9s - 20.0s): ERBIUM OUTRO -->
     <section class="scene" id="scene-outro">
       <div class="outro-tile">
         <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
@@ -449,7 +634,7 @@
         </svg>
       </div>
       <div class="outro-brand">Erbium</div>
-      <div class="outro-tag">Split bills before the world ends.</div>
+      <div class="outro-tag">Split bills before Doomsday.</div>
       <div class="outro-url">erbium.info</div>
       <div class="outro-sub">Free · Zero Ads · Built by Team Erbium</div>
     </section>
@@ -457,8 +642,8 @@
 
   <!-- ===== STUDIO CONTROLS ===== -->
   <aside class="controls">
-    <h2>🎬 Erbium 20s Reel Studio</h2>
-    <p>Procedural Space Earth, Meteor Impact, Forked Lightning, Bass SFX &amp; 1-Click Video Export.</p>
+    <h2>🎬 Doomsday × Erbium Studio</h2>
+    <p>Emerald Gothic Portal, Hooded Iron Mask, Arcane Lightning, Bass SFX &amp; 1-Click 20s Video Export.</p>
 
     <button class="ctrl-btn dl" id="btn-download">⬇ Auto-Record &amp; Download 20s Video</button>
     <button class="ctrl-btn primary" id="btn-play">▶ Play / Replay 20s Reel</button>
@@ -466,18 +651,29 @@
     <button class="ctrl-btn ghost" id="btn-stop">⏹ Stop</button>
 
     <div class="ctrl-row">
-      <label for="voice-select">AI Voiceover (Best in Edge / Chrome)</label>
+      <label>Optional: Use Your Own Doom Photos as BG</label>
+      <div class="btn-grid2">
+        <button class="ctrl-btn ghost" id="btn-img1" style="padding:8px;font-size:0.74rem;">🖼 Scene 1 Photo</button>
+        <button class="ctrl-btn ghost" id="btn-img2" style="padding:8px;font-size:0.74rem;">🖼 Scene 2 Photo</button>
+      </div>
+      <input type="file" id="inp-img1" accept="image/*" hidden />
+      <input type="file" id="inp-img2" accept="image/*" hidden />
+      <div class="mini-status" id="img-status">Built-in Doom Portal &amp; Mask active ✓</div>
+    </div>
+
+    <div class="ctrl-row">
+      <label for="voice-select">AI Voiceover (Best in Edge)</label>
       <select id="voice-select"><option value="">Auto (Best Natural Voice)</option></select>
     </div>
 
     <div class="ctrl-row">
-      <label>Real Human / ElevenLabs Voice (Optional)</label>
-      <div class="voice-tools">
-        <button class="ctrl-btn ghost" id="btn-upload-vo" style="padding:8px;font-size:0.75rem;">📁 Upload MP3</button>
-        <button class="ctrl-btn ghost" id="btn-rec-mic" style="padding:8px;font-size:0.75rem;">🎙️ Record Mic</button>
+      <label>Real Human / ElevenLabs Voice</label>
+      <div class="btn-grid2">
+        <button class="ctrl-btn ghost" id="btn-upload-vo" style="padding:8px;font-size:0.74rem;">📁 Upload MP3</button>
+        <button class="ctrl-btn ghost" id="btn-rec-mic" style="padding:8px;font-size:0.74rem;">🎙️ Record Mic</button>
       </div>
       <input type="file" id="vo-file-inp" accept="audio/*" hidden />
-      <div class="voice-status" id="vo-status">Using Smart Natural TTS (Edge has best voices)</div>
+      <div class="mini-status" id="vo-status">Using Smart Natural TTS</div>
     </div>
 
     <label class="toggle-line">
@@ -485,12 +681,12 @@
       <input type="checkbox" id="chk-voice" checked />
     </label>
     <label class="toggle-line">
-      <span>🔊 Cinematic SFX, Thunder &amp; Bass</span>
+      <span>🔊 Arcane Thunder, BRAAAM &amp; SFX</span>
       <input type="checkbox" id="chk-sfx" checked />
     </label>
 
     <div class="tip-box">
-      <b>Pro Voice Tip:</b> Microsoft Edge mein yeh link kholne par <b>Andrew / Brian Online (Natural)</b> bilkul real movie narrator jaisa bolta hai! Ya phir <b>Record Mic</b> dabakar khud bol do — zero AI feel!
+      <b>Pro Tip:</b> Agar chaho toh apni <b>A-logo photo</b> ko Scene 1 aur <b>Doom mask photo</b> ko Scene 2 mein upload kar do — emerald mist, lightning aur bass SFX upar live chalenge!
     </div>
   </aside>
 
@@ -501,6 +697,11 @@
       const flash = document.getElementById("flash");
       const progBar = document.getElementById("prog-bar");
       const cdNum = document.getElementById("cd-num");
+      const doomMask = document.getElementById("doom-mask");
+      const portalEmblem = document.getElementById("portal-emblem");
+      const photoBg1 = document.getElementById("photo-bg-1");
+      const photoBg2 = document.getElementById("photo-bg-2");
+      const imgStatus = document.getElementById("img-status");
       const voiceSelect = document.getElementById("voice-select");
       const chkVoice = document.getElementById("chk-voice");
       const chkSfx = document.getElementById("chk-sfx");
@@ -508,23 +709,40 @@
       const voFileInp = document.getElementById("vo-file-inp");
       const btnRecMic = document.getElementById("btn-rec-mic");
 
+      let hasPhoto1 = false, hasPhoto2 = false;
+
       const scenes = {
         idle: document.getElementById("scene-idle"),
-        space: document.getElementById("scene-space"),
-        impact: document.getElementById("scene-impact"),
+        portal: document.getElementById("scene-portal"),
+        mask: document.getElementById("scene-mask"),
         doom: document.getElementById("scene-doom"),
         twist: document.getElementById("scene-twist"),
         app: document.getElementById("scene-app"),
         outro: document.getElementById("scene-outro")
       };
 
-      /* ================= 1. HIGH-DETAIL PROCEDURAL SPACE EARTH + APOCALYPSE CANVAS ================= */
+      // Optional Custom Doom Photo Uploads
+      document.getElementById("btn-img1").addEventListener("click", () => document.getElementById("inp-img1").click());
+      document.getElementById("btn-img2").addEventListener("click", () => document.getElementById("inp-img2").click());
+      document.getElementById("inp-img1").addEventListener("change", e => {
+        const f = e.target.files?.[0]; if (!f) return;
+        photoBg1.style.backgroundImage = `url("${URL.createObjectURL(f)}")`;
+        hasPhoto1 = true;
+        portalEmblem.classList.add("hide-svg");
+        imgStatus.textContent = "✓ Custom Scene 1 Photo Loaded!";
+      });
+      document.getElementById("inp-img2").addEventListener("change", e => {
+        const f = e.target.files?.[0]; if (!f) return;
+        photoBg2.style.backgroundImage = `url("${URL.createObjectURL(f)}")`;
+        hasPhoto2 = true;
+        doomMask.classList.add("hide-svg");
+        imgStatus.textContent = "✓ Custom Scene 2 Photo Loaded!";
+      });
+
+      /* ================= 1. EMERALD MIST, ARCANE SPARKS & LIGHTNING CANVAS ================= */
       const canvas = document.getElementById("fx-canvas");
       const ctx = canvas.getContext("2d");
-
-      let bgMode = "space"; // "space" | "impact" | "doom" | "twist" | "light"
-      let impactProgress = 0; // 0 -> 1 after meteor hits
-      let meteorT = -1; // 0 -> 1 meteor flight
+      let bgMode = "portal"; // "portal" | "mask" | "doom" | "twist" | "light"
       let lightningBolts = [];
       let tAnim = 0;
 
@@ -536,374 +754,118 @@
       resizeCanvas();
       window.addEventListener("resize", resizeCanvas);
 
-      // Stars
-      const stars = Array.from({ length: 140 }, () => ({
+      // Volumetric Emerald Fog Clouds
+      const fogPuffs = Array.from({ length: 14 }, (_, i) => ({
+        x: Math.random(),
+        y: 0.25 + Math.random() * 0.65,
+        r: 0.24 + Math.random() * 0.26,
+        vx: (Math.random() - 0.5) * 0.0014,
+        phase: i * 1.1,
+        alpha: 0.08 + Math.random() * 0.1
+      }));
+
+      // Floating Emerald Arcane Sparks
+      const sparks = Array.from({ length: 90 }, () => ({
         x: Math.random(),
         y: Math.random(),
-        r: Math.random() * 1.6 + 0.35,
-        tw: Math.random() * Math.PI * 2,
-        sp: Math.random() * 0.04 + 0.015
+        r: Math.random() * 2.3 + 0.6,
+        vy: -(Math.random() * 0.0028 + 0.0006),
+        vx: (Math.random() - 0.5) * 0.0014,
+        a: Math.random() * 0.78 + 0.2,
+        bright: Math.random() > 0.45
       }));
 
-      // Embers / Ash
-      const embers = Array.from({ length: 85 }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        r: Math.random() * 2.5 + 0.7,
-        vy: -(Math.random() * 0.0032 + 0.0008),
-        vx: (Math.random() - 0.5) * 0.0018,
-        a: Math.random() * 0.75 + 0.2,
-        red: Math.random() > 0.38
-      }));
-
-      // Continents (lon in radians, lat -0.8..0.8, rx, ry)
-      const landBlobs = [
-        { lon: 0.2, lat: 0.18, rx: 0.32, ry: 0.24 },
-        { lon: 0.65, lat: 0.34, rx: 0.26, ry: 0.18 },
-        { lon: 1.4, lat: -0.15, rx: 0.28, ry: 0.34 },
-        { lon: 2.35, lat: 0.22, rx: 0.44, ry: 0.25 },
-        { lon: 3.1, lat: -0.28, rx: 0.22, ry: 0.18 },
-        { lon: 4.15, lat: 0.12, rx: 0.3, ry: 0.28 },
-        { lon: 4.9, lat: -0.32, rx: 0.24, ry: 0.26 },
-        { lon: 5.55, lat: 0.36, rx: 0.28, ry: 0.17 }
-      ];
-
-      // Night-side city clusters
-      const cityLights = Array.from({ length: 70 }, () => {
-        const b = landBlobs[Math.floor(Math.random() * landBlobs.length)];
-        return {
-          lon: b.lon + (Math.random() - 0.5) * 0.45,
-          lat: b.lat + (Math.random() - 0.5) * 0.35,
-          s: Math.random() * 1.7 + 0.7
-        };
-      });
-
-      // Cloud bands
-      const clouds = Array.from({ length: 16 }, () => ({
-        lon: Math.random() * Math.PI * 2,
-        lat: (Math.random() - 0.5) * 1.3,
-        rx: Math.random() * 0.32 + 0.16,
-        ry: Math.random() * 0.06 + 0.03
-      }));
-
-      // Pre-computed fracture crack directions from impact point
-      const cracks = [
-        { ang: -2.4, len: 0.62, zig: 0.14 },
-        { ang: -1.5, len: 0.48, zig: -0.11 },
-        { ang: -0.5, len: 0.55, zig: 0.16 },
-        { ang: 0.45, len: 0.68, zig: -0.15 },
-        { ang: 1.45, len: 0.52, zig: 0.12 },
-        { ang: 2.35, len: 0.72, zig: -0.14 }
-      ];
-
-      function spawnLightning(color = "#86efac") {
+      function spawnLightning(color = "#4ade80") {
         const w = canvas.width, h = canvas.height;
-        const startX = w * (0.15 + Math.random() * 0.7);
+        const startX = w * (0.14 + Math.random() * 0.72);
         const pts = [{ x: startX, y: 0 }];
         let cx = startX, cy = 0;
-        const steps = 11;
-        for (let i = 1; i <= steps; i++) {
-          cx += (Math.random() - 0.5) * w * 0.18;
-          cy = (h * 0.72 * i) / steps;
+        for (let i = 1; i <= 12; i++) {
+          cx += (Math.random() - 0.5) * w * 0.19;
+          cy = (h * 0.78 * i) / 12;
           pts.push({ x: cx, y: cy });
         }
         lightningBolts.push({ pts, life: 1.0, color });
       }
 
-      function drawEarth(w, h) {
-        const cx = w * 0.5;
-        const cy = h * 0.46;
-        const R = w * (bgMode === "impact" ? 0.39 : 0.36) * (1 + Math.sin(tAnim * 0.5) * 0.01);
-        const rot = tAnim * 0.32;
-        const doomMix = bgMode === "impact" ? Math.min(1, impactProgress * 1.4) : bgMode === "doom" ? 1 : 0;
-
-        // Outer Space Nebula + Atmospheric Corona Glow
-        const halo = ctx.createRadialGradient(cx, cy, R * 0.88, cx, cy, R * 1.65);
-        if (doomMix > 0.2) {
-          halo.addColorStop(0, `rgba(239, 68, 68, ${0.42 * doomMix})`);
-          halo.addColorStop(0.45, `rgba(22, 163, 74, ${0.26})`);
-          halo.addColorStop(1, "rgba(0,0,0,0)");
-        } else {
-          halo.addColorStop(0, "rgba(56, 189, 248, 0.38)");
-          halo.addColorStop(0.42, "rgba(34, 197, 94, 0.18)");
-          halo.addColorStop(1, "rgba(0,0,0,0)");
-        }
-        ctx.fillStyle = halo;
-        ctx.beginPath();
-        ctx.arc(cx, cy, R * 1.65, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Orbital Radar Ring HUD
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(tAnim * 0.18);
-        ctx.strokeStyle = doomMix > 0.2 ? "rgba(239, 68, 68, 0.45)" : "rgba(74, 222, 128, 0.32)";
-        ctx.lineWidth = Math.max(1.2, w * 0.003);
-        ctx.setLineDash([w * 0.025, w * 0.018]);
-        ctx.beginPath();
-        ctx.arc(0, 0, R * 1.18, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.rotate(-tAnim * 0.42);
-        ctx.strokeStyle = "rgba(239, 68, 68, 0.38)";
-        ctx.beginPath();
-        ctx.arc(0, 0, R * 1.28, 0.2, 1.45);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(0, 0, R * 1.28, 3.3, 4.6);
-        ctx.stroke();
-        ctx.restore();
-
-        // Clip Inside Earth Sphere
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(cx, cy, R, 0, Math.PI * 2);
-        ctx.clip();
-
-        // Ocean Sphere Base
-        const ocean = ctx.createRadialGradient(cx - R * 0.34, cy - R * 0.34, R * 0.08, cx, cy, R * 1.12);
-        if (doomMix > 0.4) {
-          ocean.addColorStop(0, "#14532d");
-          ocean.addColorStop(0.45, "#0c1f2e");
-          ocean.addColorStop(0.85, "#1a0a0a");
-          ocean.addColorStop(1, "#020408");
-        } else {
-          ocean.addColorStop(0, "#1d6fa5");
-          ocean.addColorStop(0.48, "#0c3559");
-          ocean.addColorStop(0.85, "#051428");
-          ocean.addColorStop(1, "#020612");
-        }
-        ctx.fillStyle = ocean;
-        ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
-
-        // Rotating Procedural Continents
-        landBlobs.forEach(b => {
-          const a = (b.lon + rot) % (Math.PI * 2);
-          const vis = Math.cos(a);
-          if (vis < -0.25) return;
-          const px = cx + Math.sin(a) * R * 0.88 * Math.cos(b.lat);
-          const py = cy + Math.sin(b.lat) * R * 0.84;
-          const sx = Math.max(0.18, vis) * R * b.rx;
-          const sy = R * b.ry;
-          ctx.fillStyle = doomMix > 0.35
-            ? `rgba(22, 101, 52, ${0.58 * Math.max(0.25, vis)})`
-            : `rgba(34, 150, 96, ${0.68 * Math.max(0.25, vis)})`;
-          ctx.beginPath();
-          ctx.ellipse(px, py, sx, sy, 0.25, 0, Math.PI * 2);
-          ctx.fill();
-        });
-
-        // Glowing Night-Side City Lights
-        cityLights.forEach(c => {
-          const a = (c.lon + rot) % (Math.PI * 2);
-          const vis = Math.cos(a);
-          const sx = Math.sin(a);
-          // Show cities mainly on the shadowed right/bottom side
-          if (vis > 0.1 && sx > 0.05) {
-            const px = cx + sx * R * 0.88 * Math.cos(c.lat);
-            const py = cy + Math.sin(c.lat) * R * 0.84;
-            ctx.fillStyle = `rgba(253, 224, 71, ${0.75 * vis * (1 - doomMix * 0.6)})`;
-            ctx.beginPath();
-            ctx.arc(px, py, c.s * (w / 400), 0, Math.PI * 2);
-            ctx.fill();
-          }
-        });
-
-        // Swirling Cloud Layer
-        clouds.forEach(cl => {
-          const a = (cl.lon + rot * 1.28) % (Math.PI * 2);
-          const vis = Math.cos(a);
-          if (vis <= 0) return;
-          const px = cx + Math.sin(a) * R * 0.92;
-          const py = cy + Math.sin(cl.lat) * R * 0.82;
-          ctx.fillStyle = doomMix > 0.35
-            ? `rgba(254, 202, 202, ${0.22 * vis})`
-            : `rgba(240, 249, 255, ${0.28 * vis})`;
-          ctx.beginPath();
-          ctx.ellipse(px, py, R * cl.rx * vis, R * cl.ry, -0.15, 0, Math.PI * 2);
-          ctx.fill();
-        });
-
-        // Impact Molten Cracks + Shockwave on Earth Surface
-        if (impactProgress > 0) {
-          const ix = cx + R * 0.22;
-          const iy = cy - R * 0.14;
-          const p = Math.min(1, impactProgress);
-
-          // Glowing magma core
-          const core = ctx.createRadialGradient(ix, iy, 0, ix, iy, R * 0.72 * p);
-          core.addColorStop(0, "rgba(255, 247, 237, 0.95)");
-          core.addColorStop(0.22, "rgba(251, 146, 60, 0.88)");
-          core.addColorStop(0.55, "rgba(220, 38, 38, 0.55)");
-          core.addColorStop(1, "rgba(220, 38, 38, 0)");
-          ctx.fillStyle = core;
-          ctx.beginPath();
-          ctx.arc(ix, iy, R * 0.72 * p, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Spreading Fiery Tectonic Cracks
-          ctx.strokeStyle = "rgba(254, 215, 170, 0.92)";
-          ctx.shadowColor = "#ef4444";
-          ctx.shadowBlur = 14;
-          ctx.lineWidth = Math.max(2, w * 0.0055);
-          cracks.forEach(cr => {
-            const l = R * cr.len * p;
-            const mx = ix + Math.cos(cr.ang + cr.zig) * l * 0.52;
-            const my = iy + Math.sin(cr.ang + cr.zig) * l * 0.52;
-            const ex = ix + Math.cos(cr.ang) * l;
-            const ey = iy + Math.sin(cr.ang) * l;
-            ctx.beginPath();
-            ctx.moveTo(ix, iy);
-            ctx.lineTo(mx, my);
-            ctx.lineTo(ex, ey);
-            ctx.stroke();
-          });
-          ctx.shadowBlur = 0;
-
-          // Expanding Shockwave Ring
-          if (p < 0.95) {
-            ctx.strokeStyle = `rgba(255, 237, 213, ${(1 - p) * 0.9})`;
-            ctx.lineWidth = Math.max(2.5, w * 0.009 * (1 - p));
-            ctx.beginPath();
-            ctx.arc(ix, iy, R * 1.45 * p, 0, Math.PI * 2);
-            ctx.stroke();
-          }
-        }
-
-        // 3D Spherical Terminator Shadow + Rim Light
-        const shade = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.32, R * 0.25, cx + R * 0.12, cy + R * 0.14, R * 1.08);
-        shade.addColorStop(0, "rgba(255,255,255,0.06)");
-        shade.addColorStop(0.62, "rgba(0,0,0,0.12)");
-        shade.addColorStop(0.92, "rgba(0,0,0,0.78)");
-        shade.addColorStop(1, "rgba(0,0,0,0.92)");
-        ctx.fillStyle = shade;
-        ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
-
-        // Crisp Atmospheric Rim
-        ctx.strokeStyle = doomMix > 0.3 ? "rgba(248, 113, 113, 0.72)" : "rgba(125, 211, 252, 0.72)";
-        ctx.lineWidth = Math.max(2, w * 0.008);
-        ctx.beginPath();
-        ctx.arc(cx, cy, R - 1, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-
-        // Blazing Meteor Streak flying into Earth!
-        if (meteorT >= 0 && meteorT <= 1) {
-          const sx = w * 0.96, sy = h * 0.06;
-          const tx = cx + R * 0.22, ty = cy - R * 0.14;
-          const mx = sx + (tx - sx) * meteorT;
-          const my = sy + (ty - sy) * meteorT;
-          const tailX = mx - (tx - sx) * 0.26;
-          const tailY = my - (ty - sy) * 0.26;
-
-          const grad = ctx.createLinearGradient(mx, my, tailX, tailY);
-          grad.addColorStop(0, "#ffffff");
-          grad.addColorStop(0.25, "#fb923c");
-          grad.addColorStop(0.65, "rgba(239, 68, 68, 0.55)");
-          grad.addColorStop(1, "rgba(239, 68, 68, 0)");
-
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = w * 0.026;
-          ctx.lineCap = "round";
-          ctx.beginPath();
-          ctx.moveTo(mx, my);
-          ctx.lineTo(tailX, tailY);
-          ctx.stroke();
-
-          ctx.fillStyle = "#fff";
-          ctx.beginPath();
-          ctx.arc(mx, my, w * 0.018, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      function drawBg() {
+      function drawFx() {
         tAnim += 0.016;
         const w = canvas.width, h = canvas.height;
         ctx.clearRect(0, 0, w, h);
 
-        if (bgMode === "space" || bgMode === "impact" || bgMode === "doom") {
-          // Deep Space / Storm Backdrop
+        if (bgMode === "portal" || bgMode === "mask" || bgMode === "doom") {
+          // Base Dark Emerald Atmosphere (semi-transparent if user uploaded custom photo)
+          const hasCustom = (bgMode === "portal" && hasPhoto1) || (bgMode === "mask" && hasPhoto2);
           const bg = ctx.createRadialGradient(
-            w * (0.5 + Math.sin(tAnim * 0.4) * 0.1),
+            w * (0.5 + Math.sin(tAnim * 0.45) * 0.12),
             h * 0.45,
-            w * 0.08,
+            w * 0.05,
             w * 0.5,
             h * 0.5,
             h * 0.78
           );
           if (bgMode === "doom") {
-            bg.addColorStop(0, "rgba(20, 83, 45, 0.62)");
-            bg.addColorStop(0.45, "rgba(127, 29, 29, 0.36)");
-            bg.addColorStop(1, "#020405");
-          } else if (bgMode === "impact") {
-            bg.addColorStop(0, "rgba(154, 52, 18, 0.42)");
-            bg.addColorStop(0.5, "rgba(15, 23, 42, 0.8)");
-            bg.addColorStop(1, "#020306");
+            bg.addColorStop(0, "rgba(16, 185, 129, 0.34)");
+            bg.addColorStop(0.45, "rgba(4, 47, 29, 0.75)");
+            bg.addColorStop(1, "rgba(2, 8, 5, 0.96)");
           } else {
-            bg.addColorStop(0, "#0b192c");
-            bg.addColorStop(0.55, "#050b16");
-            bg.addColorStop(1, "#010308");
+            bg.addColorStop(0, hasCustom ? "rgba(16, 185, 129, 0.14)" : "rgba(16, 185, 129, 0.26)");
+            bg.addColorStop(0.55, hasCustom ? "rgba(3, 24, 15, 0.32)" : "rgba(4, 24, 16, 0.88)");
+            bg.addColorStop(1, hasCustom ? "rgba(2, 8, 5, 0.65)" : "#010503");
           }
           ctx.fillStyle = bg;
           ctx.fillRect(0, 0, w, h);
 
-          // Twinkling Starfield
-          stars.forEach(s => {
-            s.tw += s.sp;
-            const alpha = 0.25 + (Math.sin(s.tw) * 0.5 + 0.5) * 0.7;
-            ctx.fillStyle = `rgba(226, 232, 240, ${alpha})`;
+          // Drifting Volumetric Emerald Fog
+          fogPuffs.forEach(f => {
+            f.x += f.vx;
+            if (f.x < -0.25) f.x = 1.25;
+            if (f.x > 1.25) f.x = -0.25;
+            const py = f.y + Math.sin(tAnim * 0.5 + f.phase) * 0.03;
+            const rad = f.r * w;
+            const fg = ctx.createRadialGradient(f.x * w, py * h, 0, f.x * w, py * h, rad);
+            fg.addColorStop(0, `rgba(34, 197, 94, ${f.alpha * (bgMode === "mask" ? 1.5 : 1.1)})`);
+            fg.addColorStop(0.55, `rgba(13, 148, 136, ${f.alpha * 0.55})`);
+            fg.addColorStop(1, "rgba(0, 0, 0, 0)");
+            ctx.fillStyle = fg;
             ctx.beginPath();
-            ctx.arc(s.x * w, s.y * h, s.r * (w / 420), 0, Math.PI * 2);
+            ctx.arc(f.x * w, py * h, rad, 0, Math.PI * 2);
             ctx.fill();
           });
 
-          // Draw Earth in Space & Impact scenes (and dimly behind Doom)
-          if (bgMode === "space" || bgMode === "impact") {
-            if (bgMode === "impact" && impactProgress > 0 && impactProgress < 1) {
-              impactProgress = Math.min(1, impactProgress + 0.012);
-            }
-            if (meteorT >= 0 && meteorT <= 1) {
-              meteorT += 0.048;
-              if (meteorT > 1) meteorT = -1;
-            }
-            drawEarth(w, h);
-          }
+          // Rising Arcane Emerald Sparks
+          sparks.forEach(p => {
+            p.x += p.vx; p.y += p.vy;
+            if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+            if (p.x < 0) p.x = 1;
+            if (p.x > 1) p.x = 0;
+            ctx.beginPath();
+            ctx.arc(p.x * w, p.y * h, p.r * (w / 370), 0, Math.PI * 2);
+            ctx.fillStyle = p.bright
+              ? `rgba(187, 247, 208, ${p.a})`
+              : `rgba(34, 197, 94, ${p.a})`;
+            ctx.fill();
+          });
 
-          // Rising Embers in Impact & Doom
-          if (bgMode === "impact" || bgMode === "doom") {
-            embers.forEach(p => {
-              p.x += p.vx; p.y += p.vy;
-              if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
-              if (p.x < 0) p.x = 1;
-              if (p.x > 1) p.x = 0;
-              ctx.beginPath();
-              ctx.arc(p.x * w, p.y * h, p.r * (w / 360), 0, Math.PI * 2);
-              ctx.fillStyle = p.red ? `rgba(251, 146, 60, ${p.a})` : `rgba(74, 222, 128, ${p.a})`;
-              ctx.fill();
-            });
-          }
-
-          // Procedural Forked Lightning
+          // Arcane Emerald Lightning Bolts
           lightningBolts = lightningBolts.filter(b => b.life > 0.02);
           lightningBolts.forEach(b => {
             ctx.save();
             ctx.strokeStyle = b.color;
-            ctx.shadowColor = b.color;
-            ctx.shadowBlur = 22;
+            ctx.shadowColor = "#22c55e";
+            ctx.shadowBlur = 24;
             ctx.globalAlpha = b.life;
-            ctx.lineWidth = Math.max(2, w * 0.007 * b.life);
+            ctx.lineWidth = Math.max(2, w * 0.0075 * b.life);
             ctx.beginPath();
             b.pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
             ctx.stroke();
             ctx.restore();
-            b.life -= 0.07;
+            b.life -= 0.068;
           });
         }
-
-        requestAnimationFrame(drawBg);
+        requestAnimationFrame(drawFx);
       }
-      drawBg();
+      drawFx();
 
       /* ================= 2. CINEMATIC WEB AUDIO SFX ENGINE ================= */
       let audioCtx = null;
@@ -916,91 +878,71 @@
         return audioCtx;
       }
 
-      // Deep Space Tension Riser (0s -> 3.6s)
-      function playRiser(duration = 3.5) {
+      function playDoomDrone(duration = 3.8) {
         if (!chkSfx.checked) return;
         const ac = getAudio(), now = ac.currentTime;
-        const osc = ac.createOscillator();
-        const sub = ac.createOscillator();
-        const gain = ac.createGain();
+        const master = ac.createGain();
+        master.gain.setValueAtTime(0.002, now);
+        master.gain.exponentialRampToValueAtTime(0.28, now + duration * 0.82);
+        master.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
         const filt = ac.createBiquadFilter();
-
-        osc.type = "sawtooth";
-        sub.type = "sine";
-        osc.frequency.setValueAtTime(42, now);
-        osc.frequency.exponentialRampToValueAtTime(115, now + duration);
-        sub.frequency.setValueAtTime(36, now);
-        sub.frequency.exponentialRampToValueAtTime(64, now + duration);
-
         filt.type = "lowpass";
-        filt.frequency.setValueAtTime(90, now);
-        filt.frequency.exponentialRampToValueAtTime(950, now + duration);
+        filt.frequency.setValueAtTime(85, now);
+        filt.frequency.exponentialRampToValueAtTime(820, now + duration);
 
-        gain.gain.setValueAtTime(0.002, now);
-        gain.gain.exponentialRampToValueAtTime(0.24, now + duration - 0.1);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + duration + 0.05);
-
-        osc.connect(filt); sub.connect(filt); filt.connect(gain); gain.connect(ac.destination);
-        osc.start(now); sub.start(now);
-        osc.stop(now + duration + 0.08); sub.stop(now + duration + 0.08);
+        [38, 57, 76.5].forEach((f, i) => {
+          const osc = ac.createOscillator();
+          osc.type = i === 0 ? "sine" : "sawtooth";
+          osc.frequency.setValueAtTime(f, now);
+          osc.frequency.exponentialRampToValueAtTime(f * 1.18, now + duration);
+          osc.connect(filt);
+          osc.start(now);
+          osc.stop(now + duration + 0.08);
+        });
+        filt.connect(master); master.connect(ac.destination);
       }
 
-      // Meteor Impact Explosion + Thunder Crackle
-      function playExplosion() {
+      function playThunderBoom() {
         if (!chkSfx.checked) return;
         const ac = getAudio(), now = ac.currentTime;
-        const len = ac.sampleRate * 1.9;
+        const len = ac.sampleRate * 1.8;
         const buf = ac.createBuffer(1, len, ac.sampleRate);
         const data = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ac.sampleRate * 0.55));
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ac.sampleRate * 0.5));
+        const src = ac.createBufferSource(); src.buffer = buf;
+        const filt = ac.createBiquadFilter(); filt.type = "lowpass";
+        filt.frequency.setValueAtTime(1200, now); filt.frequency.exponentialRampToValueAtTime(90, now + 1.7);
+        const g = ac.createGain(); g.gain.setValueAtTime(0.42, now); g.gain.exponentialRampToValueAtTime(0.001, now + 1.8);
+        src.connect(filt); filt.connect(g); g.connect(ac.destination); src.start(now);
 
-        const noise = ac.createBufferSource();
-        noise.buffer = buf;
-        const filt = ac.createBiquadFilter();
-        filt.type = "lowpass";
-        filt.frequency.setValueAtTime(1100, now);
-        filt.frequency.exponentialRampToValueAtTime(95, now + 1.8);
-
-        const g = ac.createGain();
-        g.gain.setValueAtTime(0.45, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 1.9);
-        noise.connect(filt); filt.connect(g); g.connect(ac.destination);
-        noise.start(now);
-
-        // Sub-bass shockwave boom
-        const boom = ac.createOscillator(), bg = ac.createGain();
-        boom.type = "sine";
-        boom.frequency.setValueAtTime(120, now);
-        boom.frequency.exponentialRampToValueAtTime(24, now + 0.85);
-        bg.gain.setValueAtTime(0.6, now);
-        bg.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
-        boom.connect(bg); bg.connect(ac.destination);
-        boom.start(now); boom.stop(now + 1.0);
+        const sub = ac.createOscillator(), sg = ac.createGain();
+        sub.type = "sine"; sub.frequency.setValueAtTime(115, now); sub.frequency.exponentialRampToValueAtTime(24, now + 0.85);
+        sg.gain.setValueAtTime(0.58, now); sg.gain.exponentialRampToValueAtTime(0.001, now + 0.92);
+        sub.connect(sg); sg.connect(ac.destination); sub.start(now); sub.stop(now + 0.96);
       }
 
-      // Cinematic BRAAAM Horn
-      function playBraam(duration = 2.4, freq = 50) {
+      function playBraam(duration = 2.5, freq = 48) {
         if (!chkSfx.checked) return;
         const ac = getAudio(), now = ac.currentTime;
         const master = ac.createGain();
         master.gain.setValueAtTime(0.001, now);
-        master.gain.exponentialRampToValueAtTime(0.34, now + 0.14);
+        master.gain.exponentialRampToValueAtTime(0.35, now + 0.14);
         master.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
         const filter = ac.createBiquadFilter();
         filter.type = "lowpass";
-        filter.frequency.setValueAtTime(140, now);
-        filter.frequency.exponentialRampToValueAtTime(760, now + 0.35);
-        filter.frequency.exponentialRampToValueAtTime(110, now + duration);
+        filter.frequency.setValueAtTime(130, now);
+        filter.frequency.exponentialRampToValueAtTime(780, now + 0.35);
+        filter.frequency.exponentialRampToValueAtTime(105, now + duration);
 
-        [freq, freq * 1.008, freq * 2, freq * 0.5].forEach((f, idx) => {
+        [freq, freq * 1.009, freq * 2, freq * 0.5].forEach((f, idx) => {
           const osc = ac.createOscillator();
           osc.type = idx === 3 ? "sine" : "sawtooth";
           osc.frequency.setValueAtTime(f, now);
           osc.frequency.exponentialRampToValueAtTime(f * 0.95, now + duration);
           osc.connect(filter);
-          osc.start(now);
-          osc.stop(now + duration + 0.05);
+          osc.start(now); osc.stop(now + duration + 0.05);
         });
         filter.connect(master); master.connect(ac.destination);
       }
@@ -1009,13 +951,9 @@
         if (!chkSfx.checked) return;
         const ac = getAudio(), now = ac.currentTime;
         const osc = ac.createOscillator(), gain = ac.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(pitch, now);
-        osc.frequency.exponentialRampToValueAtTime(28, now + 0.34);
-        gain.gain.setValueAtTime(0.52, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
-        osc.connect(gain); gain.connect(ac.destination);
-        osc.start(now); osc.stop(now + 0.4);
+        osc.type = "sine"; osc.frequency.setValueAtTime(pitch, now); osc.frequency.exponentialRampToValueAtTime(28, now + 0.34);
+        gain.gain.setValueAtTime(0.54, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+        osc.connect(gain); gain.connect(ac.destination); osc.start(now); osc.stop(now + 0.4);
       }
 
       function playRecordScratch() {
@@ -1028,8 +966,7 @@
         osc.frequency.exponentialRampToValueAtTime(1320, now + 0.22);
         osc.frequency.exponentialRampToValueAtTime(140, now + 0.36);
         filt.type = "bandpass"; filt.frequency.setValueAtTime(1450, now); filt.Q.setValueAtTime(2.5, now);
-        gain.gain.setValueAtTime(0.3, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+        gain.gain.setValueAtTime(0.3, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
         osc.connect(filt); filt.connect(gain); gain.connect(ac.destination);
         osc.start(now); osc.stop(now + 0.4);
       }
@@ -1038,13 +975,9 @@
         if (!chkSfx.checked) return;
         const ac = getAudio(), now = ac.currentTime;
         const osc = ac.createOscillator(), gain = ac.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, now);
-        osc.frequency.exponentialRampToValueAtTime(freq * 1.5, now + 0.08);
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-        osc.connect(gain); gain.connect(ac.destination);
-        osc.start(now); osc.stop(now + 0.11);
+        osc.type = "triangle"; osc.frequency.setValueAtTime(freq, now); osc.frequency.exponentialRampToValueAtTime(freq * 1.5, now + 0.08);
+        gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.connect(gain); gain.connect(ac.destination); osc.start(now); osc.stop(now + 0.11);
       }
 
       function playSuccessChord() {
@@ -1053,18 +986,13 @@
         [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
           const osc = ac.createOscillator(), gain = ac.createGain(), t = now + i * 0.06;
           osc.type = "sine"; osc.frequency.setValueAtTime(f, t);
-          gain.gain.setValueAtTime(0.001, t);
-          gain.gain.linearRampToValueAtTime(0.14, t + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
-          osc.connect(gain); gain.connect(ac.destination);
-          osc.start(t); osc.stop(t + 0.6);
+          gain.gain.setValueAtTime(0.001, t); gain.gain.linearRampToValueAtTime(0.14, t + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+          osc.connect(gain); gain.connect(ac.destination); osc.start(t); osc.stop(t + 0.6);
         });
       }
 
-      /* ================= 3. SMARTER VOICEOVER (NATURAL TTS + CUSTOM MP3 / MIC) ================= */
-      let voices = [];
-      let customVoiceAudio = null;
-      let customVoiceUrl = "";
+      /* ================= 3. SMARTER VOICEOVER + MIC / MP3 ================= */
+      let voices = [], customVoiceAudio = null, customVoiceUrl = "";
 
       function rankVoice(v) {
         const n = v.name || "";
@@ -1090,21 +1018,17 @@
         });
         if (prev) voiceSelect.value = prev;
       }
-      if ("speechSynthesis" in window) {
-        loadVoices();
-        window.speechSynthesis.onvoiceschanged = loadVoices;
-      }
+      if ("speechSynthesis" in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
 
       function pickBestVoice() {
         if (voiceSelect.value) {
           const exact = voices.find(v => v.name === voiceSelect.value);
           if (exact) return exact;
         }
-        const en = voices.filter(v => /en/i.test(v.lang)).sort((a, b) => rankVoice(b) - rankVoice(a));
-        return en[0] || voices[0] || null;
+        return voices.filter(v => /en/i.test(v.lang)).sort((a, b) => rankVoice(b) - rankVoice(a))[0] || voices[0] || null;
       }
 
-      function speak(text, { rate = 0.96, pitch = 0.92, volume = 1.0 } = {}) {
+      function speak(text, { rate = 0.95, pitch = 0.92 } = {}) {
         if (!chkVoice.checked || customVoiceAudio || !("speechSynthesis" in window)) return;
         try {
           window.speechSynthesis.cancel();
@@ -1112,34 +1036,26 @@
           const v = pickBestVoice();
           if (v) u.voice = v;
           u.lang = v?.lang || "en-IN";
-          // Natural neural voices sound best near pitch 0.95-1.05 (avoid extreme robotic pitch)
           const isNatural = v && /Natural|Neural|Google/i.test(v.name);
           u.rate = rate;
-          u.pitch = isNatural ? Math.max(0.86, Math.min(1.08, pitch)) : pitch;
-          u.volume = volume;
+          u.pitch = isNatural ? Math.max(0.86, Math.min(1.06, pitch)) : pitch;
           window.speechSynthesis.speak(u);
         } catch {}
       }
 
-      // Upload Custom MP3/WAV Voiceover
       document.getElementById("btn-upload-vo").addEventListener("click", () => voFileInp.click());
       voFileInp.addEventListener("change", e => {
-        const f = e.target.files?.[0];
-        if (!f) return;
+        const f = e.target.files?.[0]; if (!f) return;
         if (customVoiceUrl) URL.revokeObjectURL(customVoiceUrl);
         customVoiceUrl = URL.createObjectURL(f);
         customVoiceAudio = new Audio(customVoiceUrl);
-        voStatus.textContent = `✓ Custom Voice Loaded: ${f.name.slice(0, 26)}`;
+        voStatus.textContent = `✓ Custom Voice: ${f.name.slice(0, 26)}`;
         e.target.value = "";
       });
 
-      // Record Your Own 20s Voiceover Live with Mic
       let micRec = null;
       btnRecMic.addEventListener("click", async () => {
-        if (micRec && micRec.state === "recording") {
-          micRec.stop();
-          return;
-        }
+        if (micRec && micRec.state === "recording") { micRec.stop(); return; }
         try {
           const mStream = await navigator.mediaDevices.getUserMedia({ audio: true });
           const chunks = [];
@@ -1152,35 +1068,29 @@
             if (customVoiceUrl) URL.revokeObjectURL(customVoiceUrl);
             customVoiceUrl = URL.createObjectURL(blob);
             customVoiceAudio = new Audio(customVoiceUrl);
-            voStatus.textContent = "✓ Your Mic Voiceover Saved! Hit Play.";
+            voStatus.textContent = "✓ Mic Voiceover Saved! Hit Play.";
           };
           micRec.start();
           btnRecMic.textContent = "⏹ Stop Mic";
           voStatus.textContent = "🔴 Recording... speak along with the 20s reel!";
-          // Play reel muted on TTS so user can narrate live
-          const prevVo = chkVoice.checked;
-          chkVoice.checked = false;
+          const prevVo = chkVoice.checked; chkVoice.checked = false;
           playReel();
-          setTimeout(() => {
-            chkVoice.checked = prevVo;
-            if (micRec && micRec.state === "recording") micRec.stop();
-          }, TOTAL_MS + 200);
-        } catch {
-          alert("Mic permission allow karein apni voice record karne ke liye.");
-        }
+          setTimeout(() => { chkVoice.checked = prevVo; if (micRec?.state === "recording") micRec.stop(); }, TOTAL_MS + 200);
+        } catch { alert("Mic permission allow karein apni voice record karne ke liye."); }
       });
 
-      /* ================= 4. 20-SECOND TIMELINE DIRECTOR ================= */
-      let timers = [];
-      let progRaf = 0;
+      /* ================= 4. 20-SECOND DOOMSDAY TIMELINE ================= */
+      let timers = [], progRaf = 0;
 
       function setScene(key) {
         Object.entries(scenes).forEach(([k, el]) => el.classList.toggle("active", k === key));
         const light = key === "app" || key === "outro";
-        const cinema = key === "space" || key === "impact" || key === "doom";
+        const cinema = key === "portal" || key === "mask" || key === "doom";
         stage.classList.toggle("is-light", light);
         stage.classList.toggle("is-cinema", cinema);
-        bgMode = light ? "light" : key === "twist" ? "twist" : key === "impact" ? "impact" : key === "doom" ? "doom" : "space";
+        photoBg1.classList.toggle("is-on", key === "portal" && hasPhoto1);
+        photoBg2.classList.toggle("is-on", key === "mask" && hasPhoto2);
+        bgMode = light ? "light" : key === "twist" ? "twist" : key === "mask" ? "mask" : key === "doom" ? "doom" : "portal";
       }
 
       function triggerFlash(kind = "pop") {
@@ -1196,15 +1106,13 @@
       }
 
       function stopReel() {
-        timers.forEach(clearTimeout);
-        timers = [];
+        timers.forEach(clearTimeout); timers = [];
         cancelAnimationFrame(progRaf);
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         if (customVoiceAudio) { customVoiceAudio.pause(); customVoiceAudio.currentTime = 0; }
         progBar.style.width = "0%";
-        impactProgress = 0;
-        meteorT = -1;
         lightningBolts = [];
+        doomMask.classList.remove("eyes-lit");
         ["b1", "b2", "b3", "settled-stamp"].forEach(id => document.getElementById(id)?.classList.remove("show"));
         setScene("idle");
       }
@@ -1214,10 +1122,7 @@
       function playReel() {
         stopReel();
         const startTime = performance.now();
-        if (chkVoice.checked && customVoiceAudio) {
-          customVoiceAudio.currentTime = 0;
-          customVoiceAudio.play().catch(() => {});
-        }
+        if (chkVoice.checked && customVoiceAudio) { customVoiceAudio.currentTime = 0; customVoiceAudio.play().catch(() => {}); }
 
         const tickProg = now => {
           const pct = Math.min(100, ((now - startTime) / TOTAL_MS) * 100);
@@ -1226,47 +1131,47 @@
         };
         progRaf = requestAnimationFrame(tickProg);
 
-        // 0.0s — SCENE 1: DEEP SPACE EARTH + TENSION RISER
-        setScene("space");
-        playRiser(3.7);
-        speak("December twenty twenty-six... the world stops breathing.", { rate: 0.9, pitch: 0.88 });
+        // 0.0s — SCENE 1: EMERALD GOTHIC PORTAL + 12.18.26
+        setScene("portal");
+        playDoomDrone(3.9);
+        speak("December eighteen... the shadows awaken.", { rate: 0.88, pitch: 0.86 });
 
-        // 3.1s — Blazing Meteor streaks toward Earth
-        schedule(3100, () => { meteorT = 0; });
+        schedule(2200, () => { spawnLightning("#4ade80"); playHit(90); });
 
-        // 3.8s — SCENE 2: METEOR IMPACT + CRACKING EARTH + THUNDER
-        schedule(3800, () => {
-          impactProgress = 0.08;
-          triggerFlash("amber");
+        // 4.0s — SCENE 2: HOODED IRON MASK IN EMERALD MIST
+        schedule(4000, () => {
+          triggerFlash("emerald");
           triggerShake(true);
-          setScene("impact");
-          playExplosion();
-          spawnLightning("#fb923c");
-          speak("The sky is falling. No signal. No escape.", { rate: 0.92, pitch: 0.86 });
+          setScene("mask");
+          playThunderBoom();
+          spawnLightning("#86efac");
+          speak("No hero can save you now.", { rate: 0.9, pitch: 0.85 });
         });
 
-        schedule(5400, () => {
-          spawnLightning("#ef4444");
+        // 5.6s — Mask Eyes Ignite Emerald Green!
+        schedule(5600, () => {
+          doomMask.classList.add("eyes-lit");
+          spawnLightning("#4ade80");
           triggerShake(false);
-          playHit(95);
+          playHit(115);
         });
 
-        // 7.5s — SCENE 3: DOOMSDAY IS HERE + COUNTDOWN 3 · 2 · 1
-        schedule(7500, () => {
-          triggerFlash("red");
+        // 8.0s — SCENE 3: DOOMSDAY IS HERE + 3 · 2 · 1
+        schedule(8000, () => {
+          triggerFlash("emerald");
           triggerShake(true);
           setScene("doom");
-          spawnLightning("#86efac");
+          spawnLightning("#bbf7d0");
           cdNum.textContent = "3";
           cdNum.className = "countdown-num pop";
-          playBraam(2.6, 48);
+          playBraam(2.6, 46);
           playHit(130);
           speak("Doomsday is here.", { rate: 0.88, pitch: 0.85 });
         });
 
-        schedule(8700, () => {
+        schedule(9150, () => {
           triggerShake(false);
-          spawnLightning("#ef4444");
+          spawnLightning("#4ade80");
           cdNum.textContent = "2";
           cdNum.className = "countdown-num";
           void cdNum.offsetWidth;
@@ -1274,9 +1179,9 @@
           playHit(150);
         });
 
-        schedule(9900, () => {
+        schedule(10300, () => {
           triggerShake(true);
-          spawnLightning("#86efac");
+          spawnLightning("#bbf7d0");
           cdNum.textContent = "1";
           cdNum.className = "countdown-num";
           void cdNum.offsetWidth;
@@ -1284,8 +1189,8 @@
           playHit(175);
         });
 
-        // 11.2s — SCENE 4: RECORD SCRATCH + COMEDY TWIST
-        schedule(11200, () => {
+        // 11.4s — SCENE 4: RECORD SCRATCH + COMEDY TWIST
+        schedule(11400, () => {
           triggerFlash("pop");
           triggerShake(true);
           playRecordScratch();
@@ -1293,50 +1198,40 @@
           speak("Wait a second... who's paying for the last dinner?", { rate: 1.08, pitch: 1.05 });
         });
 
-        schedule(12400, () => { document.getElementById("b1").classList.add("show"); playPop(520); });
-        schedule(13200, () => { document.getElementById("b2").classList.add("show"); playPop(610); });
-        schedule(14000, () => { document.getElementById("b3").classList.add("show"); playPop(700); });
+        schedule(12500, () => { document.getElementById("b1").classList.add("show"); playPop(520); });
+        schedule(13350, () => { document.getElementById("b2").classList.add("show"); playPop(610); });
+        schedule(14200, () => { document.getElementById("b3").classList.add("show"); playPop(700); });
 
-        // 15.0s — SCENE 5: ERBIUM BILL SPLIT UI
-        schedule(15000, () => {
+        // 15.2s — SCENE 5: ERBIUM BILL SPLIT UI
+        schedule(15200, () => {
           triggerFlash("pop");
           setScene("app");
           playSuccessChord();
           speak("No drama. Split it in two seconds with Erbium.", { rate: 1.04, pitch: 1.02 });
         });
 
-        schedule(16600, () => {
+        schedule(16700, () => {
           document.getElementById("settled-stamp").classList.add("show");
           playPop(840);
         });
 
-        // 17.8s — SCENE 6: ERBIUM LOGO & URL OUTRO
-        schedule(17800, () => {
+        // 17.9s — SCENE 6: ERBIUM OUTRO
+        schedule(17900, () => {
           setScene("outro");
           playSuccessChord();
-          speak("Erbium dot info. Split bills before the world ends.", { rate: 1.02, pitch: 1.0 });
+          speak("Erbium dot info. Split bills before Doomsday.", { rate: 1.02, pitch: 1.0 });
         });
       }
 
       document.getElementById("btn-play").addEventListener("click", playReel);
       document.getElementById("btn-stage-play").addEventListener("click", playReel);
       document.getElementById("btn-stop").addEventListener("click", stopReel);
-
       document.getElementById("btn-clean").addEventListener("click", () => {
-        document.body.classList.add("clean-mode");
-        resizeCanvas();
-        stopReel();
-        setTimeout(playReel, 800);
+        document.body.classList.add("clean-mode"); resizeCanvas(); stopReel(); setTimeout(playReel, 800);
       });
-
       document.addEventListener("keydown", e => {
-        if (e.key === "Escape") {
-          document.body.classList.remove("clean-mode");
-          resizeCanvas();
-        } else if (e.code === "Space" && document.body.classList.contains("clean-mode")) {
-          e.preventDefault();
-          playReel();
-        }
+        if (e.key === "Escape") { document.body.classList.remove("clean-mode"); resizeCanvas(); }
+        else if (e.code === "Space" && document.body.classList.contains("clean-mode")) { e.preventDefault(); playReel(); }
       });
 
       /* ================= 5. 1-CLICK AUTO-RECORD & DOWNLOAD 20s VIDEO ================= */
@@ -1348,15 +1243,10 @@
         let stream = null;
         try {
           stream = await navigator.mediaDevices.getDisplayMedia({
-            video: { frameRate: 60 },
-            audio: true,
-            preferCurrentTab: true
+            video: { frameRate: 60 }, audio: true, preferCurrentTab: true
           });
-
-          document.body.classList.add("clean-mode");
-          resizeCanvas();
+          document.body.classList.add("clean-mode"); resizeCanvas();
           await new Promise(r => setTimeout(r, 250));
-
           try {
             if (window.CropTarget && typeof CropTarget.fromElement === "function") {
               const target = await CropTarget.fromElement(stage);
@@ -1365,43 +1255,28 @@
             }
           } catch {}
 
-          const mime = [
-            "video/mp4;codecs=avc1,mp4a.40.2",
-            "video/mp4",
-            "video/webm;codecs=vp9,opus",
-            "video/webm"
-          ].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || "";
-
+          const mime = ["video/mp4;codecs=avc1,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"]
+            .find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || "";
           const rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
           const chunks = [];
-          rec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
-
+          rec.ondataavailable = e => { if (e.data?.size > 0) chunks.push(e.data); };
           rec.onstop = () => {
             stream.getTracks().forEach(t => t.stop());
-            document.body.classList.remove("clean-mode");
-            resizeCanvas();
+            document.body.classList.remove("clean-mode"); resizeCanvas();
             const ext = mime.includes("mp4") ? "mp4" : "webm";
             const blob = new Blob(chunks, { type: mime || "video/webm" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
-            a.href = url;
-            a.download = `erbium-doomsday-20s.${ext}`;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
+            a.href = url; a.download = `erbium-doomsday-20s.${ext}`;
+            document.body.appendChild(a); a.click(); a.remove();
             setTimeout(() => URL.revokeObjectURL(url), 3000);
           };
-
           rec.start();
           setTimeout(() => playReel(), 300);
-          setTimeout(() => {
-            if (rec.state !== "inactive") rec.stop();
-            stopReel();
-          }, TOTAL_MS + 900);
+          setTimeout(() => { if (rec.state !== "inactive") rec.stop(); stopReel(); }, TOTAL_MS + 900);
         } catch {
           stream?.getTracks().forEach(t => t.stop());
-          document.body.classList.remove("clean-mode");
-          resizeCanvas();
+          document.body.classList.remove("clean-mode"); resizeCanvas();
         }
       });
     })();
