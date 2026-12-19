@@ -3,46 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Erbium × Bigg Boss — Reel Studio (1080×1920)</title>
+  <title>Erbium × Bigg Boss — Pro Reel Studio (1080×1920)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,900&display=swap" rel="stylesheet">
   <style>
-    :root { --bg: #07050a; --panel: #120d17; --pink: #ff2e63; --red: #d90429; --txt: #f8f9fa; --muted: #9e95a8; --bdr: #2a1f36; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--txt); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 18px; gap: 18px; }
-    header { text-align: center; }
-    header h1 { font-size: 1.35rem; letter-spacing: 1px; background: linear-gradient(90deg, #ff2e63, #ff758f); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    header p { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
-    .studio { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 22px; width: 100%; max-width: 1060px; }
-    .stage { position: relative; width: 360px; height: 640px; border-radius: 18px; overflow: hidden; border: 2px solid var(--bdr); box-shadow: 0 20px 60px rgba(255,46,99,.25); background: #000; flex-shrink: 0; }
-    canvas { width: 100%; height: 100%; display: block; }
-    .rec { position: absolute; top: 14px; right: 14px; background: rgba(217,4,41,.92); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px; display: none; align-items: center; gap: 6px; }
-    .rec.on { display: flex; }
-    .dot { width: 8px; height: 8px; background: #fff; border-radius: 50%; animation: blink .8s infinite; }
+    :root { --bg:#060409; --panel:#110c17; --pink:#ff2e63; --red:#d90429; --txt:#f8f9fa; --muted:#9e95a8; --bdr:#291d36; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Montserrat',system-ui,sans-serif; }
+    body { background:var(--bg); color:var(--txt); min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:18px; gap:18px; }
+    header { text-align:center; }
+    header h1 { font-size:1.3rem; font-weight:900; letter-spacing:1.2px; background:linear-gradient(90deg,#ff2e63,#ff758f); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    header p { font-size:0.78rem; color:var(--muted); margin-top:4px; }
+    .studio { display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:22px; width:100%; max-width:1060px; }
+    .stage { position:relative; width:360px; height:640px; border-radius:18px; overflow:hidden; border:2px solid var(--bdr); box-shadow:0 24px 70px rgba(255,46,99,.28); background:#000; flex-shrink:0; }
+    canvas { width:100%; height:100%; display:block; }
+    .rec { position:absolute; top:14px; right:14px; background:rgba(217,4,41,.94); color:#fff; font-size:11px; font-weight:800; padding:5px 11px; border-radius:20px; display:none; align-items:center; gap:6px; letter-spacing:.5px; }
+    .rec.on { display:flex; }
+    .dot { width:8px; height:8px; background:#fff; border-radius:50%; animation:blink .8s infinite; }
     @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
-    .panel { background: var(--panel); border: 1px solid var(--bdr); border-radius: 16px; padding: 18px; width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 15px; }
-    .time-row { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; margin-bottom: 6px; }
-    .tag { color: var(--pink); font-weight: 600; }
-    input[type="range"] { width: 100%; accent-color: var(--pink); cursor: pointer; }
-    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    button { padding: 11px 14px; border-radius: 10px; border: 1px solid var(--bdr); background: #1c1424; color: var(--txt); font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: .18s; }
-    button:hover:not(:disabled) { background: #281d33; border-color: var(--pink); }
-    button.primary { background: linear-gradient(135deg, var(--pink), var(--red)); border: none; color: #fff; }
-    button.export { grid-column: span 2; background: #fff; color: #09060d; border: none; }
-    button.export:hover:not(:disabled) { background: #ffccd5; }
-    button:disabled { opacity: .5; cursor: not-allowed; }
-    .note { font-size: 0.78rem; color: #ff8fa3; background: rgba(255,46,99,.1); padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,46,99,.25); }
-    .scenes { display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; }
-    .sc { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 6px; background: rgba(255,255,255,.03); cursor: pointer; }
-    .sc:hover { background: rgba(255,46,99,.12); }
-    .sc.active { background: rgba(255,46,99,.22); border-left: 3px solid var(--pink); }
-    .box { border-top: 1px solid var(--bdr); padding-top: 12px; display: flex; flex-direction: column; gap: 9px; font-size: 0.78rem; color: var(--muted); }
-    .box h3 { font-size: 0.88rem; color: var(--txt); }
-    .box input[type="file"] { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+    .panel { background:var(--panel); border:1px solid var(--bdr); border-radius:16px; padding:18px; width:100%; max-width:430px; display:flex; flex-direction:column; gap:15px; }
+    .time-row { display:flex; justify-content:space-between; font-size:0.82rem; color:var(--muted); font-variant-numeric:tabular-nums; margin-bottom:6px; }
+    .tag { color:var(--pink); font-weight:800; }
+    input[type="range"] { width:100%; accent-color:var(--pink); cursor:pointer; }
+    .btns { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    button { padding:11px 14px; border-radius:10px; border:1px solid var(--bdr); background:#1c1424; color:var(--txt); font-weight:700; font-size:0.85rem; cursor:pointer; transition:.18s; }
+    button:hover:not(:disabled) { background:#281d33; border-color:var(--pink); }
+    button.primary { background:linear-gradient(135deg,var(--pink),var(--red)); border:none; color:#fff; }
+    button.export { grid-column:span 2; background:#fff; color:#09060d; border:none; font-weight:800; }
+    button.export:hover:not(:disabled) { background:#ffccd5; }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    .note { font-size:0.75rem; color:#ff8fa3; background:rgba(255,46,99,.1); padding:9px 12px; border-radius:8px; border:1px solid rgba(255,46,99,.25); line-height:1.4; }
+    .scenes { display:flex; flex-direction:column; gap:5px; font-size:0.78rem; }
+    .sc { display:flex; justify-content:space-between; padding:7px 10px; border-radius:6px; background:rgba(255,255,255,.03); cursor:pointer; font-weight:700; }
+    .sc:hover { background:rgba(255,46,99,.12); }
+    .sc.active { background:rgba(255,46,99,.22); border-left:3px solid var(--pink); }
+    .box { border-top:1px solid var(--bdr); padding-top:12px; display:flex; flex-direction:column; gap:9px; font-size:0.76rem; color:var(--muted); }
+    .box h3 { font-size:0.85rem; color:var(--txt); }
+    .box input[type="file"] { font-size:0.72rem; color:var(--muted); margin-top:4px; }
   </style>
 </head>
 <body>
   <header>
-    <h1>ERBIUM × BIGG BOSS REEL STUDIO</h1>
-    <p>1080×1920 Vertical • 25s • Full Synth BGM + Built-in Erbium Logo</p>
+    <h1>ERBIUM × BIGG BOSS — PRO REEL STUDIO</h1>
+    <p>1080×1920 Vertical • 25s • Motion Graphics + Full Synth BGM</p>
   </header>
 
   <div class="studio">
@@ -64,10 +67,10 @@
       <div class="btns">
         <button class="primary" id="playBtn">▶ Preview / Play</button>
         <button id="rstBtn">↺ Restart</button>
-        <button class="export" id="expBtn">⬇ Export WebM (Video + Full BGM)</button>
+        <button class="export" id="expBtn">⬇ Export WebM (1080×1920 + BGM)</button>
       </div>
 
-      <div class="note" id="note">Ready! Full 25s BGM + Erbium logo built-in. Bas Play dabao!</div>
+      <div class="note" id="note">Pro Edit Ready! Broadcast HUD, Esports Cards &amp; Full 25s BGM loaded.</div>
 
       <div class="scenes" id="sList">
         <div class="sc active" data-t="0"><span>Scene 1: Nomination Task</span><span>0–4s</span></div>
@@ -92,6 +95,7 @@
 const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');
 const W = 1080, H = 1920, DUR = 25;
+const F = '"Montserrat", "Arial Black", system-ui, sans-serif';
 
 const playBtn = document.getElementById('playBtn');
 const rstBtn = document.getElementById('rstBtn');
@@ -108,17 +112,17 @@ const scEls = document.querySelectorAll('.sc');
 let playing = false, exporting = false, curT = 0, lastTS = 0, raf = null;
 let customLogo = null, voAudio = null, voNode = null;
 
-// Particles for Scene 5
-const pts = Array.from({ length: 44 }, (_, i) => ({
+// Ambient Neon Particles
+const pts = Array.from({ length: 48 }, (_, i) => ({
   x: (Math.sin(i * 19.7) * 0.5 + 0.5) * W,
   y: (Math.cos(i * 7.3) * 0.5 + 0.5) * H,
-  r: 3 + (i % 6) * 2.4,
-  spd: 95 + (i % 5) * 45,
+  r: 3 + (i % 6) * 2.2,
+  spd: 90 + (i % 5) * 45,
   col: ['#ff2e63', '#ff758f', '#00f5d4'][i % 3],
   ph: i * 0.7
 }));
 
-// ================= FULL VIDEO BGM + SFX ENGINE =================
+// ================= FULL 25s BGM + SFX ENGINE =================
 let ac = null, bgmGain = null, comp = null, dest = null, nBuf = null;
 let fired = new Set(), lastStep = -1;
 
@@ -204,50 +208,41 @@ function noiseBurst(d = 0.45, v = 0.35) {
 }
 
 function tickBGM(t) {
-  // Dramatic Silence Pause at Scene 4A-4B (13.0s - 15.6s) for "HOLD MY BEER"
+  // Dramatic BGM freeze during Erbium "HOLD MY BEER" + reaction
   if (t >= 13.0 && t < 15.6) return;
 
-  const stepDur = 60 / 128 / 2; // 8th notes at 128 BPM
+  const stepDur = 60 / 128 / 2;
   const step = Math.floor(t / stepDur);
   if (step === lastStep) return;
   lastStep = step;
 
-  // SCENE 1 (0-4s): Dark Bigg Boss Suspense Drone + Heartbeat Drums
   if (t < 4.0) {
     const b = step % 8;
-    if (b === 0) { kick(0.75, 115, 32, 0.4); synth(55, 0.85, 'sawtooth', 0.2, 420); synth(110, 0.85, 'triangle', 0.12, 700); }
+    if (b === 0) { kick(0.78, 115, 32, 0.4); synth(55, 0.85, 'sawtooth', 0.2, 420); synth(110, 0.85, 'triangle', 0.12, 700); }
     if (b === 3) kick(0.45, 95, 34, 0.22);
     if (b === 4) synth(61.74, 0.5, 'sawtooth', 0.16, 480);
     if (b % 2 === 1) hat(0.07, 0.03);
-  }
-  // SCENE 2 (4-9s): Fast Chaotic Bill-Fight Tension Beat
-  else if (t < 9.0) {
+  } else if (t < 9.0) {
     const b = step % 8;
     const notes = [110, 130.8, 123.5, 146.8, 110, 164.8, 146.8, 123.5];
-    if (b === 0 || b === 3 || b === 6) kick(0.7, 140, 38, 0.22);
+    if (b === 0 || b === 3 || b === 6) kick(0.72, 140, 38, 0.22);
     if (b === 2 || b === 6) snare(0.28);
     hat(0.11, 0.04);
-    synth(notes[b], 0.18, 'square', 0.11, 1400);
-  }
-  // SCENE 3 (9-13s): Swagger Trap Beat for Scout, Yung, Gullu
-  else if (t < 13.0) {
+    synth(notes[b], 0.18, 'square', 0.1, 1350);
+  } else if (t < 13.0) {
     const b = step % 8;
     const roots = [65.41, 73.42, 82.41];
     const r = roots[Math.min(2, Math.floor((t - 9) / 1.35))];
-    if (b === 0 || b === 5) { kick(0.85, 150, 35, 0.3); synth(r, 0.42, 'sawtooth', 0.22, 520); }
+    if (b === 0 || b === 5) { kick(0.86, 150, 35, 0.3); synth(r, 0.42, 'sawtooth', 0.22, 520); }
     if (b === 4) snare(0.42);
     hat(b % 2 === 0 ? 0.14 : 0.08, 0.05);
     if (b === 0 || b === 2 || b === 6) synth(r * 4, 0.16, 'triangle', 0.13, 2400);
-  }
-  // SCENE 4C (15.6-17.0s): Intense Glitch Snare & Pitch Riser
-  else if (t >= 15.6 && t < 17.0) {
+  } else if (t >= 15.6 && t < 17.0) {
     const p = (t - 15.6) / 1.4;
     kick(0.65, 150, 42, 0.14);
     snare(0.28 + p * 0.25);
     sweep(220 + p * 950, 320 + p * 1200, 0.14, 'sawtooth', 0.18);
-  }
-  // SCENE 5 (17.0-25.0s): FULL HYPE ANTHEM BEAT DROP (128 BPM)
-  else if (t >= 17.0 && t < 24.85) {
+  } else if (t >= 17.0 && t < 24.85) {
     const s = Math.floor((t - 17.0) / stepDur);
     const b = s % 8, bar = Math.floor(s / 8) % 4;
     const bass = [73.42, 58.27, 87.31, 65.41];
@@ -270,15 +265,15 @@ function tickBGM(t) {
 function tickSFX(t) {
   const cues = [
     ['s1', 0.04, () => { sweep(130, 30, 1.3, 'sawtooth', 0.32); noiseBurst(0.25, 0.18); }],
-    ['s2a', 4.0, () => sweep(440, 140, 0.18, 'square', 0.16)],
-    ['s2b', 5.7, () => sweep(540, 150, 0.18, 'square', 0.16)],
-    ['s2c', 7.3, () => sweep(660, 130, 0.2, 'square', 0.16)],
-    ['s3a', 9.0, () => { kick(0.9, 140, 30, 0.45); sweep(300, 90, 0.25, 'triangle', 0.22); }],
-    ['s3b', 10.35, () => { kick(0.9, 140, 30, 0.45); sweep(340, 100, 0.25, 'triangle', 0.22); }],
-    ['s3c', 11.7, () => { kick(0.9, 140, 30, 0.45); sweep(380, 110, 0.25, 'triangle', 0.22); }],
+    ['s2a', 4.0, () => { kick(0.8, 150, 40, 0.25); sweep(440, 140, 0.18, 'square', 0.15); }],
+    ['s2b', 5.65, () => { kick(0.8, 150, 40, 0.25); sweep(540, 150, 0.18, 'square', 0.15); }],
+    ['s2c', 7.3, () => { kick(0.8, 150, 40, 0.25); sweep(660, 130, 0.2, 'square', 0.15); }],
+    ['s3a', 9.0, () => { kick(0.92, 140, 30, 0.45); sweep(300, 90, 0.25, 'triangle', 0.22); }],
+    ['s3b', 10.35, () => { kick(0.92, 140, 30, 0.45); sweep(340, 100, 0.25, 'triangle', 0.22); }],
+    ['s3c', 11.7, () => { kick(0.92, 140, 30, 0.45); sweep(380, 110, 0.25, 'triangle', 0.22); }],
     ['s4cut', 13.0, () => sweep(820, 70, 0.24, 'sawtooth', 0.3)],
     ['s4boom', 14.5, () => { kick(1.0, 165, 28, 0.55); sweep(700, 180, 0.22, 'sawtooth', 0.24); }],
-    ['s4gl', 15.6, () => { noiseBurst(0.65, 0.4); kick(0.95, 175, 30, 0.45); }],
+    ['s4gl', 15.6, () => { noiseBurst(0.65, 0.42); kick(0.95, 175, 30, 0.45); }],
     ['s5drop', 17.0, () => { kick(1.0, 195, 30, 0.6); noiseBurst(0.22, 0.3); synth(587.33, 0.8, 'sawtooth', 0.22, 4600); }],
     ['s5fin', 21.2, () => { kick(1.0, 185, 30, 0.65); synth(440, 1.2, 'triangle', 0.24, 4800); synth(659.25, 1.2, 'sine', 0.2, 4800); }]
   ];
@@ -287,7 +282,6 @@ function tickSFX(t) {
   }
 }
 
-// Uploads
 document.getElementById('logoUp').onchange = (e) => {
   const f = e.target.files[0]; if (!f) return;
   const img = new Image();
@@ -300,14 +294,11 @@ document.getElementById('voUp').onchange = (e) => {
   initAudio();
   voAudio = new Audio(URL.createObjectURL(f));
   voAudio.volume = 1.0;
-  try {
-    voNode = ac.createMediaElementSource(voAudio);
-    voNode.connect(comp);
-  } catch (_) {}
+  try { voNode = ac.createMediaElementSource(voAudio); voNode.connect(comp); } catch (_) {}
   note.textContent = 'Voiceover loaded! Play & Export dono mein BGM ke saath mix hoga.';
 };
 
-// ================= DRAWING HELPERS =================
+// ================= PRO GRAPHICS HELPERS =================
 const easeBack = x => { const t = Math.min(1, Math.max(0, x)); return 1 + 2.70158 * Math.pow(t - 1, 3) + 1.70158 * Math.pow(t - 1, 2); };
 const easeOut = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 
@@ -334,92 +325,228 @@ function wrap(text, x, y, maxW, lh, font, col = '#fff') {
   lines.forEach((l, i) => ctx.fillText(l, x, y0 + i * lh));
 }
 
-// Built-in Official-Style Erbium Vector Logo (Pink/Red Identity)
-function drawLogo(cx, cy, size, pulse = 0) {
+// Cinematic Vignette + Subtle Scanlines
+function drawVignette() {
+  const vg = ctx.createRadialGradient(W / 2, H / 2, 340, W / 2, H / 2, 1180);
+  vg.addColorStop(0, 'transparent');
+  vg.addColorStop(1, 'rgba(0,0,0,0.68)');
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, W, H);
+}
+
+// Broadcast Camera HUD (Reality Show Live Look)
+function drawBroadcastHUD(t, camLabel = 'CAM 04 • LIVING ROOM', accent = '#ff2e63') {
+  ctx.save();
+  // Corner L-brackets
+  ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+  ctx.lineWidth = 4;
+  const m = 54, L = 42;
+  [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach(([x, y, sx, sy]) => {
+    ctx.beginPath(); ctx.moveTo(x, y + sy * L); ctx.lineTo(x, y); ctx.lineTo(x + sx * L, y); ctx.stroke();
+  });
+
+  // Top-left REC pill
+  ctx.fillStyle = 'rgba(0,0,0,0.6)';
+  rr(80, 78, 200, 50, 25); ctx.fill();
+  ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.stroke();
+  if (Math.floor(t * 2.5) % 2 === 0) {
+    ctx.fillStyle = '#ff2e63'; ctx.beginPath(); ctx.arc(112, 103, 10, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = '#fff'; ctx.font = `800 24px ${F}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('REC • LIVE', 135, 104);
+
+  // Top-right CAM label + live timecode
+  const fr = String(Math.floor((t % 1) * 30)).padStart(2, '0');
+  const sec = String(Math.floor(t)).padStart(2, '0');
+  ctx.fillStyle = 'rgba(255,255,255,0.75)';
+  ctx.font = `700 22px ${F}`; ctx.textAlign = 'right';
+  ctx.fillText(camLabel, W - 82, 95);
+  ctx.fillStyle = accent;
+  ctx.fillText(`00:00:${sec}:${fr}  •  4K`, W - 82, 126);
+  ctx.restore();
+}
+
+// Sweeping Stage Spotlights
+function drawStageLights(t, accent = '#d90429') {
+  ctx.save();
+  const g = ctx.createRadialGradient(W / 2, 420, 60, W / 2, H / 2, 1180);
+  g.addColorStop(0, accent + '48'); g.addColorStop(0.55, '#140510dd'); g.addColorStop(1, '#060309');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+  // Two volumetric sweeping ceiling beams
+  [-1, 1].forEach(dir => {
+    ctx.save();
+    ctx.translate(W / 2 + dir * 420, -40);
+    ctx.rotate(dir * (0.28 + Math.sin(t * 1.6 + dir) * 0.16));
+    const bm = ctx.createLinearGradient(0, 0, 0, 1400);
+    bm.addColorStop(0, accent + '44'); bm.addColorStop(1, 'transparent');
+    ctx.fillStyle = bm;
+    ctx.beginPath(); ctx.moveTo(-40, 0); ctx.lineTo(40, 0); ctx.lineTo(310, 1450); ctx.lineTo(-310, 1450); ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  });
+  ctx.restore();
+}
+
+// Stylized Neon Rim-Lit Pro Silhouette (Replaces cheap cartoon circle heads!)
+function drawProSilhouette(cx, cy, scale, accent, t, hasHeadset = false) {
   ctx.save();
   ctx.translate(cx, cy);
+  ctx.scale(scale, scale);
+
+  // Dramatic Studio Rim-Light Halo
+  const halo = ctx.createRadialGradient(0, -10, 40, 0, -10, 290);
+  halo.addColorStop(0, accent + '66');
+  halo.addColorStop(0.55, accent + '18');
+  halo.addColorStop(1, 'transparent');
+  ctx.fillStyle = halo;
+  ctx.beginPath(); ctx.arc(0, -10, 290, 0, Math.PI * 2); ctx.fill();
+
+  // Sharp Neon Back-Edge Glow
+  ctx.shadowColor = accent;
+  ctx.shadowBlur = 32;
+  ctx.fillStyle = '#0d0814';
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 6;
+
+  // Broad Stylized Hoodie / Shoulders Silhouette
+  ctx.beginPath();
+  ctx.moveTo(-220, 220);
+  ctx.quadraticCurveTo(-210, 88, -110, 62);
+  ctx.lineTo(-42, 42);
+  ctx.lineTo(42, 42);
+  ctx.lineTo(110, 62);
+  ctx.quadraticCurveTo(210, 88, 220, 220);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Stylized Sharp Jawline / Head Silhouette
+  ctx.beginPath();
+  ctx.moveTo(-74, -65);
+  ctx.quadraticCurveTo(-78, -162, 0, -168);
+  ctx.quadraticCurveTo(78, -162, 74, -65);
+  ctx.quadraticCurveTo(70, 15, 0, 38);
+  ctx.quadraticCurveTo(-70, 15, -74, -65);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Glowing Visor / Eyes Accent Slash (Sleek Esports/Anime Feel)
+  ctx.shadowBlur = 22;
+  ctx.fillStyle = accent;
+  ctx.beginPath();
+  ctx.moveTo(-46, -74); ctx.lineTo(-10, -64); ctx.lineTo(-16, -54); ctx.lineTo(-48, -62); ctx.closePath();
+  ctx.moveTo(46, -74); ctx.lineTo(10, -64); ctx.lineTo(16, -54); ctx.lineTo(48, -62); ctx.closePath();
+  ctx.fill();
+
+  // Optional Pro Gaming Headset for Scout, Yung, Gullu
+  if (hasHeadset) {
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.arc(0, -82, 92, Math.PI * 1.06, Math.PI * 1.94);
+    ctx.stroke();
+
+    // Glowing Earcups
+    ctx.fillStyle = '#191124';
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 5;
+    rr(-104, -108, 30, 74, 14); ctx.fill(); ctx.stroke();
+    rr(74, -108, 30, 74, 14); ctx.fill(); ctx.stroke();
+
+    // Boom Mic
+    ctx.strokeStyle = '#d8d0e3'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(-88, -42); ctx.quadraticCurveTo(-70, 4, -22, 6); ctx.stroke();
+    ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(-18, 6, 7, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Live Reactive Voice Equalizer Bars at chest level
+  ctx.shadowBlur = 12;
+  ctx.fillStyle = accent;
+  for (let i = -5; i <= 5; i++) {
+    const h = 14 + Math.abs(Math.sin(t * 14 + i * 0.9)) * 44;
+    rr(i * 22 - 6, 158 - h / 2, 12, h, 6);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+// Anime / Meme Kinetic Speed Lines
+function drawSpeedLines(cx, cy, color, t) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.strokeStyle = color;
+  for (let i = 0; i < 28; i++) {
+    const a = (i / 28) * Math.PI * 2 + Math.sin(t * 20) * 0.03;
+    const r1 = 300 + (i % 3) * 90;
+    const r2 = 1200;
+    ctx.lineWidth = i % 2 === 0 ? 5 : 2;
+    ctx.globalAlpha = 0.22 + (i % 4) * 0.08;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
+    ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// Sleek Glass Broadcast Subtitle Bar
+function drawCaption(speaker, line, accent = '#ff2e63') {
+  ctx.save();
+  ctx.fillStyle = 'rgba(10, 6, 16, 0.9)';
+  rr(64, H - 340, W - 128, 210, 28); ctx.fill();
+  ctx.strokeStyle = accent; ctx.lineWidth = 3; ctx.stroke();
+
+  // Left vertical accent glow bar
+  ctx.fillStyle = accent;
+  rr(64, H - 340, 14, 210, 8); ctx.fill();
+
+  if (speaker) {
+    ctx.fillStyle = accent;
+    ctx.font = `900 28px ${F}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(speaker.toUpperCase(), 108, H - 294);
+    wrap(line, W / 2 + 12, H - 208, W - 210, 54, `800 42px ${F}`, '#ffffff');
+  } else {
+    wrap(line, W / 2 + 10, H - 235, W - 210, 56, `800 44px ${F}`, '#ffffff');
+  }
+  ctx.restore();
+}
+
+// Built-in Official-Style Erbium Vector Logo
+function drawLogo(cx, cy, size, pulse = 0) {
+  ctx.save(); ctx.translate(cx, cy);
   const r = size * 0.25;
-  ctx.shadowColor = '#ff2e63';
-  ctx.shadowBlur = 45 + pulse * 35;
+  ctx.shadowColor = '#ff2e63'; ctx.shadowBlur = 45 + pulse * 35;
 
   const fg = ctx.createLinearGradient(-size / 2, -size / 2, size / 2, size / 2);
   fg.addColorStop(0, '#ff2e63'); fg.addColorStop(0.5, '#ff758f'); fg.addColorStop(1, '#d90429');
   ctx.fillStyle = fg;
-  rr(-size / 2 - 7, -size / 2 - 7, size + 14, size + 14, r + 5);
-  ctx.fill();
+  rr(-size / 2 - 7, -size / 2 - 7, size + 14, size + 14, r + 5); ctx.fill();
   ctx.shadowBlur = 0;
 
   if (customLogo) {
-    ctx.save();
-    rr(-size / 2, -size / 2, size, size, r);
-    ctx.clip();
-    ctx.drawImage(customLogo, -size / 2, -size / 2, size, size);
-    ctx.restore();
+    ctx.save(); rr(-size / 2, -size / 2, size, size, r); ctx.clip();
+    ctx.drawImage(customLogo, -size / 2, -size / 2, size, size); ctx.restore();
   } else {
     const bg = ctx.createLinearGradient(-size / 2, -size / 2, size / 2, size / 2);
     bg.addColorStop(0, '#1e0a24'); bg.addColorStop(1, '#09030e');
-    ctx.fillStyle = bg;
-    rr(-size / 2, -size / 2, size, size, r);
-    ctx.fill();
+    ctx.fillStyle = bg; rr(-size / 2, -size / 2, size, size, r); ctx.fill();
 
-    // Inner subtle geometric accent ring
-    ctx.strokeStyle = 'rgba(255,46,99,0.28)';
-    ctx.lineWidth = size * 0.025;
-    rr(-size * 0.4, -size * 0.4, size * 0.8, size * 0.8, r * 0.65);
-    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,46,99,0.3)'; ctx.lineWidth = size * 0.024;
+    rr(-size * 0.4, -size * 0.4, size * 0.8, size * 0.8, r * 0.65); ctx.stroke();
 
-    // Atomic number 68 (Erbium)
-    ctx.fillStyle = '#ff8fa3';
-    ctx.font = `800 ${size * 0.14}px "Segoe UI", sans-serif`;
+    ctx.fillStyle = '#ff8fa3'; ctx.font = `800 ${size * 0.14}px ${F}`;
     ctx.textAlign = 'left'; ctx.textBaseline = 'top';
     ctx.fillText('68', -size * 0.34, -size * 0.34);
 
-    // Bold Gradient "Er" Mark
     const tg = ctx.createLinearGradient(0, -size * 0.25, 0, size * 0.3);
     tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.55, '#ff758f'); tg.addColorStop(1, '#ff2e63');
-    ctx.fillStyle = tg;
-    ctx.font = `900 ${size * 0.52}px "Segoe UI", sans-serif`;
+    ctx.fillStyle = tg; ctx.font = `900 ${size * 0.52}px ${F}`;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('Er', 0, size * 0.06);
   }
   ctx.restore();
-}
-
-function drawAvatar(x, y, rad, col, label, angry = true) {
-  ctx.save(); ctx.translate(x, y);
-  ctx.fillStyle = col; ctx.beginPath(); ctx.arc(0, rad * 1.15, rad * 1.08, Math.PI, 0); ctx.fill();
-  ctx.fillStyle = '#f2d0b6'; ctx.beginPath(); ctx.arc(0, 0, rad * 0.68, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#1b1422'; ctx.beginPath(); ctx.arc(0, -rad * 0.14, rad * 0.7, Math.PI, 0); ctx.fill();
-  ctx.fillStyle = '#111';
-  ctx.beginPath(); ctx.arc(-rad * 0.22, -rad * 0.02, rad * 0.08, 0, Math.PI * 2);
-  ctx.arc(rad * 0.22, -rad * 0.02, rad * 0.08, 0, Math.PI * 2); ctx.fill();
-  if (angry) {
-    ctx.strokeStyle = '#111'; ctx.lineWidth = 7; ctx.beginPath();
-    ctx.moveTo(-rad * 0.38, -rad * 0.22); ctx.lineTo(-rad * 0.08, -rad * 0.1);
-    ctx.moveTo(rad * 0.38, -rad * 0.22); ctx.lineTo(rad * 0.08, -rad * 0.1); ctx.stroke();
-    ctx.fillStyle = '#8b0000'; ctx.beginPath(); ctx.ellipse(0, rad * 0.26, rad * 0.2, rad * 0.14, 0, 0, Math.PI * 2); ctx.fill();
-  }
-  ctx.fillStyle = 'rgba(0,0,0,0.82)'; rr(-rad * 0.95, rad * 1.15, rad * 1.9, 54, 14); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.font = '800 28px "Segoe UI", sans-serif';
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, rad * 1.15 + 27);
-  ctx.restore();
-}
-
-function drawCaption(txt, col = '#ff2e63') {
-  ctx.save();
-  ctx.fillStyle = 'rgba(10,6,14,0.92)'; rr(60, H - 300, W - 120, 175, 24); ctx.fill();
-  ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.stroke();
-  wrap(txt, W / 2, H - 212, W - 190, 56, '700 44px "Segoe UI", sans-serif', '#fff');
-  ctx.restore();
-}
-
-function drawHouseBG(t, col = '#d90429') {
-  const g = ctx.createRadialGradient(W / 2, 340 + Math.sin(t * 2) * 35, 80, W / 2, H / 2, 1200);
-  g.addColorStop(0, col + '58'); g.addColorStop(0.55, '#190612cc'); g.addColorStop(1, '#07040a');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = col + '44'; ctx.lineWidth = 8;
-  ctx.beginPath(); ctx.ellipse(W / 2, 540, 380, 170, 0, 0, Math.PI * 2); ctx.stroke();
-  ctx.beginPath(); ctx.arc(W / 2, 540, 95 + Math.sin(t * 5) * 6, 0, Math.PI * 2); ctx.stroke();
 }
 
 function drawScene5BG(st, pulse) {
@@ -428,11 +555,10 @@ function drawScene5BG(st, pulse) {
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
   const aura = ctx.createRadialGradient(W / 2, 680, 40, W / 2, 680, 680 + pulse * 140);
-  aura.addColorStop(0, `rgba(255,46,99,${0.3 + pulse * 0.2})`);
+  aura.addColorStop(0, `rgba(255,46,99,${0.32 + pulse * 0.18})`);
   aura.addColorStop(1, 'transparent');
   ctx.fillStyle = aura; ctx.fillRect(0, 0, W, H);
 
-  // Moving Perspective Grid
   ctx.strokeStyle = 'rgba(255,46,99,0.2)'; ctx.lineWidth = 2;
   const hy = 1260;
   for (let i = -8; i <= 8; i++) {
@@ -444,7 +570,6 @@ function drawScene5BG(st, pulse) {
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
   }
 
-  // Neon Sparks
   pts.forEach(p => {
     let py = (p.y - st * p.spd * 1.6) % H; if (py < 0) py += H;
     ctx.globalAlpha = 0.25 + 0.35 * Math.sin(st * 4 + p.ph);
@@ -458,151 +583,332 @@ function drawScene5BG(st, pulse) {
 // ================= MAIN RENDER (25 SECONDS) =================
 function render(t) {
   ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = '#07040a'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#060309'; ctx.fillRect(0, 0, W, H);
   tOut.textContent = t.toFixed(1) + 's';
   scrub.value = t;
   const ranges = [[0,4],[4,9],[9,13],[13,17],[17,25.1]];
   scEls.forEach((el, i) => el.classList.toggle('active', t >= ranges[i][0] && t < ranges[i][1]));
 
-  // SCENE 1: 0-4s BIGG BOSS ANNOUNCEMENT
+  // ---------------- SCENE 1: 0–4s BIGG BOSS ANNOUNCEMENT ----------------
   if (t < 4) {
     sOut.textContent = 'Scene 1: Announcement';
-    drawHouseBG(t, '#d90429');
-    ctx.save(); ctx.translate(W / 2, 760);
-    const z = 1 + Math.sin(t * 1.5) * 0.04; ctx.scale(z, z);
-    ctx.fillStyle = '#d90429'; rr(-240, -290, 480, 68, 34); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = '800 32px "Segoe UI", sans-serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('LIVE FROM THE HOUSE', 0, -256);
-    ctx.shadowColor = '#ff2e63'; ctx.shadowBlur = 40;
-    wrap('NOMINATION TASK 💀', 0, -40, 900, 120, '900 102px "Segoe UI", sans-serif', '#fff');
+    drawStageLights(t, '#d90429');
+
+    // Dramatic Reality-Show Neon Eye with Rotating Aperture
+    ctx.save();
+    ctx.translate(W / 2, 560);
+    const eyeScale = easeOut(t / 0.65) * (1 + Math.sin(t * 2) * 0.025);
+    ctx.scale(eyeScale, eyeScale);
+
+    ctx.strokeStyle = 'rgba(255,46,99,0.85)'; ctx.lineWidth = 7;
+    ctx.shadowColor = '#ff2e63'; ctx.shadowBlur = 35;
+    ctx.beginPath();
+    ctx.moveTo(-340, 0);
+    ctx.quadraticCurveTo(0, -210, 340, 0);
+    ctx.quadraticCurveTo(0, 210, -340, 0);
+    ctx.stroke();
+
+    // Rotating Inner Dashed Iris Ring
+    ctx.save(); ctx.rotate(t * 0.9);
+    ctx.setLineDash([28, 18]); ctx.lineWidth = 6; ctx.strokeStyle = '#ff758f';
+    ctx.beginPath(); ctx.arc(0, 0, 128, 0, Math.PI * 2); ctx.stroke();
     ctx.restore();
-    ctx.fillStyle = '#240b18'; rr(140, 1140, 800, 210, 40); ctx.fill();
-    ctx.strokeStyle = '#ff2e6366'; ctx.lineWidth = 4; ctx.stroke();
-    drawCaption('"Bigg Boss chahte hain ki ghar ke sabhi sadasya apne dinner ka bill settle karein."', '#d90429');
+
+    // Glowing Red Pupil Core
+    const pg = ctx.createRadialGradient(0, 0, 10, 0, 0, 86);
+    pg.addColorStop(0, '#ffffff'); pg.addColorStop(0.35, '#ff2e63'); pg.addColorStop(1, '#3b0211');
+    ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(0, 0, 82 + Math.sin(t * 6) * 5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // Kinetic Title Slam
+    const pop1 = easeBack((t - 0.2) / 0.45);
+    ctx.save(); ctx.translate(W / 2, 1020); ctx.scale(pop1, pop1);
+    ctx.fillStyle = '#d90429'; rr(-220, -170, 440, 58, 29); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = `800 28px ${F}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('BREAKING ANNOUNCEMENT', 0, -141);
+
+    ctx.shadowColor = '#ff2e63'; ctx.shadowBlur = 42;
+    ctx.fillStyle = '#ffffff'; ctx.font = `900 108px ${F}`;
+    ctx.fillText('NOMINATION', 0, -20);
+    ctx.fillStyle = '#ff2e63'; ctx.font = `900 118px ${F}`;
+    ctx.fillText('TASK 💀', 0, 102);
+    ctx.restore();
+
+    drawCaption('BIGG BOSS VOICE', '"Bigg Boss chahte hain ki ghar ke sabhi sadasya apne dinner ka bill settle karein."', '#d90429');
+    drawVignette();
+    drawBroadcastHUD(t, 'CAM 04 • LIVING ROOM', '#d90429');
   }
-  // SCENE 2: 4-9s BILL FIGHT
+
+  // ---------------- SCENE 2: 4–9s DINNER BILL FIGHT ----------------
   else if (t < 9) {
     sOut.textContent = 'Scene 2: Dinner Bill Fight';
     const st = t - 4;
-    ctx.save(); ctx.translate(Math.sin(t * 50) * 14, Math.cos(t * 45) * 10);
-    drawHouseBG(t, '#ff2e63');
-    ctx.fillStyle = '#ff2e63'; ctx.font = '900 58px "Segoe UI", sans-serif';
-    ctx.textAlign = 'center'; ctx.fillText('DINNER BILL: ₹3,450 🧾', W / 2, 230);
-    if (st < 1.7) {
-      drawAvatar(W / 2, 820, 220, '#3a86ff', 'CONTESTANT 1');
-      drawCaption('Contestant 1: "Maine toh sirf ₹100 ka khaya tha!"', '#3a86ff');
-    } else if (st < 3.3) {
-      drawAvatar(W / 2, 820, 220, '#ff006e', 'CONTESTANT 2');
-      drawCaption('Contestant 2: "Bhai maine pay kiya tha!"', '#ff006e');
-    } else {
-      drawAvatar(W / 2, 820, 220, '#fb8500', 'CONTESTANT 3');
-      drawCaption('Contestant 3: "Mujhe toh bill hi nahi dikhaya!"', '#fb8500');
+    const seg = st < 1.65 ? 0 : st < 3.3 ? 1 : 2;
+    const localT = seg === 0 ? st : seg === 1 ? st - 1.65 : st - 3.3;
+
+    const fighters = [
+      { tag: 'CONTESTANT 01', col: '#3a86ff', line: '"Maine toh sirf ₹100 ka khaya tha!"', shout: 'SIRF ₹100?!' },
+      { tag: 'CONTESTANT 02', col: '#ff2e63', line: '"Bhai maine pay kiya tha!"', shout: 'MAINE PAY KIYA!' },
+      { tag: 'CONTESTANT 03', col: '#ff9f1c', line: '"Mujhe toh bill hi nahi dikhaya!"', shout: 'BILL KAHAN HAI?!' }
+    ];
+    const f = fighters[seg];
+
+    // Controlled Punchy Camera Shake on each cut
+    const shakeAmp = Math.max(0, 1 - localT * 2.5) * 28 + 4;
+    ctx.save();
+    ctx.translate(Math.sin(t * 62) * shakeAmp, Math.cos(t * 54) * shakeAmp * 0.7);
+    drawStageLights(t, f.col);
+    drawSpeedLines(W / 2, 820, f.col, t);
+
+    // Floating Tilted Dinner Bill Header Card
+    ctx.save();
+    ctx.translate(W / 2, 260);
+    ctx.rotate(Math.sin(t * 4) * 0.03);
+    ctx.fillStyle = 'rgba(20,12,28,0.92)';
+    rr(-310, -56, 620, 112, 24); ctx.fill();
+    ctx.strokeStyle = f.col; ctx.lineWidth = 4; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = `900 48px ${F}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('DINNER BILL: ₹3,450 🧾', 0, 2);
+    ctx.restore();
+
+    // Pro Neon Rim-Lit Silhouette with Live Mic Bars
+    const zoom = 1.05 + easeOut(localT / 1.5) * 0.12;
+    drawProSilhouette(W / 2, 860, zoom, f.col, t, false);
+
+    // Giant Kinetic Shout Stamp Behind/Above
+    const stampScale = easeBack(localT / 0.28);
+    ctx.save();
+    ctx.translate(W / 2, 1255);
+    ctx.rotate(seg === 1 ? 0.04 : -0.04);
+    ctx.scale(stampScale, stampScale);
+    ctx.fillStyle = f.col;
+    rr(-360, -52, 720, 104, 18); ctx.fill();
+    ctx.fillStyle = '#07040a'; ctx.font = `italic 900 58px ${F}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(f.shout, 0, 4);
+    ctx.restore();
+
+    ctx.restore();
+
+    drawCaption(f.tag, f.line, f.col);
+    drawVignette();
+    drawBroadcastHUD(t, 'CAM 02 • DINING AREA', f.col);
+
+    // Snappy White Cut Flash
+    if (localT < 0.14) {
+      ctx.fillStyle = `rgba(255,255,255,${(1 - localT / 0.14) * 0.55})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  // ---------------- SCENE 3: 9–13s ESPORTS WILDCARD ENTRIES ----------------
+  else if (t < 13) {
+    sOut.textContent = 'Scene 3: Scout, Yung, Gullu';
+    const st = t - 9;
+    const idx = st < 1.35 ? 0 : st < 2.7 ? 1 : 2;
+    const localT = idx === 0 ? st : idx === 1 ? st - 1.35 : st - 2.7;
+
+    const guests = [
+      { num: '01', name: 'SCOUT', role: 'TACTICAL IGL', col: '#00f5d4', line: '"Bhai ye kya calculation hai?"' },
+      { num: '02', name: 'YUNG', role: 'PRO FRAGGER', col: '#fee440', line: '"Kisne kisko paise dene hain?"' },
+      { num: '03', name: 'GULLU', role: 'CLUTCH KING', col: '#b565ff', line: '"Bhai mera naam mat daalna!"' }
+    ];
+    const g = guests[idx];
+
+    drawStageLights(t, g.col);
+
+    // Giant Angled Kinetic Background Watermark Typography
+    ctx.save();
+    ctx.translate(W / 2, H / 2);
+    ctx.rotate(-0.18);
+    ctx.fillStyle = g.col;
+    ctx.globalAlpha = 0.08;
+    ctx.font = `italic 900 220px ${F}`;
+    ctx.textAlign = 'center';
+    for (let r = -2; r <= 2; r++) {
+      const shift = (r % 2 === 0 ? 1 : -1) * localT * 120;
+      ctx.fillText(`${g.name}  ${g.name}`, shift, r * 240);
     }
     ctx.restore();
-  }
-  // SCENE 3: 9-13s SCOUT, YUNG, GULLU
-  else if (t < 13) {
-    sOut.textContent = 'Scene 3: Special Guest Entries';
-    const st = t - 9;
-    const [nm, ln, acCol] = st < 1.35
-      ? ['SCOUT', 'Scout: "Bhai ye kya calculation hai?"', '#00f5d4']
-      : st < 2.7
-      ? ['YUNG', 'Yung: "Kisne kisko paise dene hain?"', '#fee440']
-      : ['GULLU', 'Gullu: "Bhai mera naam mat daalna!"', '#9b5de5'];
 
-    drawHouseBG(t, acCol);
-    const slide = Math.max(0, 1 - (st % 1.35) * 5) * 320;
-    ctx.save(); ctx.translate(W / 2 + slide, 820);
-    ctx.fillStyle = '#120d17'; rr(-360, -420, 720, 820, 42); ctx.fill();
-    ctx.strokeStyle = acCol; ctx.lineWidth = 10; ctx.shadowColor = acCol; ctx.shadowBlur = 40; ctx.stroke();
-    ctx.shadowBlur = 0; ctx.fillStyle = acCol; ctx.font = '800 30px "Segoe UI", sans-serif';
-    ctx.textAlign = 'center'; ctx.fillText('FICTIONAL MEME REPRESENTATION', 0, -340);
-    drawAvatar(0, -40, 160, acCol, nm);
-    ctx.fillStyle = '#fff'; ctx.font = '900 110px "Segoe UI", sans-serif'; ctx.fillText(nm, 0, 290);
+    // Esports Walkout Player Card (Clean, Zero Ugly Disclaimers!)
+    const slideX = (1 - easeBack(localT / 0.35)) * (idx % 2 === 0 ? -420 : 420);
+    ctx.save();
+    ctx.translate(W / 2 + slideX, 825);
+
+    // Card Base
+    const cg = ctx.createLinearGradient(-380, -470, 380, 470);
+    cg.addColorStop(0, '#181024'); cg.addColorStop(1, '#09060f');
+    ctx.fillStyle = cg;
+    rr(-380, -470, 760, 920, 42); ctx.fill();
+    ctx.strokeStyle = g.col; ctx.lineWidth = 7;
+    ctx.shadowColor = g.col; ctx.shadowBlur = 40; ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Animated Diagonal Metallic Light Sheen inside Card
+    ctx.save(); rr(-380, -470, 760, 920, 42); ctx.clip();
+    const sheenX = -700 + localT * 1450;
+    ctx.fillStyle = 'rgba(255,255,255,0.09)';
+    ctx.beginPath(); ctx.moveTo(sheenX, -500); ctx.lineTo(sheenX + 180, -500); ctx.lineTo(sheenX - 80, 500); ctx.lineTo(sheenX - 260, 500); ctx.closePath();
+    ctx.fill();
     ctx.restore();
-    drawCaption(ln, acCol);
+
+    // Top Esports Wildcard Badge
+    ctx.fillStyle = g.col;
+    rr(-245, -415, 490, 56, 28); ctx.fill();
+    ctx.fillStyle = '#07040a'; ctx.font = `900 28px ${F}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(`WILDCARD ENTRY // ${g.num}`, 0, -386);
+
+    // Pro Gamer Silhouette with Glowing Headset
+    drawProSilhouette(0, -40, 1.02, g.col, t, true);
+
+    // Bold Player Name + Role Tag
+    ctx.fillStyle = '#ffffff'; ctx.font = `italic 900 124px ${F}`;
+    ctx.shadowColor = g.col; ctx.shadowBlur = 24;
+    ctx.fillText(g.name, 0, 288);
+    ctx.shadowBlur = 0;
+
+    ctx.fillStyle = g.col; ctx.font = `800 32px ${F}`;
+    ctx.fillText(`★  ${g.role}  ★`, 0, 376);
+    ctx.restore();
+
+    drawCaption(g.name, `${g.name}: ${g.line.replace(/"/g, '')}`, g.col);
+    drawVignette();
+    drawBroadcastHUD(t, `SPECIAL GUEST • ${g.name}`, g.col);
+
+    if (localT < 0.14) {
+      ctx.fillStyle = `rgba(255,255,255,${(1 - localT / 0.14) * 0.5})`;
+      ctx.fillRect(0, 0, W, H);
+    }
   }
-  // SCENE 4: 13-17s ERBIUM ENTRY + GLITCH
+
+  // ---------------- SCENE 4: 13–17s ERBIUM ENTRY + GLITCH ----------------
   else if (t < 17) {
     sOut.textContent = 'Scene 4: Erbium Entry & Glitch';
     const st = t - 13;
+
     if (st < 1.5) {
-      ctx.fillStyle = '#050208'; ctx.fillRect(0, 0, W, H);
-      drawLogo(W / 2, 740, 340 * (0.7 + easeBack(st * 1.1) * 0.35), 0.6);
-      ctx.fillStyle = '#ff2e63'; ctx.font = '900 84px "Segoe UI", sans-serif';
-      ctx.textAlign = 'center'; ctx.fillText('ERBIUM', W / 2, 1085);
-      drawCaption('"HOLD MY BEER. 😎"', '#ff2e63');
+      // Dramatic Blackout + Anamorphic Pink Lens Flare + Zoom
+      ctx.fillStyle = '#040207'; ctx.fillRect(0, 0, W, H);
+
+      // Horizontal Anamorphic Flare
+      const fl = ctx.createLinearGradient(0, 740, W, 740);
+      fl.addColorStop(0, 'transparent'); fl.addColorStop(0.5, 'rgba(255,46,99,0.85)'); fl.addColorStop(1, 'transparent');
+      ctx.fillStyle = fl; ctx.fillRect(0, 732, W, 16);
+
+      const zm = 0.72 + easeBack(st * 1.15) * 0.36;
+      drawLogo(W / 2, 740, 340 * zm, 0.7);
+
+      ctx.fillStyle = '#ffffff'; ctx.font = `900 92px ${F}`; ctx.textAlign = 'center';
+      ctx.shadowColor = '#ff2e63'; ctx.shadowBlur = 35;
+      ctx.fillText('ERBIUM', W / 2, 1085);
+      ctx.shadowBlur = 0;
+
+      drawCaption('ERBIUM ENTERS THE HOUSE', '"HOLD MY BEER. 😎"', '#ff2e63');
+      drawVignette();
     } else if (st < 2.6) {
-      drawHouseBG(t, '#ff006e');
-      ctx.save(); ctx.translate(W / 2, 820);
-      const zp = 1 + Math.min(0.18, (st - 1.5) * 0.5); ctx.scale(zp, zp);
-      drawAvatar(0, -40, 230, '#ff2e63', 'CONTESTANT');
-      ctx.restore();
-      wrap('"TU 17 KA HAI SAALE!"', W / 2, 1340, 920, 95, '900 84px "Segoe UI", sans-serif', '#fee440');
-    } else {
+      // Explosive Reaction Frame: "TU 17 KA HAI SAALE!"
+      const rt = st - 1.5;
+      const slamShake = Math.max(0, 1 - rt * 3) * 38;
       ctx.save();
-      ctx.translate((Math.random() - 0.5) * 46, (Math.random() - 0.5) * 46);
-      ctx.fillStyle = '#0a0410'; ctx.fillRect(0, 0, W, H);
-      ctx.font = '900 110px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
-      [['rgba(255,0,80,.85)', -20, 0], ['rgba(0,255,255,.85)', 20, 8], ['#fff', 0, 4]].forEach(([c, dx, dy]) => {
+      ctx.translate((Math.random() - 0.5) * slamShake, (Math.random() - 0.5) * slamShake);
+
+      drawStageLights(t, '#ff0055');
+      drawSpeedLines(W / 2, 760, '#fee440', t);
+      drawProSilhouette(W / 2, 760, 1.12 + rt * 0.14, '#ff2e63', t, false);
+
+      // Oversized Impact Meme Typography
+      const tp = easeBack(rt / 0.25);
+      ctx.save(); ctx.translate(W / 2, 1340); ctx.rotate(-0.04); ctx.scale(tp, tp);
+      ctx.fillStyle = 'rgba(0,0,0,0.86)'; rr(-460, -135, 920, 270, 32); ctx.fill();
+      ctx.strokeStyle = '#fee440'; ctx.lineWidth = 7; ctx.stroke();
+      wrap('"TU 17 KA HAI SAALE!"', 0, 4, 860, 96, `italic 900 84px ${F}`, '#fee440');
+      ctx.restore();
+      ctx.restore();
+
+      drawVignette();
+      if (rt < 0.12) { ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.fillRect(0, 0, W, H); }
+    } else {
+      // Heavy RGB Split + Horizontal Tear Glitch + Freeze-Frame Bass Pulse
+      const gt = st - 2.6;
+      const freeze = gt > 1.05; // Brief dramatic freeze frame right before Scene 5 drop
+      const shake = freeze ? 6 : 48;
+
+      ctx.save();
+      ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+      ctx.fillStyle = freeze ? '#120311' : '#08030e';
+      ctx.fillRect(0, 0, W, H);
+
+      // Bass Pulse Concentric Rings
+      ctx.strokeStyle = '#ff2e63'; ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.arc(W / 2, H / 2, 160 + (gt * 900) % 620, 0, Math.PI * 2); ctx.stroke();
+
+      // Chromatic Aberration RGB Split Text
+      ctx.font = `italic 900 112px ${F}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const off = freeze ? 14 : 26;
+      [['rgba(255,0,80,.9)', -off, -4], ['rgba(0,255,255,.9)', off, 6], ['#ffffff', 0, 0]].forEach(([c, dx, dy]) => {
         ctx.fillStyle = c;
-        ctx.fillText("AGE DOESN'T", W / 2 + dx, H / 2 - 70 + dy);
-        ctx.fillText('MATTER.', W / 2 + dx, H / 2 + 70 + dy);
+        ctx.fillText("AGE DOESN'T", W / 2 + dx, H / 2 - 72 + dy);
+        ctx.fillText('MATTER.', W / 2 + dx, H / 2 + 72 + dy);
       });
-      for (let i = 0; i < 16; i++) {
-        ctx.fillStyle = i % 2 ? 'rgba(0,245,212,.45)' : 'rgba(255,46,99,.55)';
-        ctx.fillRect(0, Math.random() * H, W, 6 + Math.random() * 26);
+
+      // Horizontal Glitch Distortion Bars
+      if (!freeze) {
+        for (let i = 0; i < 18; i++) {
+          ctx.fillStyle = i % 2 ? 'rgba(0,245,212,.5)' : 'rgba(255,46,99,.58)';
+          ctx.fillRect(0, Math.random() * H, W, 6 + Math.random() * 28);
+        }
       }
       ctx.restore();
     }
   }
-  // SCENE 5: 17-25s HYPE PRODUCT REVEAL
+
+  // ---------------- SCENE 5: 17–25s HYPE PRODUCT REVEAL ----------------
   else {
     sOut.textContent = 'Scene 5: Hype Beta Reveal';
     const st = t - 17;
     const pulse = Math.pow(1 - ((st * (128 / 60)) % 1), 3);
     drawScene5BG(st, pulse);
 
-    // 5A (17-21.2s): Animated Live App UI + 4 Feature Cards
+    // 5A (17–21.2s): Live Animated Erbium App Showcase + 4 Feature Cards
     if (st < 4.2) {
       const ex = st > 3.75 ? easeOut((st - 3.75) / 0.45) : 0;
       ctx.save(); ctx.globalAlpha = 1 - ex;
       ctx.translate(W / 2, H / 2); ctx.scale(1 + ex * 0.25, 1 + ex * 0.25); ctx.translate(-W / 2, -H / 2);
 
-      // Header
+      // Top Brand Header
       const he = easeBack(st / 0.55);
-      ctx.save(); ctx.translate(W / 2, 200); ctx.scale(he, he);
-      drawLogo(-185, 0, 115, pulse);
-      ctx.fillStyle = '#fff'; ctx.font = '900 84px "Segoe UI", sans-serif';
-      ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('ERBIUM', -95, 6);
+      ctx.save(); ctx.translate(W / 2, 195); ctx.scale(he, he);
+      drawLogo(-195, 0, 112, pulse);
+      ctx.fillStyle = '#fff'; ctx.font = `900 84px ${F}`;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('ERBIUM', -105, 5);
       ctx.restore();
 
       // Live Glass Dashboard Card
       const cp = easeBack((st - 0.15) / 0.55);
       ctx.save(); ctx.translate(W / 2, 645); ctx.scale(cp * (1 + pulse * 0.025), cp * (1 + pulse * 0.025));
-      ctx.fillStyle = 'rgba(26,13,38,0.88)'; rr(-430, -290, 860, 580, 44); ctx.fill();
-      ctx.strokeStyle = 'rgba(255,46,99,0.75)'; ctx.lineWidth = 4; ctx.shadowColor = '#ff2e63'; ctx.shadowBlur = 35; ctx.stroke();
+      ctx.fillStyle = 'rgba(24,12,36,0.9)'; rr(-430, -290, 860, 580, 44); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,46,99,0.8)'; ctx.lineWidth = 4; ctx.shadowColor = '#ff2e63'; ctx.shadowBlur = 35; ctx.stroke();
       ctx.shadowBlur = 0;
 
-      ctx.fillStyle = '#ff758f'; ctx.font = '800 30px "Segoe UI", sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#ff758f'; ctx.font = `800 28px ${F}`; ctx.textAlign = 'left';
       ctx.fillText('HOUSE DINNER • AUTO-SPLIT', -370, -215);
 
       const done = st > 1.05;
       ctx.fillStyle = done ? 'rgba(0,245,212,.2)' : 'rgba(255,46,99,.25)'; rr(140, -246, 235, 56, 28); ctx.fill();
-      ctx.fillStyle = done ? '#00f5d4' : '#ff4d79'; ctx.font = '800 28px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = done ? '#00f5d4' : '#ff4d79'; ctx.font = `800 26px ${F}`; ctx.textAlign = 'center';
       ctx.fillText(done ? '✓ SETTLED' : 'SPLITTING...', 257, -216);
 
       const amt = Math.round(3450 * easeOut(st / 1.05));
-      ctx.fillStyle = '#fff'; ctx.font = '900 104px "Segoe UI", sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#fff'; ctx.font = `900 100px ${F}`; ctx.textAlign = 'left';
       ctx.fillText(`₹${amt.toLocaleString('en-IN')}`, -370, -88);
-      ctx.fillStyle = '#00f5d4'; ctx.font = '700 35px "Segoe UI", sans-serif';
+      ctx.fillStyle = '#00f5d4'; ctx.font = `700 32px ${F}`;
       ctx.fillText(done ? '₹862.50 per member • Zero drama' : 'Calculating exact shares...', -370, -8);
 
       ['Scout ✓', 'Yung ✓', 'Gullu ✓', 'You ✓'].forEach((m, i) => {
         const mp = easeBack((st - 0.45 - i * 0.14) / 0.35);
         ctx.save(); ctx.translate(-285 + i * 190, 82); ctx.scale(mp, mp);
         ctx.fillStyle = 'rgba(255,255,255,0.09)'; rr(-85, -32, 170, 64, 20); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = '700 28px "Segoe UI", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(m, 0, 2);
+        ctx.fillStyle = '#fff'; ctx.font = `700 26px ${F}`; ctx.textAlign = 'center'; ctx.fillText(m, 0, 2);
         ctx.restore();
       });
 
@@ -615,7 +921,7 @@ function render(t) {
       });
       ctx.restore();
 
-      // 2x2 Feature Cards
+      // 2×2 Feature Cards
       const feats = [
         ['⚡', 'Split Bills', 'Instant group math', 0.7, '#ff2e63'],
         ['📊', 'Track Spending', 'Every rupee logged', 1.3, '#00f5d4'],
@@ -627,23 +933,23 @@ function render(t) {
         ctx.save(); ctx.translate(i % 2 ? 775 : 305, 1140 + Math.floor(i / 2) * 235); ctx.scale(pop, pop);
         ctx.fillStyle = 'rgba(24,14,34,0.92)'; rr(-215, -92, 430, 184, 32); ctx.fill();
         ctx.strokeStyle = cl; ctx.lineWidth = 4; ctx.shadowColor = cl; ctx.shadowBlur = 22 * pulse; ctx.stroke();
-        ctx.shadowBlur = 0; ctx.fillStyle = '#fff'; ctx.font = '900 41px "Segoe UI", sans-serif';
-        ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(`${ic} ${ti}`, -182, -20);
-        ctx.fillStyle = '#b9afc7'; ctx.font = '600 28px "Segoe UI", sans-serif'; ctx.fillText(sb, -182, 36);
+        ctx.shadowBlur = 0; ctx.fillStyle = '#fff'; ctx.font = `900 38px ${F}`;
+        ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(`${ic} ${ti}`, -184, -20);
+        ctx.fillStyle = '#b9afc7'; ctx.font = `700 25px ${F}`; ctx.fillText(sb, -184, 36);
         ctx.restore();
       });
 
-      ctx.fillStyle = '#ff8fa3'; ctx.font = '800 38px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('NO MORE BILL DRAMA. EVER.', W / 2, 1650);
+      ctx.fillStyle = '#ff8fa3'; ctx.font = `800 36px ${F}`; ctx.textAlign = 'center';
+      ctx.fillText('NO MORE BILL DRAMA. EVER.', W / 2, 1655);
       ctx.restore();
 
       if (st < 0.5) {
-        ctx.fillStyle = `rgba(255,255,255,${Math.max(0, 1 - st / 0.32) * 0.85})`; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = `rgba(255,255,255,${Math.max(0, 1 - st / 0.32) * 0.88})`; ctx.fillRect(0, 0, W, H);
         ctx.strokeStyle = `rgba(255,46,99,${1 - st / 0.5})`; ctx.lineWidth = 22 * (1 - st / 0.5);
         ctx.beginPath(); ctx.arc(W / 2, H / 2, st * 2200, 0, Math.PI * 2); ctx.stroke();
       }
     }
-    // 5B (21.2-25s): GRAND LAUNCH FINALE
+    // 5B (21.2–25s): GRAND LAUNCH FINALE
     else {
       const ft = st - 4.2;
       ctx.save(); ctx.translate(W / 2, 560);
@@ -658,46 +964,47 @@ function render(t) {
 
       const tp = easeBack((ft - 0.15) / 0.5);
       ctx.save(); ctx.translate(W / 2, 855); ctx.scale(tp, tp);
-      ctx.fillStyle = '#fff'; ctx.font = '900 108px "Segoe UI", sans-serif';
+      ctx.fillStyle = '#fff'; ctx.font = `900 108px ${F}`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.shadowColor = '#ff2e63'; ctx.shadowBlur = 35; ctx.fillText('ERBIUM', 0, 0);
       ctx.restore();
 
       const pp = easeBack((ft - 0.35) / 0.5);
       ctx.save(); ctx.translate(W / 2, 1055); ctx.scale(pp, pp);
-      const bg = ctx.createLinearGradient(-430, 0, 430, 0);
+      const bg = ctx.createLinearGradient(-440, 0, 440, 0);
       bg.addColorStop(0, '#ff2e63'); bg.addColorStop(1, '#d90429');
       ctx.fillStyle = bg; ctx.shadowColor = '#ff2e63'; ctx.shadowBlur = 40 + pulse * 25;
-      rr(-430, -68, 860, 136, 68); ctx.fill(); ctx.shadowBlur = 0;
-      ctx.save(); rr(-430, -68, 860, 136, 68); ctx.clip();
+      rr(-440, -68, 880, 136, 68); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.save(); rr(-440, -68, 880, 136, 68); ctx.clip();
       const sx = -600 + ((ft * 680) % 1400);
       ctx.fillStyle = 'rgba(255,255,255,0.28)';
       ctx.beginPath(); ctx.moveTo(sx, -80); ctx.lineTo(sx + 120, -80); ctx.lineTo(sx + 40, 80); ctx.lineTo(sx - 80, 80); ctx.closePath(); ctx.fill();
       ctx.restore();
-      ctx.fillStyle = '#fff'; ctx.font = '900 54px "Segoe UI", sans-serif';
+      ctx.fillStyle = '#fff'; ctx.font = `900 48px ${F}`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('ERBIUM BETA IS LIVE! 🚀', 0, 2);
       ctx.restore();
 
       ctx.save(); ctx.globalAlpha = easeOut((ft - 0.55) / 0.45);
-      ctx.fillStyle = '#f8f9fa'; ctx.font = '700 50px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#f8f9fa'; ctx.font = `700 46px ${F}`; ctx.textAlign = 'center';
       ctx.fillText('Manage Money. Simplify Life.', W / 2, 1245);
 
       const lit = Math.floor(ft * 2.13) % 3;
       ['SPLIT.', 'TRACK.', 'SETTLE.'].forEach((w, i) => {
         ctx.fillStyle = i === lit ? '#00f5d4' : '#ff758f';
-        ctx.font = i === lit ? '900 56px "Segoe UI", sans-serif' : '800 46px "Segoe UI", sans-serif';
+        ctx.font = i === lit ? `900 54px ${F}` : `800 44px ${F}`;
         ctx.shadowColor = i === lit ? '#00f5d4' : 'transparent'; ctx.shadowBlur = i === lit ? 25 : 0;
-        ctx.fillText(w, W / 2 + (i - 1) * 290, 1365);
+        ctx.fillText(w, W / 2 + (i - 1) * 305, 1365);
       });
       ctx.shadowBlur = 0;
 
-      ctx.fillStyle = 'rgba(255,255,255,0.08)'; rr(W / 2 - 300, 1480, 600, 96, 48); ctx.fill();
-      ctx.strokeStyle = 'rgba(255,117,143,0.65)'; ctx.lineWidth = 3; ctx.stroke();
-      ctx.fillStyle = '#fff'; ctx.font = '700 44px "Segoe UI", sans-serif'; ctx.fillText('https://erbium.info', W / 2, 1543);
+      ctx.fillStyle = 'rgba(255,255,255,0.08)'; rr(W / 2 - 310, 1480, 620, 96, 48); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,117,143,0.68)'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = `800 42px ${F}`; ctx.fillText('https://erbium.info', W / 2, 1542);
       ctx.restore();
 
       if (ft < 0.3) { ctx.fillStyle = `rgba(255,46,99,${(1 - ft / 0.3) * 0.55})`; ctx.fillRect(0, 0, W, H); }
     }
+    drawVignette();
   }
 }
 
@@ -743,7 +1050,7 @@ expBtn.onclick = () => {
     ...dest.stream.getAudioTracks()
   ]);
   const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? 'video/webm;codecs=vp9,opus' : 'video/webm';
-  const mr = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 7500000 });
+  const mr = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8000000 });
   const chunks = [];
   mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
   mr.onstop = () => {
@@ -752,8 +1059,8 @@ expBtn.onclick = () => {
     a.download = 'erbium-bigg-boss-reel-1080x1920.webm';
     a.click();
     exporting = false; rec.classList.remove('on'); expBtn.disabled = false;
-    expBtn.textContent = '⬇ Export WebM (Video + Full BGM)';
-    note.textContent = 'Download complete! Ab voiceover lagao aur Instagram par daal do.';
+    expBtn.textContent = '⬇ Export WebM (1080×1920 + BGM)';
+    note.textContent = 'Download complete! Ab apna voiceover lagao aur Reels par upload kar do.';
   };
 
   curT = 0; fired.clear(); lastStep = -1;
@@ -763,6 +1070,10 @@ expBtn.onclick = () => {
   }, 200);
 };
 
+// Wait for Montserrat font to load for crisp initial frame
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => render(curT));
+}
 render(0);
 </script>
 </body>
