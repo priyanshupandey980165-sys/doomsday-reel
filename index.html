@@ -62,7 +62,6 @@
       max-width: 1100px;
     }
 
-    /* 9:16 Canvas Preview Container */
     .canvas-wrapper {
       position: relative;
       width: 360px;
@@ -70,7 +69,7 @@
       border-radius: 18px;
       overflow: hidden;
       border: 2px solid var(--border);
-      box-shadow: 0 20px 60px rgba(255, 46, 99, 0.2);
+      box-shadow: 0 20px 60px rgba(255, 46, 99, 0.25);
       background: #000;
       flex-shrink: 0;
     }
@@ -85,7 +84,7 @@
       position: absolute;
       top: 14px;
       right: 14px;
-      background: rgba(217, 4, 41, 0.9);
+      background: rgba(217, 4, 41, 0.92);
       color: #fff;
       font-size: 12px;
       font-weight: 700;
@@ -114,7 +113,6 @@
       50% { opacity: 0.2; }
     }
 
-    /* Controls Panel */
     .controls-panel {
       background: var(--panel-bg);
       border: 1px solid var(--border);
@@ -267,11 +265,10 @@
 
   <header>
     <h1>ERBIUM × BIGG BOSS REEL STUDIO</h1>
-    <p>1080×1920 Vertical Canvas • 25.0 Seconds • Pure HTML/CSS/JS</p>
+    <p>1080×1920 Vertical Canvas • 25.0s • Live Synth BGM &amp; Motion Graphics</p>
   </header>
 
   <div class="studio-layout">
-    <!-- Vertical Reel Canvas -->
     <div class="canvas-wrapper">
       <canvas id="reelCanvas" width="1080" height="1920"></canvas>
       <div class="rec-badge" id="recBadge">
@@ -280,7 +277,6 @@
       </div>
     </div>
 
-    <!-- Controls & Timeline -->
     <div class="controls-panel">
       <div class="timeline-box">
         <div class="time-readout">
@@ -298,19 +294,17 @@
       </div>
 
       <div class="status-note" id="statusNote">
-        Ready! Uses built-in Web Audio SFX placeholders. Upload your own BGM/Logo below if desired.
+        Built-in Suspense BGM + Scene 5 Hype Beat Drop active! Click Play to hear.
       </div>
 
-      <!-- Scene Jump List -->
       <div class="scene-list" id="sceneList">
         <div class="scene-item active" data-time="0"><span>Scene 1: Nomination Task</span><span>0–4s</span></div>
         <div class="scene-item" data-time="4"><span>Scene 2: Dinner Bill Fight</span><span>4–9s</span></div>
         <div class="scene-item" data-time="9"><span>Scene 3: Scout, Yung, Gullu</span><span>9–13s</span></div>
         <div class="scene-item" data-time="13"><span>Scene 4: Erbium + Glitch</span><span>13–17s</span></div>
-        <div class="scene-item" data-time="17"><span>Scene 5: Beta Launch Reveal</span><span>17–25s</span></div>
+        <div class="scene-item" data-time="17"><span>Scene 5: Hype Product Reveal</span><span>17–25s</span></div>
       </div>
 
-      <!-- Optional Custom Asset Placeholders -->
       <div class="audio-section">
         <h3>Replace Placeholders (Optional)</h3>
         <div class="file-row">
@@ -358,77 +352,294 @@
     let customLogo = null;
     let bgmAudio = null;
     let sfxAudio = null;
+    let bgmSourceNode = null;
+    let sfxSourceNode = null;
 
-    // Web Audio API (Built-in SFX cues)
+    // Pre-generated Ambient Particles for Scene 5
+    const particles = Array.from({ length: 48 }, (_, i) => ({
+      x: (Math.sin(i * 19.7) * 0.5 + 0.5) * W,
+      y: (Math.cos(i * 7.3) * 0.5 + 0.5) * H,
+      r: 3 + (i % 7) * 2.2,
+      speed: 90 + (i % 5) * 45,
+      hue: i % 3 === 0 ? '#ff2e63' : (i % 3 === 1 ? '#ff758f' : '#00f5d4'),
+      phase: i * 0.7
+    }));
+
+    // =========================================================
+    // BUILT-IN WEB AUDIO SYNTH ENGINE (BGM + BEAT DROP + SFX)
+    // =========================================================
     let audioCtx = null;
+    let masterGain = null;
     let audioDest = null;
+    let noiseBuffer = null;
     let triggeredCues = new Set();
+    let lastMusicStep = -1;
 
     function initAudioContext() {
       if (!audioCtx) {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         audioCtx = new AudioContext();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.85;
         audioDest = audioCtx.createMediaStreamDestination();
+
+        masterGain.connect(audioCtx.destination);
+        masterGain.connect(audioDest);
+
+        // Pre-create White Noise Buffer for Hi-Hats, Snare & Glitch Static
+        const bufLen = audioCtx.sampleRate * 1.5;
+        noiseBuffer = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufLen; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
       }
       if (audioCtx.state === 'suspended') {
         audioCtx.resume();
       }
     }
 
+    function connectExternalAudio(audioEl, existingNode) {
+      if (!audioCtx || existingNode) return existingNode;
+      try {
+        const src = audioCtx.createMediaElementSource(audioEl);
+        src.connect(masterGain);
+        return src;
+      } catch (e) {
+        return existingNode;
+      }
+    }
+
+    function playKick(vol = 0.7, startFreq = 150, endFreq = 36, dur = 0.28) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(startFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur * 0.75);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + dur);
+    }
+
+    function playSnare(vol = 0.35) {
+      if (!audioCtx || !noiseBuffer) return;
+      const now = audioCtx.currentTime;
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1800;
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+      noise.start(now);
+      noise.stop(now + 0.16);
+
+      // Punchy snare body
+      playKick(vol * 0.5, 220, 110, 0.1);
+    }
+
+    function playHiHat(vol = 0.12, dur = 0.05) {
+      if (!audioCtx || !noiseBuffer) return;
+      const now = audioCtx.currentTime;
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = 7500;
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+      noise.start(now);
+      noise.stop(now + dur);
+    }
+
+    function playSynthNote(freq, dur, type = 'sawtooth', vol = 0.18, filterFreq = 2200) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(filterFreq, now);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(200, filterFreq * 0.25), now + dur);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+
+    function playGlitchBurst(dur = 0.45) {
+      if (!audioCtx || !noiseBuffer) return;
+      const now = audioCtx.currentTime;
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(900, now);
+      filter.frequency.linearRampToValueAtTime(3400, now + dur);
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.32, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+      noise.start(now);
+      noise.stop(now + dur);
+    }
+
     function playTone(freq, endFreq, duration, type = 'sine', gainVal = 0.25) {
       if (!audioCtx) return;
+      const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = type;
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), audioCtx.currentTime + duration);
-
-      gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+      gain.gain.setValueAtTime(gainVal, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
       osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      gain.connect(audioDest);
-
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + duration);
     }
 
-    function triggerAudioCues(t) {
-      const cues = [
-        { id: 's1_boom', time: 0.05, fn: () => playTone(120, 32, 1.4, 'sawtooth', 0.22) },
-        { id: 's2_cut1', time: 4.0, fn: () => playTone(400, 150, 0.18, 'square', 0.12) },
-        { id: 's2_cut2', time: 5.7, fn: () => playTone(520, 180, 0.18, 'square', 0.12) },
-        { id: 's2_cut3', time: 7.3, fn: () => playTone(600, 120, 0.2, 'square', 0.12) },
-        { id: 's3_scout', time: 9.0, fn: () => playTone(280, 90, 0.25, 'triangle', 0.2) },
-        { id: 's3_yung', time: 10.35, fn: () => playTone(320, 110, 0.25, 'triangle', 0.2) },
-        { id: 's3_gullu', time: 11.7, fn: () => playTone(360, 130, 0.25, 'triangle', 0.2) },
-        { id: 's4_drop', time: 13.0, fn: () => playTone(160, 35, 1.2, 'sawtooth', 0.3) },
-        { id: 's4_react', time: 14.5, fn: () => playTone(750, 200, 0.3, 'sawtooth', 0.18) },
-        { id: 's4_glitch', time: 15.6, fn: () => {
-          playTone(900, 80, 0.35, 'sawtooth', 0.25);
-          playTone(110, 40, 0.5, 'square', 0.28);
-        }},
-        { id: 's5_reveal', time: 17.0, fn: () => {
-          playTone(261.6, 523.2, 0.5, 'triangle', 0.2);
-          playTone(392.0, 784.0, 0.6, 'sine', 0.15);
-        }}
-      ];
-
-      for (const cue of cues) {
-        if (t >= cue.time && !triggeredCues.has(cue.id)) {
-          triggeredCues.add(cue.id);
-          cue.fn();
-        }
-      }
-
-      // Pause custom BGM during Scene 4 Erbium entry pause
+    // Step-Sequenced Procedural Background Music (128 BPM)
+    function tickBackgroundMusic(t) {
+      // If user uploaded custom BGM, control it instead of procedural BGM
       if (bgmAudio) {
         if (t >= 13.0 && t < 17.0) {
           if (!bgmAudio.paused) bgmAudio.pause();
         } else if (isPlaying && bgmAudio.paused && t < TOTAL_DURATION) {
           bgmAudio.currentTime = t % (bgmAudio.duration || 1);
           bgmAudio.play().catch(() => {});
+        }
+        return;
+      }
+
+      // Silence BGM during Scene 4 Erbium dramatic pause (13.0s - 15.6s)
+      if (t >= 13.0 && t < 15.6) return;
+
+      const stepDur = 60 / 128 / 2; // 8th-note steps (~0.234s)
+      const step = Math.floor(t / stepDur);
+      if (step === lastMusicStep) return;
+      lastMusicStep = step;
+
+      // SCENES 1–3 (0–13s): Reality-Show Suspense Pulse
+      if (t < 13.0) {
+        const barStep = step % 8;
+        if (barStep === 0) {
+          playKick(0.55, 110, 34, 0.35);
+          playSynthNote(55, 0.7, 'sawtooth', 0.14, 380); // Deep A1 drone
+        }
+        if (barStep === 3) {
+          playKick(0.35, 95, 36, 0.2);
+        }
+        if (barStep === 4) {
+          playSynthNote(65.4, 0.4, 'triangle', 0.12, 600);
+        }
+        if (t >= 4.0 && barStep % 2 === 1) {
+          playHiHat(0.08, 0.04); // Adds faster tension during Bill Fight & Guests
+        }
+        if (t >= 9.0 && barStep === 6) {
+          playSnare(0.2);
+        }
+      }
+
+      // SCENE 4 GLITCH RISER (15.6–17.0s)
+      else if (t >= 15.6 && t < 17.0) {
+        const progress = (t - 15.6) / 1.4;
+        playTone(180 + progress * 900, 260 + progress * 1100, 0.15, 'sawtooth', 0.14);
+        playKick(0.5, 140, 42, 0.14);
+      }
+
+      // SCENE 5 HYPE BEAT DROP (17.0–25.0s): Trap / Future-Synth Anthem
+      else if (t >= 17.0 && t < 24.8) {
+        const s = Math.floor((t - 17.0) / (60 / 128 / 2));
+        const b = s % 8;
+        const bar = Math.floor(s / 8) % 4;
+
+        // Driving 808 Bass Progression (F#m -> D -> A -> E feel)
+        const bassRoots = [73.42, 58.27, 87.31, 65.41];
+        const arpChords = [
+          [293.66, 349.23, 440.00, 587.33],
+          [233.08, 293.66, 349.23, 466.16],
+          [261.63, 329.63, 392.00, 523.25],
+          [329.63, 392.00, 493.88, 659.25]
+        ];
+
+        // Kick Pattern (Trap bounce)
+        if (b === 0 || b === 3 || b === 6) {
+          playKick(0.75, 165, 38, 0.28);
+        }
+        // Heavy Snare / Clap on 2 & 4 (step 4)
+        if (b === 4) {
+          playSnare(0.42);
+        }
+        // Crisp Trap Hi-Hats
+        playHiHat(b % 2 === 0 ? 0.14 : 0.08, b === 7 ? 0.12 : 0.045);
+
+        // Sub Bass on downbeat & bounce
+        if (b === 0 || b === 3) {
+          playSynthNote(bassRoots[bar], 0.45, 'sawtooth', 0.22, 420);
+        }
+
+        // Sparkling Future-Synth Arpeggio
+        const chord = arpChords[bar];
+        const note = chord[b % chord.length];
+        playSynthNote(note, 0.22, 'triangle', 0.15, 3200);
+        if (b === 0) {
+          playSynthNote(chord[2] * 2, 0.4, 'sine', 0.09, 4500);
+        }
+      }
+    }
+
+    // One-shot Dramatic SFX Cues
+    function triggerAudioCues(t) {
+      const cues = [
+        { id: 's1_boom', time: 0.05, fn: () => playTone(120, 32, 1.3, 'sawtooth', 0.25) },
+        { id: 's2_cut1', time: 4.0, fn: () => playTone(420, 140, 0.18, 'square', 0.14) },
+        { id: 's2_cut2', time: 5.7, fn: () => playTone(520, 160, 0.18, 'square', 0.14) },
+        { id: 's2_cut3', time: 7.3, fn: () => playTone(640, 130, 0.2, 'square', 0.14) },
+        { id: 's3_scout', time: 9.0, fn: () => { playKick(0.7, 130, 32, 0.4); playTone(280, 90, 0.25, 'triangle', 0.18); } },
+        { id: 's3_yung', time: 10.35, fn: () => { playKick(0.7, 130, 32, 0.4); playTone(320, 110, 0.25, 'triangle', 0.18); } },
+        { id: 's3_gullu', time: 11.7, fn: () => { playKick(0.7, 130, 32, 0.4); playTone(360, 130, 0.25, 'triangle', 0.18); } },
+        // Scene 4 Record Scratch + Silence
+        { id: 's4_scratch', time: 13.0, fn: () => playTone(750, 90, 0.22, 'sawtooth', 0.24) },
+        { id: 's4_react', time: 14.5, fn: () => { playTone(880, 220, 0.25, 'sawtooth', 0.22); playSnare(0.35); } },
+        { id: 's4_glitch', time: 15.6, fn: () => { playGlitchBurst(0.6); playKick(0.85, 160, 30, 0.45); } },
+        // Scene 5 Mega Drop + Pops + Finale Boom
+        { id: 's5_drop', time: 17.0, fn: () => { playKick(0.95, 190, 32, 0.55); playGlitchBurst(0.2); playSynthNote(587.33, 0.7, 'sawtooth', 0.2, 4200); } },
+        { id: 's5_pop1', time: 17.8, fn: () => playTone(440, 880, 0.12, 'sine', 0.16) },
+        { id: 's5_pop2', time: 18.4, fn: () => playTone(523, 1046, 0.12, 'sine', 0.16) },
+        { id: 's5_pop3', time: 19.0, fn: () => playTone(587, 1174, 0.12, 'sine', 0.16) },
+        { id: 's5_pop4', time: 19.6, fn: () => playTone(659, 1318, 0.14, 'sine', 0.18) },
+        { id: 's5_finale', time: 21.2, fn: () => { playKick(0.95, 180, 30, 0.6); playSynthNote(440, 1.2, 'triangle', 0.22, 4800); playSynthNote(659.25, 1.2, 'sine', 0.18, 4800); } }
+      ];
+
+      for (const cue of cues) {
+        if (t >= cue.time && !triggeredCues.has(cue.id)) {
+          triggeredCues.add(cue.id);
+          cue.fn();
         }
       }
     }
@@ -440,7 +651,7 @@
       const img = new Image();
       img.onload = () => {
         customLogo = img;
-        statusNote.textContent = 'Custom Erbium logo loaded!';
+        statusNote.textContent = 'Custom Erbium logo loaded with glowing rounded mask!';
         render(currentTime);
       };
       img.src = URL.createObjectURL(file);
@@ -449,21 +660,38 @@
     document.getElementById('bgmUpload').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
+      initAudioContext();
       bgmAudio = new Audio(URL.createObjectURL(file));
       bgmAudio.loop = true;
-      bgmAudio.volume = 0.45;
-      statusNote.textContent = 'Custom BGM loaded! (Will auto-pause at 13s for Erbium entry.)';
+      bgmAudio.volume = 0.5;
+      bgmSourceNode = connectExternalAudio(bgmAudio, null);
+      statusNote.textContent = 'Custom BGM loaded! (Auto-pauses at 13s & exports in WebM.)';
     });
 
     document.getElementById('sfxUpload').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
+      initAudioContext();
       sfxAudio = new Audio(URL.createObjectURL(file));
-      sfxAudio.volume = 0.85;
+      sfxAudio.volume = 0.9;
+      sfxSourceNode = connectExternalAudio(sfxAudio, null);
       statusNote.textContent = 'Custom voiceover/SFX track loaded!';
     });
 
-    // Helper Drawing Utilities
+    // Easing Functions for Snappy Motion Graphics
+    function easeOutBack(x) {
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      const t = Math.min(1, Math.max(0, x));
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    }
+
+    function easeOutCubic(x) {
+      const t = Math.min(1, Math.max(0, x));
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    // Drawing Helpers
     function roundRect(x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
@@ -499,33 +727,52 @@
       lines.forEach((l, idx) => ctx.fillText(l, x, startY + idx * lineHeight));
     }
 
-    function drawErbiumLogo(cx, cy, size, glow = true) {
+    // Clean Masked Glowing Erbium Logo (fixes harsh square edges on uploaded PNGs)
+    function drawErbiumLogo(cx, cy, size, glow = true, pulse = 0) {
       ctx.save();
       ctx.translate(cx, cy);
+      const r = size * 0.24;
+
+      if (glow) {
+        ctx.shadowColor = '#ff2e63';
+        ctx.shadowBlur = 45 + pulse * 35;
+      }
+
+      // Outer glowing frame
+      const frameGrad = ctx.createLinearGradient(-size / 2, -size / 2, size / 2, size / 2);
+      frameGrad.addColorStop(0, '#ff2e63');
+      frameGrad.addColorStop(0.5, '#ff758f');
+      frameGrad.addColorStop(1, '#d90429');
+      ctx.fillStyle = frameGrad;
+      roundRect(-size / 2 - 8, -size / 2 - 8, size + 16, size + 16, r + 6);
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+
       if (customLogo) {
-        if (glow) {
-          ctx.shadowColor = '#ff2e63';
-          ctx.shadowBlur = 45;
-        }
+        // Clip inside rounded squircle so no harsh square corners show
+        ctx.save();
+        roundRect(-size / 2, -size / 2, size, size, r);
+        ctx.clip();
         ctx.drawImage(customLogo, -size / 2, -size / 2, size, size);
+        ctx.restore();
       } else {
-        if (glow) {
-          ctx.shadowColor = '#ff2e63';
-          ctx.shadowBlur = 50;
-        }
         const grad = ctx.createLinearGradient(-size / 2, -size / 2, size / 2, size / 2);
-        grad.addColorStop(0, '#ff2e63');
-        grad.addColorStop(1, '#ff758f');
+        grad.addColorStop(0, '#18091c');
+        grad.addColorStop(1, '#09040d');
         ctx.fillStyle = grad;
-        roundRect(-size / 2, -size / 2, size, size, size * 0.24);
+        roundRect(-size / 2, -size / 2, size, size, r);
         ctx.fill();
 
-        ctx.shadowBlur = 0;
-        ctx.fillStyle = '#0a070f';
-        ctx.font = `900 ${size * 0.56}px "Segoe UI", sans-serif`;
+        ctx.fillStyle = '#ff2e63';
+        ctx.font = `900 ${size * 0.52}px "Segoe UI", sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('Er', 0, size * 0.03);
+        ctx.fillText('Er', 0, size * 0.04);
+
+        ctx.fillStyle = '#ff8fa3';
+        ctx.font = `700 ${size * 0.14}px "Segoe UI", sans-serif`;
+        ctx.fillText('68', -size * 0.28, -size * 0.28);
       }
       ctx.restore();
     }
@@ -533,22 +780,18 @@
     function drawGenericAvatar(x, y, radius, shirtColor, label, angry = false) {
       ctx.save();
       ctx.translate(x, y);
-      // Shoulders
       ctx.fillStyle = shirtColor;
       ctx.beginPath();
       ctx.arc(0, radius * 1.15, radius * 1.1, Math.PI, 0);
       ctx.fill();
-      // Head
       ctx.fillStyle = '#f2d0b6';
       ctx.beginPath();
       ctx.arc(0, 0, radius * 0.68, 0, Math.PI * 2);
       ctx.fill();
-      // Hair
       ctx.fillStyle = '#1d1624';
       ctx.beginPath();
       ctx.arc(0, -radius * 0.14, radius * 0.7, Math.PI, 0);
       ctx.fill();
-      // Eyes
       ctx.fillStyle = '#111';
       ctx.beginPath();
       ctx.arc(-radius * 0.22, -radius * 0.02, radius * 0.08, 0, Math.PI * 2);
@@ -563,7 +806,6 @@
         ctx.moveTo(radius * 0.38, -radius * 0.22);
         ctx.lineTo(radius * 0.08, -radius * 0.1);
         ctx.stroke();
-        // Open yelling mouth
         ctx.fillStyle = '#8b0000';
         ctx.beginPath();
         ctx.ellipse(0, radius * 0.26, radius * 0.2, radius * 0.14, 0, 0, Math.PI * 2);
@@ -572,454 +814,4 @@
         ctx.strokeStyle = '#111';
         ctx.lineWidth = 6;
         ctx.beginPath();
-        ctx.arc(0, radius * 0.18, radius * 0.18, 0.1 * Math.PI, 0.9 * Math.PI);
-        ctx.stroke();
-      }
-      // Name badge
-      ctx.fillStyle = 'rgba(0,0,0,0.75)';
-      roundRect(-radius * 0.9, radius * 1.15, radius * 1.8, 54, 14);
-      ctx.fill();
-      ctx.fillStyle = '#fff';
-      ctx.font = '800 28px "Segoe UI", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(label, 0, radius * 1.15 + 27);
-      ctx.restore();
-    }
-
-    function drawSubtitleBar(text, color = '#ff2e63') {
-      ctx.save();
-      ctx.fillStyle = 'rgba(10, 6, 14, 0.88)';
-      roundRect(60, H - 300, W - 120, 175, 24);
-      ctx.fill();
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 4;
-      ctx.stroke();
-      drawWrappedText(text, W / 2, H - 212, W - 190, 56, '700 44px "Segoe UI", sans-serif', '#ffffff');
-      ctx.restore();
-    }
-
-    function drawSpotlights(t, primary = '#ff2e63') {
-      ctx.save();
-      const grad = ctx.createRadialGradient(W / 2, 320 + Math.sin(t * 2) * 40, 80, W / 2, H / 2, 1200);
-      grad.addColorStop(0, primary + '55');
-      grad.addColorStop(0.55, '#190612cc');
-      grad.addColorStop(1, '#07040a');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, W, H);
-
-      // Dramatic Reality Show Eye Graphic in Background
-      ctx.strokeStyle = primary + '44';
-      ctx.lineWidth = 8;
-      ctx.beginPath();
-      ctx.ellipse(W / 2, 540, 380, 170, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(W / 2, 540, 95 + Math.sin(t * 5) * 6, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // MAIN RENDER PIPELINE (25 SECONDS)
-    function render(t) {
-      ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = '#07040a';
-      ctx.fillRect(0, 0, W, H);
-
-      // Update UI Readouts
-      currentTimeEl.textContent = t.toFixed(1) + 's';
-      scrubber.value = t;
-      sceneItems.forEach((item, idx) => {
-        const ranges = [[0, 4], [4, 9], [9, 13], [13, 17], [17, 25.1]];
-        item.classList.toggle('active', t >= ranges[idx][0] && t < ranges[idx][1]);
-      });
-
-      // --- SCENE 1: 0–4s BIGG BOSS ANNOUNCEMENT ---
-      if (t < 4) {
-        sceneLabelEl.textContent = 'Scene 1: Announcement';
-        drawSpotlights(t, '#d90429');
-
-        const zoom = 1 + Math.sin(t * 1.4) * 0.04;
-        ctx.save();
-        ctx.translate(W / 2, 760);
-        ctx.scale(zoom, zoom);
-
-        // Reality Show Badge
-        ctx.fillStyle = '#d90429';
-        roundRect(-240, -290, 480, 68, 34);
-        ctx.fill();
-        ctx.fillStyle = '#fff';
-        ctx.font = '800 32px "Segoe UI", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('LIVE FROM THE HOUSE', 0, -256);
-
-        // Main Title
-        ctx.shadowColor = '#ff2e63';
-        ctx.shadowBlur = 40;
-        drawWrappedText('NOMINATION TASK 💀', 0, -40, 900, 120, '900 102px "Segoe UI", sans-serif', '#ffffff');
-        ctx.restore();
-
-        // Living Room Couch Silhouette
-        ctx.fillStyle = '#240b18';
-        roundRect(140, 1140, 800, 220, 40);
-        ctx.fill();
-        ctx.strokeStyle = '#ff2e6366';
-        ctx.lineWidth = 4;
-        ctx.stroke();
-
-        // Deep Voiceover Caption
-        drawSubtitleBar('"Bigg Boss chahte hain ki ghar ke sabhi sadasya apne dinner ka bill settle karein."', '#d90429');
-      }
-
-      // --- SCENE 2: 4–9s BILL FIGHT ---
-      else if (t < 9) {
-        sceneLabelEl.textContent = 'Scene 2: Dinner Bill Fight';
-        const st = t - 4;
-        const shakeX = Math.sin(t * 50) * 14;
-        const shakeY = Math.cos(t * 45) * 10;
-        ctx.save();
-        ctx.translate(shakeX, shakeY);
-        drawSpotlights(t, '#ff2e63');
-
-        // Header
-        ctx.fillStyle = '#ff2e63';
-        ctx.font = '900 58px "Segoe UI", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('DINNER BILL: ₹3,450 🧾', W / 2, 230);
-
-        if (st < 1.7) {
-          drawGenericAvatar(W / 2, 820, 220, '#3a86ff', 'CONTESTANT 1', true);
-          drawSubtitleBar('Contestant 1: "Maine toh sirf ₹100 ka khaya tha!"', '#3a86ff');
-        } else if (st < 3.3) {
-          drawGenericAvatar(W / 2, 820, 220, '#ff006e', 'CONTESTANT 2', true);
-          drawSubtitleBar('Contestant 2: "Bhai maine pay kiya tha!"', '#ff006e');
-        } else {
-          drawGenericAvatar(W / 2, 820, 220, '#fb8500', 'CONTESTANT 3', true);
-          drawSubtitleBar('Contestant 3: "Mujhe toh bill hi nahi dikhaya!"', '#fb8500');
-        }
-        ctx.restore();
-      }
-
-      // --- SCENE 3: 9–13s SPECIAL GUEST ENTRIES ---
-      else if (t < 13) {
-        sceneLabelEl.textContent = 'Scene 3: Special Guest Entries';
-        const st = t - 9;
-        let name, line, accent;
-        if (st < 1.35) {
-          name = 'SCOUT';
-          line = 'Scout: "Bhai ye kya calculation hai?"';
-          accent = '#00f5d4';
-        } else if (st < 2.7) {
-          name = 'YUNG';
-          line = 'Yung: "Kisne kisko paise dene hain?"';
-          accent = '#fee440';
-        } else {
-          name = 'GULLU';
-          line = 'Gullu: "Bhai mera naam mat daalna!"';
-          accent = '#9b5de5';
-        }
-
-        drawSpotlights(t, accent);
-
-        const localT = st % 1.35;
-        const slide = Math.max(0, 1 - localT * 5) * 320;
-
-        ctx.save();
-        ctx.translate(W / 2 + slide, 820);
-        // Meme-style Character Card
-        ctx.fillStyle = '#120d17';
-        roundRect(-360, -420, 720, 820, 42);
-        ctx.fill();
-        ctx.strokeStyle = accent;
-        ctx.lineWidth = 10;
-        ctx.shadowColor = accent;
-        ctx.shadowBlur = 40;
-        ctx.stroke();
-
-        ctx.shadowBlur = 0;
-        ctx.fillStyle = accent;
-        ctx.font = '800 32px "Segoe UI", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('FICTIONAL MEME REPRESENTATION', 0, -340);
-
-        drawGenericAvatar(0, -40, 160, accent, name, true);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 110px "Segoe UI", sans-serif';
-        ctx.fillText(name, 0, 290);
-        ctx.restore();
-
-        drawSubtitleBar(line, accent);
-      }
-
-      // --- SCENE 4: 13–17s ERBIUM ENTRY + GLITCH ---
-      else if (t < 17) {
-        sceneLabelEl.textContent = 'Scene 4: Erbium Entry & Glitch';
-        const st = t - 13;
-
-        if (st < 1.5) {
-          // Erbium Dramatic Entry
-          ctx.fillStyle = '#050208';
-          ctx.fillRect(0, 0, W, H);
-          const zoom = 0.7 + Math.min(1, st * 1.4) * 0.45;
-          drawErbiumLogo(W / 2, 740, 360 * zoom, true);
-
-          ctx.fillStyle = '#ff2e63';
-          ctx.font = '900 76px "Segoe UI", sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText('ERBIUM', W / 2, 1080);
-
-          drawSubtitleBar('"HOLD MY BEER. 😎"', '#ff2e63');
-        } else if (st < 2.6) {
-          // Random Contestant Reaction
-          drawSpotlights(t, '#ff006e');
-          drawGenericAvatar(W / 2, 780, 230, '#ff2e63', 'CONTESTANT', true);
-          drawWrappedText('"TU 17 KA HAI SAALE!"', W / 2, 1340, 920, 95, '900 84px "Segoe UI", sans-serif', '#fee440');
-        } else {
-          // Powerful RGB Glitch + Shake + Bass Pulse
-          const intensity = 38;
-          ctx.save();
-          ctx.translate((Math.random() - 0.5) * intensity, (Math.random() - 0.5) * intensity);
-
-          ctx.fillStyle = '#0a0410';
-          ctx.fillRect(0, 0, W, H);
-
-          // RGB Split Text
-          ctx.font = '900 112px "Segoe UI", sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillStyle = 'rgba(255, 0, 80, 0.85)';
-          ctx.fillText('SYSTEM GLITCH', W / 2 - 18, H / 2);
-          ctx.fillStyle = 'rgba(0, 255, 255, 0.85)';
-          ctx.fillText('SYSTEM GLITCH', W / 2 + 18, H / 2 + 8);
-          ctx.fillStyle = '#ffffff';
-          ctx.fillText('SYSTEM GLITCH', W / 2, H / 2);
-
-          // Random glitch scanlines
-          for (let i = 0; i < 14; i++) {
-            ctx.fillStyle = i % 2 === 0 ? 'rgba(255,46,99,0.55)' : 'rgba(0,245,212,0.45)';
-            ctx.fillRect(0, Math.random() * H, W, 8 + Math.random() * 28);
-          }
-          ctx.restore();
-        }
-      }
-
-      // --- SCENE 5: 17–25s ERBIUM PRODUCT REVEAL ---
-      else {
-        sceneLabelEl.textContent = 'Scene 5: Erbium Beta Reveal';
-        const st = t - 17;
-
-        const bg = ctx.createLinearGradient(0, 0, 0, H);
-        bg.addColorStop(0, '#140819');
-        bg.addColorStop(1, '#07040a');
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, W, H);
-
-        // Soft glowing orb
-        const orb = ctx.createRadialGradient(W / 2, 420, 60, W / 2, 420, 560);
-        orb.addColorStop(0, 'rgba(255, 46, 99, 0.35)');
-        orb.addColorStop(1, 'transparent');
-        ctx.fillStyle = orb;
-        ctx.fillRect(0, 0, W, H);
-
-        drawErbiumLogo(W / 2, 300, 220, true);
-
-        const features = [
-          '✓  Split Bills',
-          '✓  Track Spending',
-          '✓  Manage Budgets',
-          '✓  Track Savings'
-        ];
-
-        features.forEach((feat, i) => {
-          const appear = Math.min(1, Math.max(0, (st - i * 0.45) * 3));
-          const xOffset = (1 - appear) * 140;
-          ctx.save();
-          ctx.globalAlpha = appear;
-          ctx.fillStyle = '#1b1024';
-          roundRect(140 + xOffset, 500 + i * 145, 800, 112, 26);
-          ctx.fill();
-          ctx.strokeStyle = '#ff2e63';
-          ctx.lineWidth = 4;
-          ctx.stroke();
-
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '800 48px "Segoe UI", sans-serif';
-          ctx.textAlign = 'left';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(feat, 210 + xOffset, 556 + i * 145);
-          ctx.restore();
-        });
-
-        // Final Launch Screen CTA
-        const ctaAlpha = Math.min(1, Math.max(0, (st - 2.0) * 2));
-        ctx.save();
-        ctx.globalAlpha = ctaAlpha;
-        ctx.fillStyle = '#ff2e63';
-        roundRect(110, 1160, 860, 120, 60);
-        ctx.fill();
-        ctx.fillStyle = '#fff';
-        ctx.font = '900 52px "Segoe UI", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('ERBIUM BETA IS LIVE! 🚀', W / 2, 1220);
-
-        ctx.fillStyle = '#f8f9fa';
-        ctx.font = '700 46px "Segoe UI", sans-serif';
-        ctx.fillText('Manage Money. Simplify Life.', W / 2, 1380);
-
-        ctx.fillStyle = '#ff758f';
-        ctx.font = '900 42px "Segoe UI", sans-serif';
-        ctx.fillText('SPLIT. TRACK. SETTLE.', W / 2, 1465);
-
-        ctx.fillStyle = '#c8bed4';
-        ctx.font = '600 40px "Segoe UI", sans-serif';
-        ctx.fillText('https://erbium.info', W / 2, 1580);
-        ctx.restore();
-      }
-    }
-
-    // Animation Loop
-    function loop(ts) {
-      if (!isPlaying) return;
-      if (!lastTimestamp) lastTimestamp = ts;
-      const dt = (ts - lastTimestamp) / 1000;
-      lastTimestamp = ts;
-
-      currentTime += dt;
-      if (currentTime >= TOTAL_DURATION) {
-        currentTime = TOTAL_DURATION;
-        render(currentTime);
-        stopPlayback();
-        return;
-      }
-
-      triggerAudioCues(currentTime);
-      render(currentTime);
-      rafId = requestAnimationFrame(loop);
-    }
-
-    function startPlayback() {
-      initAudioContext();
-      if (currentTime >= TOTAL_DURATION) {
-        currentTime = 0;
-        triggeredCues.clear();
-      }
-      isPlaying = true;
-      lastTimestamp = 0;
-      playPauseBtn.textContent = '⏸ Pause';
-
-      if (sfxAudio) {
-        sfxAudio.currentTime = currentTime;
-        sfxAudio.play().catch(() => {});
-      }
-      rafId = requestAnimationFrame(loop);
-    }
-
-    function stopPlayback() {
-      isPlaying = false;
-      playPauseBtn.textContent = '▶ Preview / Play';
-      if (rafId) cancelAnimationFrame(rafId);
-      if (bgmAudio) bgmAudio.pause();
-      if (sfxAudio) sfxAudio.pause();
-    }
-
-    // Controls Events
-    playPauseBtn.addEventListener('click', () => {
-      if (isPlaying) stopPlayback();
-      else startPlayback();
-    });
-
-    restartBtn.addEventListener('click', () => {
-      stopPlayback();
-      currentTime = 0;
-      triggeredCues.clear();
-      render(0);
-      startPlayback();
-    });
-
-    scrubber.addEventListener('input', (e) => {
-      stopPlayback();
-      currentTime = parseFloat(e.target.value);
-      triggeredCues.clear();
-      render(currentTime);
-    });
-
-    sceneItems.forEach((item) => {
-      item.addEventListener('click', () => {
-        stopPlayback();
-        currentTime = parseFloat(item.dataset.time);
-        triggeredCues.clear();
-        render(currentTime);
-      });
-    });
-
-    // Export 1080x1920 WebM Video
-    exportBtn.addEventListener('click', () => {
-      if (isExporting) return;
-      initAudioContext();
-      stopPlayback();
-
-      isExporting = true;
-      recBadge.classList.add('active');
-      exportBtn.disabled = true;
-      exportBtn.textContent = 'Recording 25s Reel... Please Wait';
-      statusNote.textContent = 'Keep this tab active while exporting full 1080×1920 WebM video.';
-
-      const videoStream = canvas.captureStream(30);
-      const combinedStream = new MediaStream([
-        ...videoStream.getVideoTracks(),
-        ...audioDest.stream.getAudioTracks()
-      ]);
-
-      let mimeType = 'video/webm;codecs=vp9,opus';
-      if (!MediaRecorder.isTypeSupported(mimeType)) {
-        mimeType = 'video/webm';
-      }
-
-      const recorder = new MediaRecorder(combinedStream, {
-        mimeType,
-        videoBitsPerSecond: 6000000
-      });
-
-      const chunks = [];
-      recorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) chunks.push(e.data);
-      };
-
-      recorder.onstop = () => {
-        const blob = new Blob(chunks, { type: 'video/webm' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'erbium-bigg-boss-reel-1080x1920.webm';
-        a.click();
-
-        isExporting = false;
-        recBadge.classList.remove('active');
-        exportBtn.disabled = false;
-        exportBtn.textContent = '⬇ Export WebM Video (1080×1920)';
-        statusNote.textContent = 'Download complete! Ready to upload to Instagram Reels.';
-      };
-
-      currentTime = 0;
-      triggeredCues.clear();
-      recorder.start();
-      startPlayback();
-
-      // Auto-stop recorder at end
-      const checkDone = setInterval(() => {
-        if (currentTime >= TOTAL_DURATION || !isPlaying) {
-          clearInterval(checkDone);
-          if (recorder.state === 'recording') {
-            recorder.stop();
-          }
-        }
-      }, 200);
-    });
-
-    // Initial Frame Render
-    render(0);
-  </script>
-</body>
-</html>
+        ctx.arc(0, radius * 0.18,
