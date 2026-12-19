@@ -43,11 +43,12 @@
     .clr-btn { padding:4px 8px; font-size:0.68rem; border-radius:6px; background:rgba(255,46,99,.14); border:1px solid rgba(255,46,99,.35); color:#ff8fa3; }
     .clr-btn:hover { background:rgba(255,46,99,.28); color:#fff; }
     .vol-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    .mixer { display:flex; flex-direction:column; gap:6px; max-height:245px; overflow-y:auto; padding-right:4px; }
+    .mixer { display:flex; flex-direction:column; gap:6px; max-height:265px; overflow-y:auto; padding-right:4px; }
     .mixer::-webkit-scrollbar { width:5px; }
     .mixer::-webkit-scrollbar-thumb { background:#38274a; border-radius:4px; }
-    .slot { display:flex; align-items:center; justify-content:space-between; gap:8px; background:rgba(255,255,255,.035); border:1px solid #241930; border-radius:8px; padding:7px 9px; }
+    .slot { display:flex; flex-direction:column; gap:6px; background:rgba(255,255,255,.035); border:1px solid #241930; border-radius:8px; padding:7px 9px; }
     .slot.ok { border-color:rgba(0,245,212,.45); background:rgba(0,245,212,.06); }
+    .slot-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
     .slot-info { display:flex; flex-direction:column; gap:2px; min-width:0; }
     .slot-title { color:var(--txt); font-weight:800; font-size:0.74rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .slot-sub { color:var(--muted); font-size:0.68rem; }
@@ -55,12 +56,17 @@
     .pick { flex-shrink:0; background:#231830; color:#fff; border:1px solid #3c2b4f; border-radius:6px; padding:5px 9px; font-size:0.7rem; font-weight:700; cursor:pointer; }
     .pick:hover { border-color:var(--pink); background:#2e1f3d; }
     .pick input { display:none; }
+    .meme-bar { display:flex; gap:6px; align-items:center; }
+    .meme-bar select { flex:1; background:#191024; color:#fff; border:1px solid #3c2b4f; border-radius:6px; padding:5px 7px; font-size:0.7rem; font-weight:700; outline:none; }
+    .meme-bar select:focus { border-color:var(--pink); }
+    .test-btn { padding:5px 10px; font-size:0.7rem; border-radius:6px; background:var(--pink); border:none; color:#fff; font-weight:800; }
+    .test-btn:hover { background:#ff4d79; }
   </style>
 </head>
 <body>
   <header>
     <h1>ERBIUM × BIGG BOSS — PRO REEL STUDIO</h1>
-    <p id="subHead">1080×1920 Vertical • 31s • Auto-Saved Voices + Full Synth BGM</p>
+    <p id="subHead">1080×1920 Vertical • 31s • Auto-Saved Voices + Meme Glitch SFX</p>
   </header>
 
   <div class="studio">
@@ -85,7 +91,7 @@
         <button class="export" id="expBtn">⬇ Export WebM (Video + Synced Voices + BGM)</button>
       </div>
 
-      <div class="note" id="note">Auto-Save ON! Ek baar voices upload karo — refresh ya future update ke baad sab khud load ho jayega.</div>
+      <div class="note" id="note">Auto-Save ON! Clip 4C ("AGE DOESN'T MATTER.") par built-in Meme SFX active hai — neeche se test ya change kar sakte ho.</div>
 
       <div class="scenes" id="sList">
         <div class="sc active" data-t="0"><span>Scene 1: Nomination Task</span><span>0–4s</span></div>
@@ -97,9 +103,9 @@
 
       <div class="box">
         <h3>
-          <span>Auto-Sync Voice Mixer</span>
+          <span>Auto-Sync Voice &amp; Meme Mixer</span>
           <div class="hdr-right">
-            <span id="loadedCount" style="color:var(--mint);font-size:0.74rem;">0 / 11 Loaded</span>
+            <span id="loadedCount" style="color:var(--mint);font-size:0.74rem;">1 / 11 Ready</span>
             <button class="clr-btn" id="clrSavedBtn" title="Delete saved voices from browser">Clear</button>
           </div>
         </h3>
@@ -107,7 +113,7 @@
           <label>BGM Vol: <span id="volTxt">35%</span>
             <input type="range" id="bgmVol" min="0" max="1" step="0.05" value="0.35" />
           </label>
-          <label>Voice Vol: <span id="voVolTxt">120%</span>
+          <label>Voice / SFX Vol: <span id="voVolTxt">120%</span>
             <input type="range" id="voVol" min="0.2" max="2" step="0.05" value="1.2" />
           </label>
         </div>
@@ -150,6 +156,7 @@ const scEls = document.querySelectorAll('.sc');
 
 let playing = false, exporting = false, curT = 0, lastTS = 0, raf = null;
 let customLogo = null;
+let selectedMeme = localStorage.getItem('erbium_glitchSfx') || 'phonk';
 
 // Restore saved volume sliders
 const savedBgmVol = localStorage.getItem('erbium_bgmVol');
@@ -162,7 +169,7 @@ function updateDurationUI(newDur) {
   scrub.max = DUR;
   durOut.textContent = DUR.toFixed(1) + 's';
   s5Range.textContent = `17–${Math.round(DUR)}s`;
-  subHead.textContent = `1080×1920 Vertical • ${DUR.toFixed(1)}s • Auto-Saved Voices + Full Synth BGM`;
+  subHead.textContent = `1080×1920 Vertical • ${DUR.toFixed(1)}s • Auto-Saved Voices + Meme Glitch SFX`;
 }
 
 // ================= INDEXEDDB PERSISTENT AUTO-SAVE =================
@@ -216,7 +223,7 @@ async function dbClear() {
   } catch (_) {}
 }
 
-// Exact 11 Auto-Sync Voice Slots (Clip 5 = 1.00x Natural Speed, auto-fits ending!)
+// Exact 11 Slots (Clip 4C = Built-in Meme SFX by default; preserves all other saved IDs!)
 const VO_SLOTS = [
   { id:'c1',  at:0.25,  max:3.60, title:'Clip 1 • Bigg Boss Voice',    hint:'0.25s • "Bigg Boss chahte hain..."' },
   { id:'c2a', at:4.05,  max:1.55, title:'Clip 2A • Contestant 1',      hint:'4.05s • "Sirf ₹100 ka khaya tha!"' },
@@ -227,9 +234,16 @@ const VO_SLOTS = [
   { id:'c3c', at:11.75, max:1.22, title:'Clip 3C • Gullu',             hint:'11.75s • "Mera naam mat daalna!"' },
   { id:'c4a', at:13.20, max:1.25, title:'Clip 4A • Erbium',            hint:'13.20s • "Hold my beer."' },
   { id:'c4b', at:14.55, max:1.05, title:'Clip 4B • Reaction',          hint:'14.55s • "Tu 17 ka hai saale!"' },
-  { id:'c4c', at:15.70, max:1.25, title:'Clip 4C • Glitch Punch',      hint:'15.70s • "Age doesn\'t matter."' },
+  { id:'c4c', at:15.60, max:1.38, isMemeSlot:true, title:'Clip 4C • Glitch Meme SFX', hint:'15.60s • Built-in Meme SFX active (ya apna MP3 daalo)' },
   { id:'c5',  at:17.05, max:16.0, noSpeedup:true, title:'Clip 5 • Scene 5 Outro', hint:'17.05s • Natural 1.00x speed (auto-fits ending!)' }
 ];
+
+const MEME_PRESETS = {
+  phonk:   '🔥 Sigma Phonk Cowbell + Vine Boom',
+  vine:    '💀 Triple Vine Boom + Glitch Tear',
+  airhorn: '🎺 MLG Meme Airhorn + Bass',
+  bruh:    '😂 Funny Wah-Slide + Vine Slam'
+};
 
 const pts = Array.from({ length: 48 }, (_, i) => ({
   x: (Math.sin(i * 19.7) * 0.5 + 0.5) * W,
@@ -241,9 +255,18 @@ const pts = Array.from({ length: 48 }, (_, i) => ({
 }));
 
 // ================= FULL AUDIO ENGINE =================
-let ac = null, bgmGain = null, voGain = null, comp = null, dest = null, nBuf = null;
+let ac = null, bgmGain = null, voGain = null, comp = null, dest = null, nBuf = null, distCurve = null;
 let fired = new Set(), lastStep = -1, activeVO = [];
 const decodeCtx = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100);
+
+function makeDistCurve(amount = 45) {
+  const n = 256, c = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const x = (i * 2) / n - 1;
+    c[i] = ((3 + amount) * x * 20 * (Math.PI / 180)) / (Math.PI + amount * Math.abs(x));
+  }
+  return c;
+}
 
 function initAudio() {
   if (!ac) {
@@ -268,6 +291,7 @@ function initAudio() {
     nBuf = ac.createBuffer(1, len, ac.sampleRate);
     const d = nBuf.getChannelData(0);
     for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    distCurve = makeDistCurve(50);
   }
   if (ac.state === 'suspended') ac.resume();
 }
@@ -284,6 +308,107 @@ voVolSlider.oninput = () => {
   if (voGain) voGain.gain.value = parseFloat(voVolSlider.value);
 };
 
+// ================= BUILT-IN MEME SFX SYNTHS (FOR "AGE DOESN'T MATTER.") =================
+function playVineBoomAt(offset = 0, gainVal = 0.95, dur = 0.65) {
+  if (!ac) return;
+  const t = ac.currentTime + offset;
+  const osc = ac.createOscillator();
+  const shaper = ac.createWaveShaper();
+  const g = ac.createGain();
+  shaper.curve = distCurve;
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(118, t);
+  osc.frequency.exponentialRampToValueAtTime(32, t + 0.16);
+  osc.frequency.exponentialRampToValueAtTime(24, t + dur);
+  g.gain.setValueAtTime(0.001, t);
+  g.gain.linearRampToValueAtTime(gainVal, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  osc.connect(shaper); shaper.connect(g); g.connect(voGain);
+  osc.start(t); osc.stop(t + dur + 0.03);
+}
+
+function playPhonkCowbellAt(offset = 0, freq = 622.25, dur = 0.19, vol = 0.42) {
+  if (!ac) return;
+  const t = ac.currentTime + offset;
+  const o1 = ac.createOscillator(), o2 = ac.createOscillator();
+  const bp = ac.createBiquadFilter(), g = ac.createGain();
+  o1.type = 'square'; o2.type = 'square';
+  o1.frequency.setValueAtTime(freq, t);
+  o2.frequency.setValueAtTime(freq * 1.482, t); // Iconic 808 metallic cowbell ratio
+  bp.type = 'bandpass'; bp.frequency.value = freq * 1.6; bp.Q.value = 2.6;
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o1.connect(bp); o2.connect(bp); bp.connect(g); g.connect(voGain);
+  o1.start(t); o2.start(t); o1.stop(t + dur + 0.02); o2.stop(t + dur + 0.02);
+}
+
+function playHornBlastAt(offset = 0, dur = 0.22, vol = 0.19, dip = false) {
+  if (!ac) return;
+  const t = ac.currentTime + offset;
+  const freqs = [392, 493.88, 587.33, 784]; // G major brass stack
+  const shaper = ac.createWaveShaper(); shaper.curve = distCurve;
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3200;
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.001, t);
+  g.gain.linearRampToValueAtTime(vol, t + 0.018);
+  g.gain.setValueAtTime(vol, t + Math.max(0.03, dur - 0.06));
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  shaper.connect(lp); lp.connect(g); g.connect(voGain);
+  freqs.forEach(f => {
+    const o = ac.createOscillator();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(f * 0.92, t);
+    o.frequency.exponentialRampToValueAtTime(f, t + 0.035);
+    if (dip) o.frequency.exponentialRampToValueAtTime(f * 0.89, t + dur);
+    o.connect(shaper); o.start(t); o.stop(t + dur + 0.02);
+  });
+}
+
+function playMemeSFX(preset = selectedMeme) {
+  initAudio();
+  const t0 = ac.currentTime;
+  if (preset === 'phonk') {
+    // Massive Vine Boom + Iconic Sigma Phonk Cowbell Riff into Drop!
+    playVineBoomAt(0.00, 0.95, 0.7);
+    playPhonkCowbellAt(0.14, 659.25, 0.20, 0.44);
+    playPhonkCowbellAt(0.36, 587.33, 0.20, 0.44);
+    playPhonkCowbellAt(0.58, 523.25, 0.18, 0.44);
+    playVineBoomAt(0.74, 0.85, 0.55);
+    playPhonkCowbellAt(0.76, 659.25, 0.18, 0.48);
+    playPhonkCowbellAt(0.96, 783.99, 0.20, 0.50);
+    playPhonkCowbellAt(1.14, 659.25, 0.24, 0.52);
+  } else if (preset === 'vine') {
+    // Classic 3x Bass-Boosted Vine Boom + Static Glitch Tear
+    playVineBoomAt(0.00, 0.95, 0.46);
+    playVineBoomAt(0.42, 0.95, 0.46);
+    playVineBoomAt(0.84, 1.00, 0.62);
+    noiseBurst(0.35, 0.34);
+  } else if (preset === 'airhorn') {
+    // Classic MLG Meme Airhorn (BWA-BWA-BWAAAA!) + Sub Hit
+    playVineBoomAt(0.00, 0.8, 0.5);
+    playHornBlastAt(0.02, 0.16, 0.20, false);
+    playHornBlastAt(0.22, 0.16, 0.20, false);
+    playHornBlastAt(0.43, 0.82, 0.22, true);
+  } else if (preset === 'bruh') {
+    // Funny Comedy Brass Wah-Slide + Sudden Bass Slam
+    const slide = (off, f1, f2, d) => {
+      const t = t0 + off, o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + d);
+      f.type = 'lowpass'; f.frequency.setValueAtTime(1600, t); f.frequency.exponentialRampToValueAtTime(320, t + d);
+      g.gain.setValueAtTime(0.38, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+      o.connect(f); f.connect(g); g.connect(voGain); o.start(t); o.stop(t + d + 0.02);
+    };
+    slide(0.00, 340, 210, 0.32);
+    slide(0.34, 290, 125, 0.52);
+    playVineBoomAt(0.90, 1.0, 0.55);
+  }
+}
+
+function updateReadyCount() {
+  const ready = VO_SLOTS.filter(x => x.buf || x.isMemeSlot).length;
+  loadedCount.textContent = `${ready} / ${VO_SLOTS.length} Ready`;
+}
+
 function getTrimmedBounds(buf) {
   const d = buf.getChannelData(0), sr = buf.sampleRate;
   let s = 0, e = d.length - 1;
@@ -297,7 +422,6 @@ function getTrimmedBounds(buf) {
 async function applyAudioToSlot(slot, arrayBuf, saveToDB = false) {
   slot.subEl.textContent = 'Analyzing & syncing...';
   try {
-    // Slice before decode because decodeAudioData detaches ArrayBuffer
     const copyForDecode = arrayBuf.slice(0);
     const decoded = await decodeCtx.decodeAudioData(copyForDecode);
     const trim = getTrimmedBounds(decoded);
@@ -316,21 +440,18 @@ async function applyAudioToSlot(slot, arrayBuf, saveToDB = false) {
     slot.rate = rate;
     slot.effDur = trim.dur / rate;
 
-    if (saveToDB) {
-      await dbSet('vo_' + slot.id, arrayBuf);
-    }
+    if (saveToDB) await dbSet('vo_' + slot.id, arrayBuf);
 
     slot.rowEl.classList.add('ok');
     const speedTxt = slot.noSpeedup
       ? ' • Natural 1.00x'
       : (rate > 1.02 ? ` • Auto ${rate.toFixed(2)}x fit` : ' • Exact fit');
     slot.subEl.textContent = `✓ Saved & Synced @ ${slot.at}s (${slot.effDur.toFixed(2)}s${speedTxt})`;
-    const count = VO_SLOTS.filter(x => x.buf).length;
-    loadedCount.textContent = `${count} / ${VO_SLOTS.length} Loaded`;
+    updateReadyCount();
     if (saveToDB) {
       note.textContent = slot.noSpeedup
         ? `Clip 5 saved (Natural 1.00x)! Ending auto-set to ${DUR.toFixed(1)}s.`
-        : `${slot.title} browser mein save & sync ho gayi! Refresh par bhi nahi jayegi.`;
+        : `${slot.title} browser mein save & sync ho gayi!`;
     }
     render(curT);
   } catch (err) {
@@ -340,14 +461,26 @@ async function applyAudioToSlot(slot, arrayBuf, saveToDB = false) {
 
 VO_SLOTS.forEach(slot => {
   const row = document.createElement('div');
-  row.className = 'slot';
+  row.className = slot.isMemeSlot ? 'slot ok' : 'slot';
+  const memeControls = slot.isMemeSlot ? `
+    <div class="meme-bar">
+      <select id="memeSelect">
+        ${Object.entries(MEME_PRESETS).map(([k, lbl]) => `<option value="${k}" ${k === selectedMeme ? 'selected' : ''}>${lbl}</option>`).join('')}
+      </select>
+      <button type="button" class="test-btn" id="testMemeBtn">▶ Test</button>
+    </div>` : '';
+
   row.innerHTML = `
-    <div class="slot-info">
-      <span class="slot-title">${slot.title}</span>
-      <span class="slot-sub">${slot.hint}</span>
+    <div class="slot-top">
+      <div class="slot-info">
+        <span class="slot-title">${slot.title}</span>
+        <span class="slot-sub">${slot.isMemeSlot ? '✓ Built-in Meme SFX Ready @ 15.6s (Zero voice needed!)' : slot.hint}</span>
+      </div>
+      <label class="pick">${slot.isMemeSlot ? 'Custom MP3' : 'Upload'}<input type="file" accept="audio/*" /></label>
     </div>
-    <label class="pick">Upload<input type="file" accept="audio/*" /></label>
+    ${memeControls}
   `;
+
   slot.rowEl = row;
   slot.subEl = row.querySelector('.slot-sub');
   const inp = row.querySelector('input');
@@ -357,10 +490,28 @@ VO_SLOTS.forEach(slot => {
     const ab = await f.arrayBuffer();
     await applyAudioToSlot(slot, ab, true);
   };
+
+  if (slot.isMemeSlot) {
+    const sel = row.querySelector('#memeSelect');
+    const tst = row.querySelector('#testMemeBtn');
+    sel.onchange = () => {
+      selectedMeme = sel.value;
+      localStorage.setItem('erbium_glitchSfx', selectedMeme);
+      // Clear any custom uploaded c4c override so selected preset plays
+      slot.buf = null;
+      dbSet('vo_c4c', null);
+      slot.subEl.textContent = `✓ Built-in Meme SFX: ${MEME_PRESETS[selectedMeme]}`;
+      playMemeSFX(selectedMeme);
+    };
+    tst.onclick = () => {
+      initAudio();
+      if (slot.buf) playVOClip(slot, 0);
+      else playMemeSFX(selectedMeme);
+    };
+  }
   mixerEl.appendChild(row);
 });
 
-// Auto-Restore all saved voices & logo from IndexedDB on page load
 async function restoreSavedAssets() {
   let restored = 0;
   for (const slot of VO_SLOTS) {
@@ -376,8 +527,9 @@ async function restoreSavedAssets() {
     img.onload = () => { customLogo = img; render(curT); };
     img.src = URL.createObjectURL(logoBlob);
   }
+  updateReadyCount();
   if (restored > 0) {
-    note.textContent = `✓ ${restored} saved voice clips automatically restored! Direct Play ya Export karo.`;
+    note.textContent = `✓ ${restored} saved voices restored + Clip 4C Meme SFX ready! Direct Play ya Export karo.`;
   }
 }
 
@@ -388,11 +540,16 @@ clrSavedBtn.onclick = async () => {
   updateDurationUI(31);
   VO_SLOTS.forEach(s => {
     s.buf = null; s.trim = null; s.rate = 1; s.effDur = 0;
-    s.rowEl.classList.remove('ok');
-    s.subEl.textContent = s.hint;
+    if (s.isMemeSlot) {
+      s.rowEl.classList.add('ok');
+      s.subEl.textContent = `✓ Built-in Meme SFX Ready @ 15.6s`;
+    } else {
+      s.rowEl.classList.remove('ok');
+      s.subEl.textContent = s.hint;
+    }
   });
-  loadedCount.textContent = `0 / ${VO_SLOTS.length} Loaded`;
-  note.textContent = 'Saari saved clips clear ho gayi.';
+  updateReadyCount();
+  note.textContent = 'Saari saved clips clear ho gayi (Built-in Meme SFX active hai).';
   render(curT);
 };
 
@@ -416,9 +573,14 @@ function stopAllVO() {
 function tickVO(t) {
   for (const slot of VO_SLOTS) {
     const key = 'vo_' + slot.id;
-    if (slot.buf && t >= slot.at && !fired.has(key)) {
-      fired.add(key);
-      playVOClip(slot, 0);
+    if (t >= slot.at && !fired.has(key)) {
+      if (slot.buf) {
+        fired.add(key);
+        playVOClip(slot, 0);
+      } else if (slot.isMemeSlot) {
+        fired.add(key);
+        playMemeSFX(selectedMeme);
+      }
     }
   }
 }
@@ -484,7 +646,8 @@ function getFinaleTime() {
 }
 
 function tickBGM(t) {
-  if (t >= 13.0 && t < 15.6) return;
+  // Keep 13.0–17.0s completely clear of BGM so Erbium entry + Meme Glitch SFX hit 100% cleanly!
+  if (t >= 13.0 && t < 17.0) return;
   const stepDur = 60 / 128 / 2;
   const step = Math.floor(t / stepDur);
   if (step === lastStep) return;
@@ -511,11 +674,6 @@ function tickBGM(t) {
     if (b === 4) snare(0.42);
     hat(b % 2 === 0 ? 0.14 : 0.08, 0.05);
     if (b === 0 || b === 2 || b === 6) synth(r * 4, 0.16, 'triangle', 0.13, 2400);
-  } else if (t >= 15.6 && t < 17.0) {
-    const p = (t - 15.6) / 1.4;
-    kick(0.65, 150, 42, 0.14);
-    snare(0.28 + p * 0.25);
-    sweep(220 + p * 950, 320 + p * 1200, 0.14, 'sawtooth', 0.18);
   } else if (t >= 17.0 && t < DUR - 0.15) {
     const s = Math.floor((t - 17.0) / stepDur);
     const b = s % 8, bar = Math.floor(s / 8) % 4;
@@ -547,7 +705,6 @@ function tickSFX(t) {
     ['s3c', 11.7, () => { kick(0.92, 140, 30, 0.45); sweep(380, 110, 0.25, 'triangle', 0.22); }],
     ['s4cut', 13.0, () => sweep(820, 70, 0.24, 'sawtooth', 0.3)],
     ['s4boom', 14.5, () => { kick(1.0, 165, 28, 0.55); sweep(700, 180, 0.22, 'sawtooth', 0.24); }],
-    ['s4gl', 15.6, () => { noiseBurst(0.65, 0.42); kick(0.95, 175, 30, 0.45); }],
     ['s5drop', 17.0, () => { kick(1.0, 195, 30, 0.6); noiseBurst(0.22, 0.3); synth(587.33, 0.8, 'sawtooth', 0.22, 4600); }],
     ['s5fin', getFinaleTime(), () => { kick(1.0, 185, 30, 0.65); synth(440, 1.2, 'triangle', 0.24, 4800); synth(659.25, 1.2, 'sine', 0.2, 4800); }]
   ];
@@ -1103,7 +1260,7 @@ expBtn.onclick = () => {
   initAudio(); stop();
   exporting = true; rec.classList.add('on'); expBtn.disabled = true;
   expBtn.textContent = `Recording ${DUR.toFixed(1)}s Final Reel...`;
-  note.textContent = `Tab khula rakhna — full ${DUR.toFixed(1)}s 1080×1920 video + BGM + synced voices record ho rahi hain!`;
+  note.textContent = `Tab khula rakhna — full ${DUR.toFixed(1)}s 1080×1920 video + BGM + synced voices + Meme SFX record ho raha hai!`;
 
   const stream = new MediaStream([
     ...canvas.captureStream(30).getVideoTracks(),
