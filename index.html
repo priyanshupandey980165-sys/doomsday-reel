@@ -3,815 +3,767 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Erbium × Bigg Boss — Beta Launch Reel (1080×1920)</title>
+  <title>Erbium × Bigg Boss — Reel Studio (1080×1920)</title>
   <style>
-    :root {
-      --bg-dark: #07050a;
-      --panel-bg: #120d17;
-      --erbium-pink: #ff2e63;
-      --erbium-red: #d90429;
-      --erbium-glow: #ff4d79;
-      --text-light: #f8f9fa;
-      --text-muted: #9e95a8;
-      --border: #2a1f36;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-light);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px;
-      gap: 20px;
-    }
-
-    header {
-      text-align: center;
-    }
-
-    header h1 {
-      font-size: 1.4rem;
-      letter-spacing: 1px;
-      background: linear-gradient(90deg, #ff2e63, #ff758f);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    header p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .studio-layout {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 24px;
-      width: 100%;
-      max-width: 1100px;
-    }
-
-    .canvas-wrapper {
-      position: relative;
-      width: 360px;
-      height: 640px;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 2px solid var(--border);
-      box-shadow: 0 20px 60px rgba(255, 46, 99, 0.25);
-      background: #000;
-      flex-shrink: 0;
-    }
-
-    canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .rec-badge {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      background: rgba(217, 4, 41, 0.92);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 20px;
-      display: none;
-      align-items: center;
-      gap: 6px;
-      letter-spacing: 0.5px;
-    }
-
-    .rec-badge.active {
-      display: flex;
-    }
-
-    .rec-dot {
-      width: 8px;
-      height: 8px;
-      background: #fff;
-      border-radius: 50%;
-      animation: blink 0.8s infinite;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.2; }
-    }
-
-    .controls-panel {
-      background: var(--panel-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .timeline-box {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .time-readout {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .time-readout span.scene-tag {
-      color: var(--erbium-pink);
-      font-weight: 600;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--erbium-pink);
-      cursor: pointer;
-    }
-
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    button {
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #1c1424;
-      color: var(--text-light);
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    button:hover:not(:disabled) {
-      background: #281d33;
-      border-color: var(--erbium-pink);
-    }
-
-    button.primary {
-      background: linear-gradient(135deg, var(--erbium-pink), var(--erbium-red));
-      border: none;
-      color: #fff;
-    }
-
-    button.primary:hover:not(:disabled) {
-      opacity: 0.9;
-      transform: translateY(-1px);
-    }
-
-    button.export-btn {
-      grid-column: span 2;
-      background: #fff;
-      color: #09060d;
-      border: none;
-    }
-
-    button.export-btn:hover:not(:disabled) {
-      background: #ffccd5;
-    }
-
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .audio-section {
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .audio-section h3 {
-      font-size: 0.9rem;
-      color: var(--text-light);
-    }
-
-    .file-row {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .file-row input[type="file"] {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .status-note {
-      font-size: 0.8rem;
-      color: #ff8fa3;
-      background: rgba(255, 46, 99, 0.1);
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 46, 99, 0.25);
-    }
-
-    .scene-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.8rem;
-    }
-
-    .scene-item {
-      display: flex;
-      justify-content: space-between;
-      padding: 6px 10px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.03);
-      cursor: pointer;
-    }
-
-    .scene-item:hover {
-      background: rgba(255, 46, 99, 0.12);
-    }
-
-    .scene-item.active {
-      background: rgba(255, 46, 99, 0.22);
-      border-left: 3px solid var(--erbium-pink);
-    }
+    :root { --bg: #07050a; --panel: #120d17; --pink: #ff2e63; --red: #d90429; --txt: #f8f9fa; --muted: #9e95a8; --bdr: #2a1f36; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--txt); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 18px; gap: 18px; }
+    header { text-align: center; }
+    header h1 { font-size: 1.35rem; letter-spacing: 1px; background: linear-gradient(90deg, #ff2e63, #ff758f); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    header p { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .studio { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 22px; width: 100%; max-width: 1060px; }
+    .stage { position: relative; width: 360px; height: 640px; border-radius: 18px; overflow: hidden; border: 2px solid var(--bdr); box-shadow: 0 20px 60px rgba(255,46,99,.25); background: #000; flex-shrink: 0; }
+    canvas { width: 100%; height: 100%; display: block; }
+    .rec { position: absolute; top: 14px; right: 14px; background: rgba(217,4,41,.92); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px; display: none; align-items: center; gap: 6px; }
+    .rec.on { display: flex; }
+    .dot { width: 8px; height: 8px; background: #fff; border-radius: 50%; animation: blink .8s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+    .panel { background: var(--panel); border: 1px solid var(--bdr); border-radius: 16px; padding: 18px; width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 15px; }
+    .time-row { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+    .tag { color: var(--pink); font-weight: 600; }
+    input[type="range"] { width: 100%; accent-color: var(--pink); cursor: pointer; }
+    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    button { padding: 11px 14px; border-radius: 10px; border: 1px solid var(--bdr); background: #1c1424; color: var(--txt); font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: .18s; }
+    button:hover:not(:disabled) { background: #281d33; border-color: var(--pink); }
+    button.primary { background: linear-gradient(135deg, var(--pink), var(--red)); border: none; color: #fff; }
+    button.export { grid-column: span 2; background: #fff; color: #09060d; border: none; }
+    button.export:hover:not(:disabled) { background: #ffccd5; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .note { font-size: 0.78rem; color: #ff8fa3; background: rgba(255,46,99,.1); padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,46,99,.25); }
+    .scenes { display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; }
+    .sc { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 6px; background: rgba(255,255,255,.03); cursor: pointer; }
+    .sc:hover { background: rgba(255,46,99,.12); }
+    .sc.active { background: rgba(255,46,99,.22); border-left: 3px solid var(--pink); }
+    .box { border-top: 1px solid var(--bdr); padding-top: 12px; display: flex; flex-direction: column; gap: 9px; font-size: 0.78rem; color: var(--muted); }
+    .box h3 { font-size: 0.88rem; color: var(--txt); }
+    .box input[type="file"] { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
   </style>
 </head>
 <body>
-
   <header>
     <h1>ERBIUM × BIGG BOSS REEL STUDIO</h1>
-    <p>1080×1920 Vertical Canvas • 25.0s • Live Synth BGM &amp; Motion Graphics</p>
+    <p>1080×1920 Vertical • 25s • Full Synth BGM + Built-in Erbium Logo</p>
   </header>
 
-  <div class="studio-layout">
-    <div class="canvas-wrapper">
-      <canvas id="reelCanvas" width="1080" height="1920"></canvas>
-      <div class="rec-badge" id="recBadge">
-        <span class="rec-dot"></span>
-        <span>EXPORTING...</span>
-      </div>
+  <div class="studio">
+    <div class="stage">
+      <canvas id="c" width="1080" height="1920"></canvas>
+      <div class="rec" id="rec"><span class="dot"></span><span>EXPORTING...</span></div>
     </div>
 
-    <div class="controls-panel">
-      <div class="timeline-box">
-        <div class="time-readout">
-          <span id="currentTime">0.0s</span>
-          <span class="scene-tag" id="sceneLabel">Scene 1: Announcement</span>
+    <div class="panel">
+      <div>
+        <div class="time-row">
+          <span id="tOut">0.0s</span>
+          <span class="tag" id="sOut">Scene 1: Announcement</span>
           <span>25.0s</span>
         </div>
-        <input type="range" id="scrubber" min="0" max="25" step="0.05" value="0" />
+        <input type="range" id="scrub" min="0" max="25" step="0.05" value="0" />
       </div>
 
-      <div class="btn-row">
-        <button class="primary" id="playPauseBtn">▶ Preview / Play</button>
-        <button id="restartBtn">↺ Restart</button>
-        <button class="export-btn" id="exportBtn">⬇ Export WebM Video (1080×1920)</button>
+      <div class="btns">
+        <button class="primary" id="playBtn">▶ Preview / Play</button>
+        <button id="rstBtn">↺ Restart</button>
+        <button class="export" id="expBtn">⬇ Export WebM (Video + Full BGM)</button>
       </div>
 
-      <div class="status-note" id="statusNote">
-        Built-in Suspense BGM + Scene 5 Hype Beat Drop active! Click Play to hear.
+      <div class="note" id="note">Ready! Full 25s BGM + Erbium logo built-in. Bas Play dabao!</div>
+
+      <div class="scenes" id="sList">
+        <div class="sc active" data-t="0"><span>Scene 1: Nomination Task</span><span>0–4s</span></div>
+        <div class="sc" data-t="4"><span>Scene 2: Dinner Bill Fight</span><span>4–9s</span></div>
+        <div class="sc" data-t="9"><span>Scene 3: Scout, Yung, Gullu</span><span>9–13s</span></div>
+        <div class="sc" data-t="13"><span>Scene 4: Erbium + Glitch</span><span>13–17s</span></div>
+        <div class="sc" data-t="17"><span>Scene 5: Hype Beta Reveal</span><span>17–25s</span></div>
       </div>
 
-      <div class="scene-list" id="sceneList">
-        <div class="scene-item active" data-time="0"><span>Scene 1: Nomination Task</span><span>0–4s</span></div>
-        <div class="scene-item" data-time="4"><span>Scene 2: Dinner Bill Fight</span><span>4–9s</span></div>
-        <div class="scene-item" data-time="9"><span>Scene 3: Scout, Yung, Gullu</span><span>9–13s</span></div>
-        <div class="scene-item" data-time="13"><span>Scene 4: Erbium + Glitch</span><span>13–17s</span></div>
-        <div class="scene-item" data-time="17"><span>Scene 5: Hype Product Reveal</span><span>17–25s</span></div>
-      </div>
-
-      <div class="audio-section">
-        <h3>Replace Placeholders (Optional)</h3>
-        <div class="file-row">
-          <label>Custom Background Music (.mp3 / .wav):</label>
-          <input type="file" id="bgmUpload" accept="audio/*" />
-        </div>
-        <div class="file-row">
-          <label>Custom Voiceover / SFX Track (.mp3 / .wav):</label>
-          <input type="file" id="sfxUpload" accept="audio/*" />
-        </div>
-        <div class="file-row">
-          <label>Custom Erbium Logo Image (.png / .svg):</label>
-          <input type="file" id="logoUpload" accept="image/*" />
-        </div>
+      <div class="box">
+        <h3>Audio &amp; Optional Swaps</h3>
+        <label>BGM Volume (Voiceover ke liye adjust karo): <span id="volTxt">85%</span>
+          <input type="range" id="bgmVol" min="0" max="1" step="0.05" value="0.85" />
+        </label>
+        <label>Apni Voiceover Add Karo (.mp3 / .wav):<br><input type="file" id="voUp" accept="audio/*" /></label>
+        <label>Custom Logo PNG (Optional — default built-in hai):<br><input type="file" id="logoUp" accept="image/*" /></label>
       </div>
     </div>
   </div>
 
-  <script>
-    const canvas = document.getElementById('reelCanvas');
-    const ctx = canvas.getContext('2d');
-    const W = 1080;
-    const H = 1920;
-    const TOTAL_DURATION = 25;
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const W = 1080, H = 1920, DUR = 25;
 
-    // UI Elements
-    const playPauseBtn = document.getElementById('playPauseBtn');
-    const restartBtn = document.getElementById('restartBtn');
-    const exportBtn = document.getElementById('exportBtn');
-    const scrubber = document.getElementById('scrubber');
-    const currentTimeEl = document.getElementById('currentTime');
-    const sceneLabelEl = document.getElementById('sceneLabel');
-    const statusNote = document.getElementById('statusNote');
-    const recBadge = document.getElementById('recBadge');
-    const sceneItems = document.querySelectorAll('.scene-item');
+const playBtn = document.getElementById('playBtn');
+const rstBtn = document.getElementById('rstBtn');
+const expBtn = document.getElementById('expBtn');
+const scrub = document.getElementById('scrub');
+const tOut = document.getElementById('tOut');
+const sOut = document.getElementById('sOut');
+const note = document.getElementById('note');
+const rec = document.getElementById('rec');
+const volSlider = document.getElementById('bgmVol');
+const volTxt = document.getElementById('volTxt');
+const scEls = document.querySelectorAll('.sc');
 
-    // Playback State
-    let isPlaying = false;
-    let isExporting = false;
-    let currentTime = 0;
-    let lastTimestamp = 0;
-    let rafId = null;
+let playing = false, exporting = false, curT = 0, lastTS = 0, raf = null;
+let customLogo = null, voAudio = null, voNode = null;
 
-    // Optional User Assets
-    let customLogo = null;
-    let bgmAudio = null;
-    let sfxAudio = null;
-    let bgmSourceNode = null;
-    let sfxSourceNode = null;
+// Particles for Scene 5
+const pts = Array.from({ length: 44 }, (_, i) => ({
+  x: (Math.sin(i * 19.7) * 0.5 + 0.5) * W,
+  y: (Math.cos(i * 7.3) * 0.5 + 0.5) * H,
+  r: 3 + (i % 6) * 2.4,
+  spd: 95 + (i % 5) * 45,
+  col: ['#ff2e63', '#ff758f', '#00f5d4'][i % 3],
+  ph: i * 0.7
+}));
 
-    // Pre-generated Ambient Particles for Scene 5
-    const particles = Array.from({ length: 48 }, (_, i) => ({
-      x: (Math.sin(i * 19.7) * 0.5 + 0.5) * W,
-      y: (Math.cos(i * 7.3) * 0.5 + 0.5) * H,
-      r: 3 + (i % 7) * 2.2,
-      speed: 90 + (i % 5) * 45,
-      hue: i % 3 === 0 ? '#ff2e63' : (i % 3 === 1 ? '#ff758f' : '#00f5d4'),
-      phase: i * 0.7
-    }));
+// ================= FULL VIDEO BGM + SFX ENGINE =================
+let ac = null, bgmGain = null, comp = null, dest = null, nBuf = null;
+let fired = new Set(), lastStep = -1;
 
-    // =========================================================
-    // BUILT-IN WEB AUDIO SYNTH ENGINE (BGM + BEAT DROP + SFX)
-    // =========================================================
-    let audioCtx = null;
-    let masterGain = null;
-    let audioDest = null;
-    let noiseBuffer = null;
-    let triggeredCues = new Set();
-    let lastMusicStep = -1;
+function initAudio() {
+  if (!ac) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    ac = new AC();
+    comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -14; comp.ratio.value = 6;
+    bgmGain = ac.createGain();
+    bgmGain.gain.value = parseFloat(volSlider.value);
+    dest = ac.createMediaStreamDestination();
+    bgmGain.connect(comp);
+    comp.connect(ac.destination);
+    comp.connect(dest);
 
-    function initAudioContext() {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContext();
-        masterGain = audioCtx.createGain();
-        masterGain.gain.value = 0.85;
-        audioDest = audioCtx.createMediaStreamDestination();
+    const len = ac.sampleRate * 1.5;
+    nBuf = ac.createBuffer(1, len, ac.sampleRate);
+    const d = nBuf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  }
+  if (ac.state === 'suspended') ac.resume();
+}
 
-        masterGain.connect(audioCtx.destination);
-        masterGain.connect(audioDest);
+volSlider.oninput = () => {
+  volTxt.textContent = Math.round(volSlider.value * 100) + '%';
+  if (bgmGain) bgmGain.gain.value = parseFloat(volSlider.value);
+};
 
-        // Pre-create White Noise Buffer for Hi-Hats, Snare & Glitch Static
-        const bufLen = audioCtx.sampleRate * 1.5;
-        noiseBuffer = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
-        const data = noiseBuffer.getChannelData(0);
-        for (let i = 0; i < bufLen; i++) {
-          data[i] = Math.random() * 2 - 1;
-        }
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
+function kick(v = 0.85, f1 = 155, f2 = 34, d = 0.3) {
+  if (!ac) return;
+  const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(f1, t);
+  o.frequency.exponentialRampToValueAtTime(f2, t + d * 0.75);
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+  o.connect(g); g.connect(bgmGain); o.start(t); o.stop(t + d);
+}
+
+function snare(v = 0.45) {
+  if (!ac || !nBuf) return;
+  const t = ac.currentTime, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = nBuf; f.type = 'bandpass'; f.frequency.value = 1900;
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
+  s.connect(f); f.connect(g); g.connect(bgmGain); s.start(t); s.stop(t + 0.17);
+  kick(v * 0.45, 220, 110, 0.09);
+}
+
+function hat(v = 0.14, d = 0.045) {
+  if (!ac || !nBuf) return;
+  const t = ac.currentTime, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = nBuf; f.type = 'highpass'; f.frequency.value = 7800;
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+  s.connect(f); f.connect(g); g.connect(bgmGain); s.start(t); s.stop(t + d);
+}
+
+function synth(freq, d, type = 'sawtooth', v = 0.2, cut = 2400) {
+  if (!ac) return;
+  const t = ac.currentTime, o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  f.type = 'lowpass'; f.frequency.setValueAtTime(cut, t);
+  f.frequency.exponentialRampToValueAtTime(Math.max(180, cut * 0.25), t + d);
+  g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(v, t + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.001, t + d);
+  o.connect(f); f.connect(g); g.connect(bgmGain); o.start(t); o.stop(t + d + 0.02);
+}
+
+function sweep(f1, f2, d, type = 'sawtooth', v = 0.26) {
+  if (!ac) return;
+  const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(f1, t);
+  o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + d);
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+  o.connect(g); g.connect(bgmGain); o.start(t); o.stop(t + d);
+}
+
+function noiseBurst(d = 0.45, v = 0.35) {
+  if (!ac || !nBuf) return;
+  const t = ac.currentTime, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = nBuf; f.type = 'bandpass'; f.frequency.setValueAtTime(800, t);
+  f.frequency.linearRampToValueAtTime(3800, t + d);
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+  s.connect(f); f.connect(g); g.connect(bgmGain); s.start(t); s.stop(t + d);
+}
+
+function tickBGM(t) {
+  // Dramatic Silence Pause at Scene 4A-4B (13.0s - 15.6s) for "HOLD MY BEER"
+  if (t >= 13.0 && t < 15.6) return;
+
+  const stepDur = 60 / 128 / 2; // 8th notes at 128 BPM
+  const step = Math.floor(t / stepDur);
+  if (step === lastStep) return;
+  lastStep = step;
+
+  // SCENE 1 (0-4s): Dark Bigg Boss Suspense Drone + Heartbeat Drums
+  if (t < 4.0) {
+    const b = step % 8;
+    if (b === 0) { kick(0.75, 115, 32, 0.4); synth(55, 0.85, 'sawtooth', 0.2, 420); synth(110, 0.85, 'triangle', 0.12, 700); }
+    if (b === 3) kick(0.45, 95, 34, 0.22);
+    if (b === 4) synth(61.74, 0.5, 'sawtooth', 0.16, 480);
+    if (b % 2 === 1) hat(0.07, 0.03);
+  }
+  // SCENE 2 (4-9s): Fast Chaotic Bill-Fight Tension Beat
+  else if (t < 9.0) {
+    const b = step % 8;
+    const notes = [110, 130.8, 123.5, 146.8, 110, 164.8, 146.8, 123.5];
+    if (b === 0 || b === 3 || b === 6) kick(0.7, 140, 38, 0.22);
+    if (b === 2 || b === 6) snare(0.28);
+    hat(0.11, 0.04);
+    synth(notes[b], 0.18, 'square', 0.11, 1400);
+  }
+  // SCENE 3 (9-13s): Swagger Trap Beat for Scout, Yung, Gullu
+  else if (t < 13.0) {
+    const b = step % 8;
+    const roots = [65.41, 73.42, 82.41];
+    const r = roots[Math.min(2, Math.floor((t - 9) / 1.35))];
+    if (b === 0 || b === 5) { kick(0.85, 150, 35, 0.3); synth(r, 0.42, 'sawtooth', 0.22, 520); }
+    if (b === 4) snare(0.42);
+    hat(b % 2 === 0 ? 0.14 : 0.08, 0.05);
+    if (b === 0 || b === 2 || b === 6) synth(r * 4, 0.16, 'triangle', 0.13, 2400);
+  }
+  // SCENE 4C (15.6-17.0s): Intense Glitch Snare & Pitch Riser
+  else if (t >= 15.6 && t < 17.0) {
+    const p = (t - 15.6) / 1.4;
+    kick(0.65, 150, 42, 0.14);
+    snare(0.28 + p * 0.25);
+    sweep(220 + p * 950, 320 + p * 1200, 0.14, 'sawtooth', 0.18);
+  }
+  // SCENE 5 (17.0-25.0s): FULL HYPE ANTHEM BEAT DROP (128 BPM)
+  else if (t >= 17.0 && t < 24.85) {
+    const s = Math.floor((t - 17.0) / stepDur);
+    const b = s % 8, bar = Math.floor(s / 8) % 4;
+    const bass = [73.42, 58.27, 87.31, 65.41];
+    const chords = [
+      [293.66, 349.23, 440.00, 587.33],
+      [233.08, 293.66, 349.23, 466.16],
+      [261.63, 329.63, 392.00, 523.25],
+      [329.63, 392.00, 493.88, 659.25]
+    ];
+    if (b === 0 || b === 3 || b === 6) kick(0.92, 170, 36, 0.28);
+    if (b === 4) snare(0.5);
+    hat(b % 2 === 0 ? 0.15 : 0.09, b === 7 ? 0.11 : 0.045);
+    if (b === 0 || b === 3) synth(bass[bar], 0.45, 'sawtooth', 0.26, 460);
+    const ch = chords[bar];
+    if (b === 0 || b === 4) ch.forEach(n => synth(n, 0.38, 'sawtooth', 0.075, 2600));
+    synth(ch[b % 4] * 2, 0.2, 'triangle', 0.14, 3800);
+  }
+}
+
+function tickSFX(t) {
+  const cues = [
+    ['s1', 0.04, () => { sweep(130, 30, 1.3, 'sawtooth', 0.32); noiseBurst(0.25, 0.18); }],
+    ['s2a', 4.0, () => sweep(440, 140, 0.18, 'square', 0.16)],
+    ['s2b', 5.7, () => sweep(540, 150, 0.18, 'square', 0.16)],
+    ['s2c', 7.3, () => sweep(660, 130, 0.2, 'square', 0.16)],
+    ['s3a', 9.0, () => { kick(0.9, 140, 30, 0.45); sweep(300, 90, 0.25, 'triangle', 0.22); }],
+    ['s3b', 10.35, () => { kick(0.9, 140, 30, 0.45); sweep(340, 100, 0.25, 'triangle', 0.22); }],
+    ['s3c', 11.7, () => { kick(0.9, 140, 30, 0.45); sweep(380, 110, 0.25, 'triangle', 0.22); }],
+    ['s4cut', 13.0, () => sweep(820, 70, 0.24, 'sawtooth', 0.3)],
+    ['s4boom', 14.5, () => { kick(1.0, 165, 28, 0.55); sweep(700, 180, 0.22, 'sawtooth', 0.24); }],
+    ['s4gl', 15.6, () => { noiseBurst(0.65, 0.4); kick(0.95, 175, 30, 0.45); }],
+    ['s5drop', 17.0, () => { kick(1.0, 195, 30, 0.6); noiseBurst(0.22, 0.3); synth(587.33, 0.8, 'sawtooth', 0.22, 4600); }],
+    ['s5fin', 21.2, () => { kick(1.0, 185, 30, 0.65); synth(440, 1.2, 'triangle', 0.24, 4800); synth(659.25, 1.2, 'sine', 0.2, 4800); }]
+  ];
+  for (const [id, at, fn] of cues) {
+    if (t >= at && !fired.has(id)) { fired.add(id); fn(); }
+  }
+}
+
+// Uploads
+document.getElementById('logoUp').onchange = (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image();
+  img.onload = () => { customLogo = img; note.textContent = 'Custom PNG logo applied!'; render(curT); };
+  img.src = URL.createObjectURL(f);
+};
+
+document.getElementById('voUp').onchange = (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  initAudio();
+  voAudio = new Audio(URL.createObjectURL(f));
+  voAudio.volume = 1.0;
+  try {
+    voNode = ac.createMediaElementSource(voAudio);
+    voNode.connect(comp);
+  } catch (_) {}
+  note.textContent = 'Voiceover loaded! Play & Export dono mein BGM ke saath mix hoga.';
+};
+
+// ================= DRAWING HELPERS =================
+const easeBack = x => { const t = Math.min(1, Math.max(0, x)); return 1 + 2.70158 * Math.pow(t - 1, 3) + 1.70158 * Math.pow(t - 1, 2); };
+const easeOut = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+
+function rr(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r); ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+}
+
+function wrap(text, x, y, maxW, lh, font, col = '#fff') {
+  ctx.font = font; ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const words = text.split(' '), lines = [];
+  let line = '';
+  for (const w of words) {
+    const test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+    else line = test;
+  }
+  lines.push(line);
+  const y0 = y - ((lines.length - 1) * lh) / 2;
+  lines.forEach((l, i) => ctx.fillText(l, x, y0 + i * lh));
+}
+
+// Built-in Official-Style Erbium Vector Logo (Pink/Red Identity)
+function drawLogo(cx, cy, size, pulse = 0) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  const r = size * 0.25;
+  ctx.shadowColor = '#ff2e63';
+  ctx.shadowBlur = 45 + pulse * 35;
+
+  const fg = ctx.createLinearGradient(-size / 2, -size / 2, size / 2, size / 2);
+  fg.addColorStop(0, '#ff2e63'); fg.addColorStop(0.5, '#ff758f'); fg.addColorStop(1, '#d90429');
+  ctx.fillStyle = fg;
+  rr(-size / 2 - 7, -size / 2 - 7, size + 14, size + 14, r + 5);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  if (customLogo) {
+    ctx.save();
+    rr(-size / 2, -size / 2, size, size, r);
+    ctx.clip();
+    ctx.drawImage(customLogo, -size / 2, -size / 2, size, size);
+    ctx.restore();
+  } else {
+    const bg = ctx.createLinearGradient(-size / 2, -size / 2, size / 2, size / 2);
+    bg.addColorStop(0, '#1e0a24'); bg.addColorStop(1, '#09030e');
+    ctx.fillStyle = bg;
+    rr(-size / 2, -size / 2, size, size, r);
+    ctx.fill();
+
+    // Inner subtle geometric accent ring
+    ctx.strokeStyle = 'rgba(255,46,99,0.28)';
+    ctx.lineWidth = size * 0.025;
+    rr(-size * 0.4, -size * 0.4, size * 0.8, size * 0.8, r * 0.65);
+    ctx.stroke();
+
+    // Atomic number 68 (Erbium)
+    ctx.fillStyle = '#ff8fa3';
+    ctx.font = `800 ${size * 0.14}px "Segoe UI", sans-serif`;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText('68', -size * 0.34, -size * 0.34);
+
+    // Bold Gradient "Er" Mark
+    const tg = ctx.createLinearGradient(0, -size * 0.25, 0, size * 0.3);
+    tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.55, '#ff758f'); tg.addColorStop(1, '#ff2e63');
+    ctx.fillStyle = tg;
+    ctx.font = `900 ${size * 0.52}px "Segoe UI", sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('Er', 0, size * 0.06);
+  }
+  ctx.restore();
+}
+
+function drawAvatar(x, y, rad, col, label, angry = true) {
+  ctx.save(); ctx.translate(x, y);
+  ctx.fillStyle = col; ctx.beginPath(); ctx.arc(0, rad * 1.15, rad * 1.08, Math.PI, 0); ctx.fill();
+  ctx.fillStyle = '#f2d0b6'; ctx.beginPath(); ctx.arc(0, 0, rad * 0.68, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#1b1422'; ctx.beginPath(); ctx.arc(0, -rad * 0.14, rad * 0.7, Math.PI, 0); ctx.fill();
+  ctx.fillStyle = '#111';
+  ctx.beginPath(); ctx.arc(-rad * 0.22, -rad * 0.02, rad * 0.08, 0, Math.PI * 2);
+  ctx.arc(rad * 0.22, -rad * 0.02, rad * 0.08, 0, Math.PI * 2); ctx.fill();
+  if (angry) {
+    ctx.strokeStyle = '#111'; ctx.lineWidth = 7; ctx.beginPath();
+    ctx.moveTo(-rad * 0.38, -rad * 0.22); ctx.lineTo(-rad * 0.08, -rad * 0.1);
+    ctx.moveTo(rad * 0.38, -rad * 0.22); ctx.lineTo(rad * 0.08, -rad * 0.1); ctx.stroke();
+    ctx.fillStyle = '#8b0000'; ctx.beginPath(); ctx.ellipse(0, rad * 0.26, rad * 0.2, rad * 0.14, 0, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = 'rgba(0,0,0,0.82)'; rr(-rad * 0.95, rad * 1.15, rad * 1.9, 54, 14); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = '800 28px "Segoe UI", sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, rad * 1.15 + 27);
+  ctx.restore();
+}
+
+function drawCaption(txt, col = '#ff2e63') {
+  ctx.save();
+  ctx.fillStyle = 'rgba(10,6,14,0.92)'; rr(60, H - 300, W - 120, 175, 24); ctx.fill();
+  ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.stroke();
+  wrap(txt, W / 2, H - 212, W - 190, 56, '700 44px "Segoe UI", sans-serif', '#fff');
+  ctx.restore();
+}
+
+function drawHouseBG(t, col = '#d90429') {
+  const g = ctx.createRadialGradient(W / 2, 340 + Math.sin(t * 2) * 35, 80, W / 2, H / 2, 1200);
+  g.addColorStop(0, col + '58'); g.addColorStop(0.55, '#190612cc'); g.addColorStop(1, '#07040a');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = col + '44'; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.ellipse(W / 2, 540, 380, 170, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(W / 2, 540, 95 + Math.sin(t * 5) * 6, 0, Math.PI * 2); ctx.stroke();
+}
+
+function drawScene5BG(st, pulse) {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#16061b'); g.addColorStop(0.5, '#0b0410'); g.addColorStop(1, '#180514');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+  const aura = ctx.createRadialGradient(W / 2, 680, 40, W / 2, 680, 680 + pulse * 140);
+  aura.addColorStop(0, `rgba(255,46,99,${0.3 + pulse * 0.2})`);
+  aura.addColorStop(1, 'transparent');
+  ctx.fillStyle = aura; ctx.fillRect(0, 0, W, H);
+
+  // Moving Perspective Grid
+  ctx.strokeStyle = 'rgba(255,46,99,0.2)'; ctx.lineWidth = 2;
+  const hy = 1260;
+  for (let i = -8; i <= 8; i++) {
+    ctx.beginPath(); ctx.moveTo(W / 2 + i * 70, hy); ctx.lineTo(W / 2 + i * 260, H); ctx.stroke();
+  }
+  const scr = (st * 1.4) % 1;
+  for (let j = 0; j < 9; j++) {
+    const y = hy + Math.pow((j + scr) / 9, 2.2) * (H - hy);
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+
+  // Neon Sparks
+  pts.forEach(p => {
+    let py = (p.y - st * p.spd * 1.6) % H; if (py < 0) py += H;
+    ctx.globalAlpha = 0.25 + 0.35 * Math.sin(st * 4 + p.ph);
+    ctx.fillStyle = p.col; ctx.beginPath();
+    ctx.arc(p.x + Math.sin(st * 2.5 + p.ph) * 26, py, p.r * (1 + pulse * 0.35), 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+}
+
+// ================= MAIN RENDER (25 SECONDS) =================
+function render(t) {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#07040a'; ctx.fillRect(0, 0, W, H);
+  tOut.textContent = t.toFixed(1) + 's';
+  scrub.value = t;
+  const ranges = [[0,4],[4,9],[9,13],[13,17],[17,25.1]];
+  scEls.forEach((el, i) => el.classList.toggle('active', t >= ranges[i][0] && t < ranges[i][1]));
+
+  // SCENE 1: 0-4s BIGG BOSS ANNOUNCEMENT
+  if (t < 4) {
+    sOut.textContent = 'Scene 1: Announcement';
+    drawHouseBG(t, '#d90429');
+    ctx.save(); ctx.translate(W / 2, 760);
+    const z = 1 + Math.sin(t * 1.5) * 0.04; ctx.scale(z, z);
+    ctx.fillStyle = '#d90429'; rr(-240, -290, 480, 68, 34); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '800 32px "Segoe UI", sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('LIVE FROM THE HOUSE', 0, -256);
+    ctx.shadowColor = '#ff2e63'; ctx.shadowBlur = 40;
+    wrap('NOMINATION TASK 💀', 0, -40, 900, 120, '900 102px "Segoe UI", sans-serif', '#fff');
+    ctx.restore();
+    ctx.fillStyle = '#240b18'; rr(140, 1140, 800, 210, 40); ctx.fill();
+    ctx.strokeStyle = '#ff2e6366'; ctx.lineWidth = 4; ctx.stroke();
+    drawCaption('"Bigg Boss chahte hain ki ghar ke sabhi sadasya apne dinner ka bill settle karein."', '#d90429');
+  }
+  // SCENE 2: 4-9s BILL FIGHT
+  else if (t < 9) {
+    sOut.textContent = 'Scene 2: Dinner Bill Fight';
+    const st = t - 4;
+    ctx.save(); ctx.translate(Math.sin(t * 50) * 14, Math.cos(t * 45) * 10);
+    drawHouseBG(t, '#ff2e63');
+    ctx.fillStyle = '#ff2e63'; ctx.font = '900 58px "Segoe UI", sans-serif';
+    ctx.textAlign = 'center'; ctx.fillText('DINNER BILL: ₹3,450 🧾', W / 2, 230);
+    if (st < 1.7) {
+      drawAvatar(W / 2, 820, 220, '#3a86ff', 'CONTESTANT 1');
+      drawCaption('Contestant 1: "Maine toh sirf ₹100 ka khaya tha!"', '#3a86ff');
+    } else if (st < 3.3) {
+      drawAvatar(W / 2, 820, 220, '#ff006e', 'CONTESTANT 2');
+      drawCaption('Contestant 2: "Bhai maine pay kiya tha!"', '#ff006e');
+    } else {
+      drawAvatar(W / 2, 820, 220, '#fb8500', 'CONTESTANT 3');
+      drawCaption('Contestant 3: "Mujhe toh bill hi nahi dikhaya!"', '#fb8500');
     }
+    ctx.restore();
+  }
+  // SCENE 3: 9-13s SCOUT, YUNG, GULLU
+  else if (t < 13) {
+    sOut.textContent = 'Scene 3: Special Guest Entries';
+    const st = t - 9;
+    const [nm, ln, acCol] = st < 1.35
+      ? ['SCOUT', 'Scout: "Bhai ye kya calculation hai?"', '#00f5d4']
+      : st < 2.7
+      ? ['YUNG', 'Yung: "Kisne kisko paise dene hain?"', '#fee440']
+      : ['GULLU', 'Gullu: "Bhai mera naam mat daalna!"', '#9b5de5'];
 
-    function connectExternalAudio(audioEl, existingNode) {
-      if (!audioCtx || existingNode) return existingNode;
-      try {
-        const src = audioCtx.createMediaElementSource(audioEl);
-        src.connect(masterGain);
-        return src;
-      } catch (e) {
-        return existingNode;
-      }
-    }
-
-    function playKick(vol = 0.7, startFreq = 150, endFreq = 36, dur = 0.28) {
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(startFreq, now);
-      osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur * 0.75);
-      gain.gain.setValueAtTime(vol, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-      osc.connect(gain);
-      gain.connect(masterGain);
-      osc.start(now);
-      osc.stop(now + dur);
-    }
-
-    function playSnare(vol = 0.35) {
-      if (!audioCtx || !noiseBuffer) return;
-      const now = audioCtx.currentTime;
-      const noise = audioCtx.createBufferSource();
-      noise.buffer = noiseBuffer;
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.value = 1800;
-      const gain = audioCtx.createGain();
-      gain.gain.setValueAtTime(vol, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-      noise.connect(filter);
-      filter.connect(gain);
-      gain.connect(masterGain);
-      noise.start(now);
-      noise.stop(now + 0.16);
-
-      // Punchy snare body
-      playKick(vol * 0.5, 220, 110, 0.1);
-    }
-
-    function playHiHat(vol = 0.12, dur = 0.05) {
-      if (!audioCtx || !noiseBuffer) return;
-      const now = audioCtx.currentTime;
-      const noise = audioCtx.createBufferSource();
-      noise.buffer = noiseBuffer;
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = 'highpass';
-      filter.frequency.value = 7500;
-      const gain = audioCtx.createGain();
-      gain.gain.setValueAtTime(vol, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-      noise.connect(filter);
-      filter.connect(gain);
-      gain.connect(masterGain);
-      noise.start(now);
-      noise.stop(now + dur);
-    }
-
-    function playSynthNote(freq, dur, type = 'sawtooth', vol = 0.18, filterFreq = 2200) {
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const filter = audioCtx.createBiquadFilter();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, now);
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(filterFreq, now);
-      filter.frequency.exponentialRampToValueAtTime(Math.max(200, filterFreq * 0.25), now + dur);
-
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(vol, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-      osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(masterGain);
-      osc.start(now);
-      osc.stop(now + dur + 0.02);
-    }
-
-    function playGlitchBurst(dur = 0.45) {
-      if (!audioCtx || !noiseBuffer) return;
-      const now = audioCtx.currentTime;
-      const noise = audioCtx.createBufferSource();
-      noise.buffer = noiseBuffer;
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(900, now);
-      filter.frequency.linearRampToValueAtTime(3400, now + dur);
-      const gain = audioCtx.createGain();
-      gain.gain.setValueAtTime(0.32, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-      noise.connect(filter);
-      filter.connect(gain);
-      gain.connect(masterGain);
-      noise.start(now);
-      noise.stop(now + dur);
-    }
-
-    function playTone(freq, endFreq, duration, type = 'sine', gainVal = 0.25) {
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, now);
-      osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
-      gain.gain.setValueAtTime(gainVal, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-      osc.connect(gain);
-      gain.connect(masterGain);
-      osc.start(now);
-      osc.stop(now + duration);
-    }
-
-    // Step-Sequenced Procedural Background Music (128 BPM)
-    function tickBackgroundMusic(t) {
-      // If user uploaded custom BGM, control it instead of procedural BGM
-      if (bgmAudio) {
-        if (t >= 13.0 && t < 17.0) {
-          if (!bgmAudio.paused) bgmAudio.pause();
-        } else if (isPlaying && bgmAudio.paused && t < TOTAL_DURATION) {
-          bgmAudio.currentTime = t % (bgmAudio.duration || 1);
-          bgmAudio.play().catch(() => {});
-        }
-        return;
-      }
-
-      // Silence BGM during Scene 4 Erbium dramatic pause (13.0s - 15.6s)
-      if (t >= 13.0 && t < 15.6) return;
-
-      const stepDur = 60 / 128 / 2; // 8th-note steps (~0.234s)
-      const step = Math.floor(t / stepDur);
-      if (step === lastMusicStep) return;
-      lastMusicStep = step;
-
-      // SCENES 1–3 (0–13s): Reality-Show Suspense Pulse
-      if (t < 13.0) {
-        const barStep = step % 8;
-        if (barStep === 0) {
-          playKick(0.55, 110, 34, 0.35);
-          playSynthNote(55, 0.7, 'sawtooth', 0.14, 380); // Deep A1 drone
-        }
-        if (barStep === 3) {
-          playKick(0.35, 95, 36, 0.2);
-        }
-        if (barStep === 4) {
-          playSynthNote(65.4, 0.4, 'triangle', 0.12, 600);
-        }
-        if (t >= 4.0 && barStep % 2 === 1) {
-          playHiHat(0.08, 0.04); // Adds faster tension during Bill Fight & Guests
-        }
-        if (t >= 9.0 && barStep === 6) {
-          playSnare(0.2);
-        }
-      }
-
-      // SCENE 4 GLITCH RISER (15.6–17.0s)
-      else if (t >= 15.6 && t < 17.0) {
-        const progress = (t - 15.6) / 1.4;
-        playTone(180 + progress * 900, 260 + progress * 1100, 0.15, 'sawtooth', 0.14);
-        playKick(0.5, 140, 42, 0.14);
-      }
-
-      // SCENE 5 HYPE BEAT DROP (17.0–25.0s): Trap / Future-Synth Anthem
-      else if (t >= 17.0 && t < 24.8) {
-        const s = Math.floor((t - 17.0) / (60 / 128 / 2));
-        const b = s % 8;
-        const bar = Math.floor(s / 8) % 4;
-
-        // Driving 808 Bass Progression (F#m -> D -> A -> E feel)
-        const bassRoots = [73.42, 58.27, 87.31, 65.41];
-        const arpChords = [
-          [293.66, 349.23, 440.00, 587.33],
-          [233.08, 293.66, 349.23, 466.16],
-          [261.63, 329.63, 392.00, 523.25],
-          [329.63, 392.00, 493.88, 659.25]
-        ];
-
-        // Kick Pattern (Trap bounce)
-        if (b === 0 || b === 3 || b === 6) {
-          playKick(0.75, 165, 38, 0.28);
-        }
-        // Heavy Snare / Clap on 2 & 4 (step 4)
-        if (b === 4) {
-          playSnare(0.42);
-        }
-        // Crisp Trap Hi-Hats
-        playHiHat(b % 2 === 0 ? 0.14 : 0.08, b === 7 ? 0.12 : 0.045);
-
-        // Sub Bass on downbeat & bounce
-        if (b === 0 || b === 3) {
-          playSynthNote(bassRoots[bar], 0.45, 'sawtooth', 0.22, 420);
-        }
-
-        // Sparkling Future-Synth Arpeggio
-        const chord = arpChords[bar];
-        const note = chord[b % chord.length];
-        playSynthNote(note, 0.22, 'triangle', 0.15, 3200);
-        if (b === 0) {
-          playSynthNote(chord[2] * 2, 0.4, 'sine', 0.09, 4500);
-        }
-      }
-    }
-
-    // One-shot Dramatic SFX Cues
-    function triggerAudioCues(t) {
-      const cues = [
-        { id: 's1_boom', time: 0.05, fn: () => playTone(120, 32, 1.3, 'sawtooth', 0.25) },
-        { id: 's2_cut1', time: 4.0, fn: () => playTone(420, 140, 0.18, 'square', 0.14) },
-        { id: 's2_cut2', time: 5.7, fn: () => playTone(520, 160, 0.18, 'square', 0.14) },
-        { id: 's2_cut3', time: 7.3, fn: () => playTone(640, 130, 0.2, 'square', 0.14) },
-        { id: 's3_scout', time: 9.0, fn: () => { playKick(0.7, 130, 32, 0.4); playTone(280, 90, 0.25, 'triangle', 0.18); } },
-        { id: 's3_yung', time: 10.35, fn: () => { playKick(0.7, 130, 32, 0.4); playTone(320, 110, 0.25, 'triangle', 0.18); } },
-        { id: 's3_gullu', time: 11.7, fn: () => { playKick(0.7, 130, 32, 0.4); playTone(360, 130, 0.25, 'triangle', 0.18); } },
-        // Scene 4 Record Scratch + Silence
-        { id: 's4_scratch', time: 13.0, fn: () => playTone(750, 90, 0.22, 'sawtooth', 0.24) },
-        { id: 's4_react', time: 14.5, fn: () => { playTone(880, 220, 0.25, 'sawtooth', 0.22); playSnare(0.35); } },
-        { id: 's4_glitch', time: 15.6, fn: () => { playGlitchBurst(0.6); playKick(0.85, 160, 30, 0.45); } },
-        // Scene 5 Mega Drop + Pops + Finale Boom
-        { id: 's5_drop', time: 17.0, fn: () => { playKick(0.95, 190, 32, 0.55); playGlitchBurst(0.2); playSynthNote(587.33, 0.7, 'sawtooth', 0.2, 4200); } },
-        { id: 's5_pop1', time: 17.8, fn: () => playTone(440, 880, 0.12, 'sine', 0.16) },
-        { id: 's5_pop2', time: 18.4, fn: () => playTone(523, 1046, 0.12, 'sine', 0.16) },
-        { id: 's5_pop3', time: 19.0, fn: () => playTone(587, 1174, 0.12, 'sine', 0.16) },
-        { id: 's5_pop4', time: 19.6, fn: () => playTone(659, 1318, 0.14, 'sine', 0.18) },
-        { id: 's5_finale', time: 21.2, fn: () => { playKick(0.95, 180, 30, 0.6); playSynthNote(440, 1.2, 'triangle', 0.22, 4800); playSynthNote(659.25, 1.2, 'sine', 0.18, 4800); } }
-      ];
-
-      for (const cue of cues) {
-        if (t >= cue.time && !triggeredCues.has(cue.id)) {
-          triggeredCues.add(cue.id);
-          cue.fn();
-        }
-      }
-    }
-
-    // Asset Uploads
-    document.getElementById('logoUpload').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const img = new Image();
-      img.onload = () => {
-        customLogo = img;
-        statusNote.textContent = 'Custom Erbium logo loaded with glowing rounded mask!';
-        render(currentTime);
-      };
-      img.src = URL.createObjectURL(file);
-    });
-
-    document.getElementById('bgmUpload').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      initAudioContext();
-      bgmAudio = new Audio(URL.createObjectURL(file));
-      bgmAudio.loop = true;
-      bgmAudio.volume = 0.5;
-      bgmSourceNode = connectExternalAudio(bgmAudio, null);
-      statusNote.textContent = 'Custom BGM loaded! (Auto-pauses at 13s & exports in WebM.)';
-    });
-
-    document.getElementById('sfxUpload').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      initAudioContext();
-      sfxAudio = new Audio(URL.createObjectURL(file));
-      sfxAudio.volume = 0.9;
-      sfxSourceNode = connectExternalAudio(sfxAudio, null);
-      statusNote.textContent = 'Custom voiceover/SFX track loaded!';
-    });
-
-    // Easing Functions for Snappy Motion Graphics
-    function easeOutBack(x) {
-      const c1 = 1.70158;
-      const c3 = c1 + 1;
-      const t = Math.min(1, Math.max(0, x));
-      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-    }
-
-    function easeOutCubic(x) {
-      const t = Math.min(1, Math.max(0, x));
-      return 1 - Math.pow(1 - t, 3);
-    }
-
-    // Drawing Helpers
-    function roundRect(x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.lineTo(x + w - r, y);
-      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-      ctx.lineTo(x + w, y + h - r);
-      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      ctx.lineTo(x + r, y + h);
-      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-      ctx.lineTo(x, y + r);
-      ctx.quadraticCurveTo(x, y, x + r, y);
-      ctx.closePath();
-    }
-
-    function drawWrappedText(text, x, y, maxWidth, lineHeight, font, color = '#fff', align = 'center') {
-      ctx.font = font;
-      ctx.fillStyle = color;
-      ctx.textAlign = align;
-      const words = text.split(' ');
-      let line = '';
-      let lines = [];
-      for (let i = 0; i < words.length; i++) {
-        const testLine = line + words[i] + ' ';
-        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
-          lines.push(line.trim());
-          line = words[i] + ' ';
-        } else {
-          line = testLine;
-        }
-      }
-      lines.push(line.trim());
-      const startY = y - ((lines.length - 1) * lineHeight) / 2;
-      lines.forEach((l, idx) => ctx.fillText(l, x, startY + idx * lineHeight));
-    }
-
-    // Clean Masked Glowing Erbium Logo (fixes harsh square edges on uploaded PNGs)
-    function drawErbiumLogo(cx, cy, size, glow = true, pulse = 0) {
+    drawHouseBG(t, acCol);
+    const slide = Math.max(0, 1 - (st % 1.35) * 5) * 320;
+    ctx.save(); ctx.translate(W / 2 + slide, 820);
+    ctx.fillStyle = '#120d17'; rr(-360, -420, 720, 820, 42); ctx.fill();
+    ctx.strokeStyle = acCol; ctx.lineWidth = 10; ctx.shadowColor = acCol; ctx.shadowBlur = 40; ctx.stroke();
+    ctx.shadowBlur = 0; ctx.fillStyle = acCol; ctx.font = '800 30px "Segoe UI", sans-serif';
+    ctx.textAlign = 'center'; ctx.fillText('FICTIONAL MEME REPRESENTATION', 0, -340);
+    drawAvatar(0, -40, 160, acCol, nm);
+    ctx.fillStyle = '#fff'; ctx.font = '900 110px "Segoe UI", sans-serif'; ctx.fillText(nm, 0, 290);
+    ctx.restore();
+    drawCaption(ln, acCol);
+  }
+  // SCENE 4: 13-17s ERBIUM ENTRY + GLITCH
+  else if (t < 17) {
+    sOut.textContent = 'Scene 4: Erbium Entry & Glitch';
+    const st = t - 13;
+    if (st < 1.5) {
+      ctx.fillStyle = '#050208'; ctx.fillRect(0, 0, W, H);
+      drawLogo(W / 2, 740, 340 * (0.7 + easeBack(st * 1.1) * 0.35), 0.6);
+      ctx.fillStyle = '#ff2e63'; ctx.font = '900 84px "Segoe UI", sans-serif';
+      ctx.textAlign = 'center'; ctx.fillText('ERBIUM', W / 2, 1085);
+      drawCaption('"HOLD MY BEER. 😎"', '#ff2e63');
+    } else if (st < 2.6) {
+      drawHouseBG(t, '#ff006e');
+      ctx.save(); ctx.translate(W / 2, 820);
+      const zp = 1 + Math.min(0.18, (st - 1.5) * 0.5); ctx.scale(zp, zp);
+      drawAvatar(0, -40, 230, '#ff2e63', 'CONTESTANT');
+      ctx.restore();
+      wrap('"TU 17 KA HAI SAALE!"', W / 2, 1340, 920, 95, '900 84px "Segoe UI", sans-serif', '#fee440');
+    } else {
       ctx.save();
-      ctx.translate(cx, cy);
-      const r = size * 0.24;
-
-      if (glow) {
-        ctx.shadowColor = '#ff2e63';
-        ctx.shadowBlur = 45 + pulse * 35;
-      }
-
-      // Outer glowing frame
-      const frameGrad = ctx.createLinearGradient(-size / 2, -size / 2, size / 2, size / 2);
-      frameGrad.addColorStop(0, '#ff2e63');
-      frameGrad.addColorStop(0.5, '#ff758f');
-      frameGrad.addColorStop(1, '#d90429');
-      ctx.fillStyle = frameGrad;
-      roundRect(-size / 2 - 8, -size / 2 - 8, size + 16, size + 16, r + 6);
-      ctx.fill();
-
-      ctx.shadowBlur = 0;
-
-      if (customLogo) {
-        // Clip inside rounded squircle so no harsh square corners show
-        ctx.save();
-        roundRect(-size / 2, -size / 2, size, size, r);
-        ctx.clip();
-        ctx.drawImage(customLogo, -size / 2, -size / 2, size, size);
-        ctx.restore();
-      } else {
-        const grad = ctx.createLinearGradient(-size / 2, -size / 2, size / 2, size / 2);
-        grad.addColorStop(0, '#18091c');
-        grad.addColorStop(1, '#09040d');
-        ctx.fillStyle = grad;
-        roundRect(-size / 2, -size / 2, size, size, r);
-        ctx.fill();
-
-        ctx.fillStyle = '#ff2e63';
-        ctx.font = `900 ${size * 0.52}px "Segoe UI", sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('Er', 0, size * 0.04);
-
-        ctx.fillStyle = '#ff8fa3';
-        ctx.font = `700 ${size * 0.14}px "Segoe UI", sans-serif`;
-        ctx.fillText('68', -size * 0.28, -size * 0.28);
+      ctx.translate((Math.random() - 0.5) * 46, (Math.random() - 0.5) * 46);
+      ctx.fillStyle = '#0a0410'; ctx.fillRect(0, 0, W, H);
+      ctx.font = '900 110px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+      [['rgba(255,0,80,.85)', -20, 0], ['rgba(0,255,255,.85)', 20, 8], ['#fff', 0, 4]].forEach(([c, dx, dy]) => {
+        ctx.fillStyle = c;
+        ctx.fillText("AGE DOESN'T", W / 2 + dx, H / 2 - 70 + dy);
+        ctx.fillText('MATTER.', W / 2 + dx, H / 2 + 70 + dy);
+      });
+      for (let i = 0; i < 16; i++) {
+        ctx.fillStyle = i % 2 ? 'rgba(0,245,212,.45)' : 'rgba(255,46,99,.55)';
+        ctx.fillRect(0, Math.random() * H, W, 6 + Math.random() * 26);
       }
       ctx.restore();
     }
+  }
+  // SCENE 5: 17-25s HYPE PRODUCT REVEAL
+  else {
+    sOut.textContent = 'Scene 5: Hype Beta Reveal';
+    const st = t - 17;
+    const pulse = Math.pow(1 - ((st * (128 / 60)) % 1), 3);
+    drawScene5BG(st, pulse);
 
-    function drawGenericAvatar(x, y, radius, shirtColor, label, angry = false) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.fillStyle = shirtColor;
-      ctx.beginPath();
-      ctx.arc(0, radius * 1.15, radius * 1.1, Math.PI, 0);
-      ctx.fill();
-      ctx.fillStyle = '#f2d0b6';
-      ctx.beginPath();
-      ctx.arc(0, 0, radius * 0.68, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#1d1624';
-      ctx.beginPath();
-      ctx.arc(0, -radius * 0.14, radius * 0.7, Math.PI, 0);
-      ctx.fill();
-      ctx.fillStyle = '#111';
-      ctx.beginPath();
-      ctx.arc(-radius * 0.22, -radius * 0.02, radius * 0.08, 0, Math.PI * 2);
-      ctx.arc(radius * 0.22, -radius * 0.02, radius * 0.08, 0, Math.PI * 2);
-      ctx.fill();
-      if (angry) {
-        ctx.strokeStyle = '#111';
-        ctx.lineWidth = 7;
-        ctx.beginPath();
-        ctx.moveTo(-radius * 0.38, -radius * 0.22);
-        ctx.lineTo(-radius * 0.08, -radius * 0.1);
-        ctx.moveTo(radius * 0.38, -radius * 0.22);
-        ctx.lineTo(radius * 0.08, -radius * 0.1);
-        ctx.stroke();
-        ctx.fillStyle = '#8b0000';
-        ctx.beginPath();
-        ctx.ellipse(0, radius * 0.26, radius * 0.2, radius * 0.14, 0, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        ctx.strokeStyle = '#111';
-        ctx.lineWidth = 6;
-        ctx.beginPath();
-        ctx.arc(0, radius * 0.18,
+    // 5A (17-21.2s): Animated Live App UI + 4 Feature Cards
+    if (st < 4.2) {
+      const ex = st > 3.75 ? easeOut((st - 3.75) / 0.45) : 0;
+      ctx.save(); ctx.globalAlpha = 1 - ex;
+      ctx.translate(W / 2, H / 2); ctx.scale(1 + ex * 0.25, 1 + ex * 0.25); ctx.translate(-W / 2, -H / 2);
+
+      // Header
+      const he = easeBack(st / 0.55);
+      ctx.save(); ctx.translate(W / 2, 200); ctx.scale(he, he);
+      drawLogo(-185, 0, 115, pulse);
+      ctx.fillStyle = '#fff'; ctx.font = '900 84px "Segoe UI", sans-serif';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('ERBIUM', -95, 6);
+      ctx.restore();
+
+      // Live Glass Dashboard Card
+      const cp = easeBack((st - 0.15) / 0.55);
+      ctx.save(); ctx.translate(W / 2, 645); ctx.scale(cp * (1 + pulse * 0.025), cp * (1 + pulse * 0.025));
+      ctx.fillStyle = 'rgba(26,13,38,0.88)'; rr(-430, -290, 860, 580, 44); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,46,99,0.75)'; ctx.lineWidth = 4; ctx.shadowColor = '#ff2e63'; ctx.shadowBlur = 35; ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      ctx.fillStyle = '#ff758f'; ctx.font = '800 30px "Segoe UI", sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('HOUSE DINNER • AUTO-SPLIT', -370, -215);
+
+      const done = st > 1.05;
+      ctx.fillStyle = done ? 'rgba(0,245,212,.2)' : 'rgba(255,46,99,.25)'; rr(140, -246, 235, 56, 28); ctx.fill();
+      ctx.fillStyle = done ? '#00f5d4' : '#ff4d79'; ctx.font = '800 28px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(done ? '✓ SETTLED' : 'SPLITTING...', 257, -216);
+
+      const amt = Math.round(3450 * easeOut(st / 1.05));
+      ctx.fillStyle = '#fff'; ctx.font = '900 104px "Segoe UI", sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText(`₹${amt.toLocaleString('en-IN')}`, -370, -88);
+      ctx.fillStyle = '#00f5d4'; ctx.font = '700 35px "Segoe UI", sans-serif';
+      ctx.fillText(done ? '₹862.50 per member • Zero drama' : 'Calculating exact shares...', -370, -8);
+
+      ['Scout ✓', 'Yung ✓', 'Gullu ✓', 'You ✓'].forEach((m, i) => {
+        const mp = easeBack((st - 0.45 - i * 0.14) / 0.35);
+        ctx.save(); ctx.translate(-285 + i * 190, 82); ctx.scale(mp, mp);
+        ctx.fillStyle = 'rgba(255,255,255,0.09)'; rr(-85, -32, 170, 64, 20); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '700 28px "Segoe UI", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(m, 0, 2);
+        ctx.restore();
+      });
+
+      [0.45, 0.72, 0.58, 0.94, 0.65, 0.85, 0.52].forEach((v, i) => {
+        const bh = 110 * v * easeOut((st - 0.3 - i * 0.08) / 0.45);
+        const bx = -355 + i * 105, by = 248 - bh;
+        const bg = ctx.createLinearGradient(0, by, 0, 248);
+        bg.addColorStop(0, '#ff2e63'); bg.addColorStop(1, '#7209b7');
+        ctx.fillStyle = bg; rr(bx, by, 68, Math.max(8, bh), 12); ctx.fill();
+      });
+      ctx.restore();
+
+      // 2x2 Feature Cards
+      const feats = [
+        ['⚡', 'Split Bills', 'Instant group math', 0.7, '#ff2e63'],
+        ['📊', 'Track Spending', 'Every rupee logged', 1.3, '#00f5d4'],
+        ['🎯', 'Manage Budgets', 'Smart monthly caps', 1.9, '#fee440'],
+        ['💰', 'Track Savings', 'Hit goals faster', 2.5, '#ff758f']
+      ];
+      feats.forEach(([ic, ti, sb, dl, cl], i) => {
+        const pop = easeBack((st - dl) / 0.42); if (pop <= 0.01) return;
+        ctx.save(); ctx.translate(i % 2 ? 775 : 305, 1140 + Math.floor(i / 2) * 235); ctx.scale(pop, pop);
+        ctx.fillStyle = 'rgba(24,14,34,0.92)'; rr(-215, -92, 430, 184, 32); ctx.fill();
+        ctx.strokeStyle = cl; ctx.lineWidth = 4; ctx.shadowColor = cl; ctx.shadowBlur = 22 * pulse; ctx.stroke();
+        ctx.shadowBlur = 0; ctx.fillStyle = '#fff'; ctx.font = '900 41px "Segoe UI", sans-serif';
+        ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(`${ic} ${ti}`, -182, -20);
+        ctx.fillStyle = '#b9afc7'; ctx.font = '600 28px "Segoe UI", sans-serif'; ctx.fillText(sb, -182, 36);
+        ctx.restore();
+      });
+
+      ctx.fillStyle = '#ff8fa3'; ctx.font = '800 38px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('NO MORE BILL DRAMA. EVER.', W / 2, 1650);
+      ctx.restore();
+
+      if (st < 0.5) {
+        ctx.fillStyle = `rgba(255,255,255,${Math.max(0, 1 - st / 0.32) * 0.85})`; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = `rgba(255,46,99,${1 - st / 0.5})`; ctx.lineWidth = 22 * (1 - st / 0.5);
+        ctx.beginPath(); ctx.arc(W / 2, H / 2, st * 2200, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+    // 5B (21.2-25s): GRAND LAUNCH FINALE
+    else {
+      const ft = st - 4.2;
+      ctx.save(); ctx.translate(W / 2, 560);
+      for (let r = 0; r < 3; r++) {
+        const p = (ft * 0.8 + r * 0.33) % 1;
+        ctx.strokeStyle = `rgba(255,46,99,${(1 - p) * 0.55})`; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(0, 0, 190 * (1 + p * 1.4), 0, Math.PI * 2); ctx.stroke();
+      }
+      const lz = easeBack(ft / 0.55) * (1 + pulse * 0.06); ctx.scale(lz, lz);
+      drawLogo(0, 0, 310, pulse);
+      ctx.restore();
+
+      const tp = easeBack((ft - 0.15) / 0.5);
+      ctx.save(); ctx.translate(W / 2, 855); ctx.scale(tp, tp);
+      ctx.fillStyle = '#fff'; ctx.font = '900 108px "Segoe UI", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.shadowColor = '#ff2e63'; ctx.shadowBlur = 35; ctx.fillText('ERBIUM', 0, 0);
+      ctx.restore();
+
+      const pp = easeBack((ft - 0.35) / 0.5);
+      ctx.save(); ctx.translate(W / 2, 1055); ctx.scale(pp, pp);
+      const bg = ctx.createLinearGradient(-430, 0, 430, 0);
+      bg.addColorStop(0, '#ff2e63'); bg.addColorStop(1, '#d90429');
+      ctx.fillStyle = bg; ctx.shadowColor = '#ff2e63'; ctx.shadowBlur = 40 + pulse * 25;
+      rr(-430, -68, 860, 136, 68); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.save(); rr(-430, -68, 860, 136, 68); ctx.clip();
+      const sx = -600 + ((ft * 680) % 1400);
+      ctx.fillStyle = 'rgba(255,255,255,0.28)';
+      ctx.beginPath(); ctx.moveTo(sx, -80); ctx.lineTo(sx + 120, -80); ctx.lineTo(sx + 40, 80); ctx.lineTo(sx - 80, 80); ctx.closePath(); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = '#fff'; ctx.font = '900 54px "Segoe UI", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('ERBIUM BETA IS LIVE! 🚀', 0, 2);
+      ctx.restore();
+
+      ctx.save(); ctx.globalAlpha = easeOut((ft - 0.55) / 0.45);
+      ctx.fillStyle = '#f8f9fa'; ctx.font = '700 50px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Manage Money. Simplify Life.', W / 2, 1245);
+
+      const lit = Math.floor(ft * 2.13) % 3;
+      ['SPLIT.', 'TRACK.', 'SETTLE.'].forEach((w, i) => {
+        ctx.fillStyle = i === lit ? '#00f5d4' : '#ff758f';
+        ctx.font = i === lit ? '900 56px "Segoe UI", sans-serif' : '800 46px "Segoe UI", sans-serif';
+        ctx.shadowColor = i === lit ? '#00f5d4' : 'transparent'; ctx.shadowBlur = i === lit ? 25 : 0;
+        ctx.fillText(w, W / 2 + (i - 1) * 290, 1365);
+      });
+      ctx.shadowBlur = 0;
+
+      ctx.fillStyle = 'rgba(255,255,255,0.08)'; rr(W / 2 - 300, 1480, 600, 96, 48); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,117,143,0.65)'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = '700 44px "Segoe UI", sans-serif'; ctx.fillText('https://erbium.info', W / 2, 1543);
+      ctx.restore();
+
+      if (ft < 0.3) { ctx.fillStyle = `rgba(255,46,99,${(1 - ft / 0.3) * 0.55})`; ctx.fillRect(0, 0, W, H); }
+    }
+  }
+}
+
+// ================= PLAYBACK & EXPORT =================
+function loop(ts) {
+  if (!playing) return;
+  if (!lastTS) lastTS = ts;
+  curT += (ts - lastTS) / 1000;
+  lastTS = ts;
+  if (curT >= DUR) { curT = DUR; render(curT); stop(); return; }
+  tickBGM(curT); tickSFX(curT); render(curT);
+  raf = requestAnimationFrame(loop);
+}
+
+function play() {
+  initAudio();
+  if (curT >= DUR) { curT = 0; fired.clear(); lastStep = -1; }
+  playing = true; lastTS = 0; playBtn.textContent = '⏸ Pause';
+  if (voAudio) { voAudio.currentTime = curT; voAudio.play().catch(() => {}); }
+  raf = requestAnimationFrame(loop);
+}
+
+function stop() {
+  playing = false; playBtn.textContent = '▶ Preview / Play';
+  if (raf) cancelAnimationFrame(raf);
+  if (voAudio) voAudio.pause();
+}
+
+playBtn.onclick = () => playing ? stop() : play();
+rstBtn.onclick = () => { stop(); curT = 0; fired.clear(); lastStep = -1; render(0); play(); };
+scrub.oninput = (e) => { stop(); curT = parseFloat(e.target.value); fired.clear(); lastStep = -1; render(curT); };
+scEls.forEach(el => el.onclick = () => { stop(); curT = parseFloat(el.dataset.t); fired.clear(); lastStep = -1; render(curT); });
+
+expBtn.onclick = () => {
+  if (exporting) return;
+  initAudio(); stop();
+  exporting = true; rec.classList.add('on'); expBtn.disabled = true;
+  expBtn.textContent = 'Recording 25s Reel + BGM...';
+  note.textContent = 'Tab khula rakhna — full 1080×1920 WebM + BGM record ho raha hai!';
+
+  const stream = new MediaStream([
+    ...canvas.captureStream(30).getVideoTracks(),
+    ...dest.stream.getAudioTracks()
+  ]);
+  const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? 'video/webm;codecs=vp9,opus' : 'video/webm';
+  const mr = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 7500000 });
+  const chunks = [];
+  mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  mr.onstop = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
+    a.download = 'erbium-bigg-boss-reel-1080x1920.webm';
+    a.click();
+    exporting = false; rec.classList.remove('on'); expBtn.disabled = false;
+    expBtn.textContent = '⬇ Export WebM (Video + Full BGM)';
+    note.textContent = 'Download complete! Ab voiceover lagao aur Instagram par daal do.';
+  };
+
+  curT = 0; fired.clear(); lastStep = -1;
+  mr.start(); play();
+  const chk = setInterval(() => {
+    if (curT >= DUR || !playing) { clearInterval(chk); if (mr.state === 'recording') mr.stop(); }
+  }, 200);
+};
+
+render(0);
+</script>
+</body>
+</html>
