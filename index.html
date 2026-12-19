@@ -38,7 +38,10 @@
     .sc:hover { background:rgba(255,46,99,.12); }
     .sc.active { background:rgba(255,46,99,.22); border-left:3px solid var(--pink); }
     .box { border-top:1px solid var(--bdr); padding-top:12px; display:flex; flex-direction:column; gap:10px; font-size:0.75rem; color:var(--muted); }
-    .box h3 { font-size:0.84rem; color:var(--txt); display:flex; justify-content:space-between; align-items:center; }
+    .box h3 { font-size:0.84rem; color:var(--txt); display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .hdr-right { display:flex; align-items:center; gap:8px; }
+    .clr-btn { padding:4px 8px; font-size:0.68rem; border-radius:6px; background:rgba(255,46,99,.14); border:1px solid rgba(255,46,99,.35); color:#ff8fa3; }
+    .clr-btn:hover { background:rgba(255,46,99,.28); color:#fff; }
     .vol-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
     .mixer { display:flex; flex-direction:column; gap:6px; max-height:245px; overflow-y:auto; padding-right:4px; }
     .mixer::-webkit-scrollbar { width:5px; }
@@ -57,7 +60,7 @@
 <body>
   <header>
     <h1>ERBIUM × BIGG BOSS — PRO REEL STUDIO</h1>
-    <p>1080×1920 Vertical • 25s • Auto-Sync ElevenLabs Mixer + Full Synth BGM</p>
+    <p id="subHead">1080×1920 Vertical • 31s • Auto-Saved Voices + Full Synth BGM</p>
   </header>
 
   <div class="studio">
@@ -71,9 +74,9 @@
         <div class="time-row">
           <span id="tOut">0.0s</span>
           <span class="tag" id="sOut">Scene 1: Announcement</span>
-          <span>25.0s</span>
+          <span id="durOut">31.0s</span>
         </div>
-        <input type="range" id="scrub" min="0" max="25" step="0.05" value="0" />
+        <input type="range" id="scrub" min="0" max="31" step="0.05" value="0" />
       </div>
 
       <div class="btns">
@@ -82,20 +85,23 @@
         <button class="export" id="expBtn">⬇ Export WebM (Video + Synced Voices + BGM)</button>
       </div>
 
-      <div class="note" id="note">Neeche apni ElevenLabs clips choose karo — silence trim &amp; timing sync sab auto ho jayega!</div>
+      <div class="note" id="note">Auto-Save ON! Ek baar voices upload karo — refresh ya future update ke baad sab khud load ho jayega.</div>
 
       <div class="scenes" id="sList">
         <div class="sc active" data-t="0"><span>Scene 1: Nomination Task</span><span>0–4s</span></div>
         <div class="sc" data-t="4"><span>Scene 2: Dinner Bill Fight</span><span>4–9s</span></div>
         <div class="sc" data-t="9"><span>Scene 3: Scout, Yung, Gullu</span><span>9–13s</span></div>
         <div class="sc" data-t="13"><span>Scene 4: Erbium + Glitch</span><span>13–17s</span></div>
-        <div class="sc" data-t="17"><span>Scene 5: Hype Beta Reveal</span><span>17–25s</span></div>
+        <div class="sc" data-t="17"><span>Scene 5: Hype Beta Reveal</span><span id="s5Range">17–31s</span></div>
       </div>
 
       <div class="box">
         <h3>
           <span>Auto-Sync Voice Mixer</span>
-          <span id="loadedCount" style="color:var(--mint);font-size:0.74rem;">0 / 11 Loaded</span>
+          <div class="hdr-right">
+            <span id="loadedCount" style="color:var(--mint);font-size:0.74rem;">0 / 11 Loaded</span>
+            <button class="clr-btn" id="clrSavedBtn" title="Delete saved voices from browser">Clear</button>
+          </div>
         </h3>
         <div class="vol-grid">
           <label>BGM Vol: <span id="volTxt">35%</span>
@@ -108,7 +114,7 @@
 
         <div class="mixer" id="mixer"></div>
 
-        <label style="margin-top:4px;">Custom Logo PNG (Optional — default built-in hai):<br>
+        <label style="margin-top:4px;">Custom Logo PNG (Auto-saves too — default built-in hai):<br>
           <input type="file" id="logoUp" accept="image/*" style="margin-top:4px;font-size:0.72rem;color:var(--muted);" />
         </label>
       </div>
@@ -118,7 +124,8 @@
 <script>
 const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');
-const W = 1080, H = 1920, DUR = 25;
+const W = 1080, H = 1920;
+let DUR = 31;
 const F = '"Montserrat", "Arial Black", system-ui, sans-serif';
 
 const playBtn = document.getElementById('playBtn');
@@ -126,7 +133,10 @@ const rstBtn = document.getElementById('rstBtn');
 const expBtn = document.getElementById('expBtn');
 const scrub = document.getElementById('scrub');
 const tOut = document.getElementById('tOut');
+const durOut = document.getElementById('durOut');
 const sOut = document.getElementById('sOut');
+const s5Range = document.getElementById('s5Range');
+const subHead = document.getElementById('subHead');
 const note = document.getElementById('note');
 const rec = document.getElementById('rec');
 const volSlider = document.getElementById('bgmVol');
@@ -134,13 +144,79 @@ const volTxt = document.getElementById('volTxt');
 const voVolSlider = document.getElementById('voVol');
 const voVolTxt = document.getElementById('voVolTxt');
 const loadedCount = document.getElementById('loadedCount');
+const clrSavedBtn = document.getElementById('clrSavedBtn');
 const mixerEl = document.getElementById('mixer');
 const scEls = document.querySelectorAll('.sc');
 
 let playing = false, exporting = false, curT = 0, lastTS = 0, raf = null;
 let customLogo = null;
 
-// Exact 11 Auto-Sync Voice Slots matching Scene Timestamps
+// Restore saved volume sliders
+const savedBgmVol = localStorage.getItem('erbium_bgmVol');
+const savedVoVol = localStorage.getItem('erbium_voVol');
+if (savedBgmVol !== null) { volSlider.value = savedBgmVol; volTxt.textContent = Math.round(savedBgmVol * 100) + '%'; }
+if (savedVoVol !== null) { voVolSlider.value = savedVoVol; voVolTxt.textContent = Math.round(savedVoVol * 100) + '%'; }
+
+function updateDurationUI(newDur) {
+  DUR = newDur;
+  scrub.max = DUR;
+  durOut.textContent = DUR.toFixed(1) + 's';
+  s5Range.textContent = `17–${Math.round(DUR)}s`;
+  subHead.textContent = `1080×1920 Vertical • ${DUR.toFixed(1)}s • Auto-Saved Voices + Full Synth BGM`;
+}
+
+// ================= INDEXEDDB PERSISTENT AUTO-SAVE =================
+const DB_NAME = 'erbium_reel_studio_db';
+const STORE = 'assets';
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function dbSet(key, value) {
+  try {
+    const db = await openDB();
+    return new Promise((res, rej) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).put(value, key);
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
+  } catch (_) {}
+}
+
+async function dbGet(key) {
+  try {
+    const db = await openDB();
+    return new Promise((res, rej) => {
+      const tx = db.transaction(STORE, 'readonly');
+      const r = tx.objectStore(STORE).get(key);
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+  } catch (_) { return null; }
+}
+
+async function dbClear() {
+  try {
+    const db = await openDB();
+    return new Promise((res, rej) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).clear();
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
+  } catch (_) {}
+}
+
+// Exact 11 Auto-Sync Voice Slots (Clip 5 = 1.00x Natural Speed, auto-fits ending!)
 const VO_SLOTS = [
   { id:'c1',  at:0.25,  max:3.60, title:'Clip 1 • Bigg Boss Voice',    hint:'0.25s • "Bigg Boss chahte hain..."' },
   { id:'c2a', at:4.05,  max:1.55, title:'Clip 2A • Contestant 1',      hint:'4.05s • "Sirf ₹100 ka khaya tha!"' },
@@ -152,10 +228,9 @@ const VO_SLOTS = [
   { id:'c4a', at:13.20, max:1.25, title:'Clip 4A • Erbium',            hint:'13.20s • "Hold my beer."' },
   { id:'c4b', at:14.55, max:1.05, title:'Clip 4B • Reaction',          hint:'14.55s • "Tu 17 ka hai saale!"' },
   { id:'c4c', at:15.70, max:1.25, title:'Clip 4C • Glitch Punch',      hint:'15.70s • "Age doesn\'t matter."' },
-  { id:'c5',  at:17.05, max:7.85, title:'Clip 5 • Scene 5 Outro',      hint:'17.05s • "Meet Erbium... erbium.info"' }
+  { id:'c5',  at:17.05, max:16.0, noSpeedup:true, title:'Clip 5 • Scene 5 Outro', hint:'17.05s • Natural 1.00x speed (auto-fits ending!)' }
 ];
 
-// Particles for Scene 5
 const pts = Array.from({ length: 48 }, (_, i) => ({
   x: (Math.sin(i * 19.7) * 0.5 + 0.5) * W,
   y: (Math.cos(i * 7.3) * 0.5 + 0.5) * H,
@@ -165,9 +240,10 @@ const pts = Array.from({ length: 48 }, (_, i) => ({
   ph: i * 0.7
 }));
 
-// ================= FULL AUDIO ENGINE (BGM + AUTO-SYNC VOICEOVER) =================
+// ================= FULL AUDIO ENGINE =================
 let ac = null, bgmGain = null, voGain = null, comp = null, dest = null, nBuf = null;
 let fired = new Set(), lastStep = -1, activeVO = [];
+const decodeCtx = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100);
 
 function initAudio() {
   if (!ac) {
@@ -198,15 +274,16 @@ function initAudio() {
 
 volSlider.oninput = () => {
   volTxt.textContent = Math.round(volSlider.value * 100) + '%';
+  localStorage.setItem('erbium_bgmVol', volSlider.value);
   if (bgmGain) bgmGain.gain.value = parseFloat(volSlider.value);
 };
 
 voVolSlider.oninput = () => {
   voVolTxt.textContent = Math.round(voVolSlider.value * 100) + '%';
+  localStorage.setItem('erbium_voVol', voVolSlider.value);
   if (voGain) voGain.gain.value = parseFloat(voVolSlider.value);
 };
 
-// Auto-trim leading/trailing ElevenLabs dead silence
 function getTrimmedBounds(buf) {
   const d = buf.getChannelData(0), sr = buf.sampleRate;
   let s = 0, e = d.length - 1;
@@ -217,7 +294,50 @@ function getTrimmedBounds(buf) {
   return { start, dur: Math.max(0.1, end - start) };
 }
 
-// Build Mixer UI Rows
+async function applyAudioToSlot(slot, arrayBuf, saveToDB = false) {
+  slot.subEl.textContent = 'Analyzing & syncing...';
+  try {
+    // Slice before decode because decodeAudioData detaches ArrayBuffer
+    const copyForDecode = arrayBuf.slice(0);
+    const decoded = await decodeCtx.decodeAudioData(copyForDecode);
+    const trim = getTrimmedBounds(decoded);
+
+    let rate = 1.0;
+    if (slot.noSpeedup) {
+      rate = 1.0;
+      const idealDur = Math.max(26, Math.min(36, Math.ceil((slot.at + trim.dur + 0.7) * 2) / 2));
+      updateDurationUI(idealDur);
+    } else {
+      rate = trim.dur > slot.max ? Math.min(1.4, trim.dur / slot.max) : 1.0;
+    }
+
+    slot.buf = decoded;
+    slot.trim = trim;
+    slot.rate = rate;
+    slot.effDur = trim.dur / rate;
+
+    if (saveToDB) {
+      await dbSet('vo_' + slot.id, arrayBuf);
+    }
+
+    slot.rowEl.classList.add('ok');
+    const speedTxt = slot.noSpeedup
+      ? ' • Natural 1.00x'
+      : (rate > 1.02 ? ` • Auto ${rate.toFixed(2)}x fit` : ' • Exact fit');
+    slot.subEl.textContent = `✓ Saved & Synced @ ${slot.at}s (${slot.effDur.toFixed(2)}s${speedTxt})`;
+    const count = VO_SLOTS.filter(x => x.buf).length;
+    loadedCount.textContent = `${count} / ${VO_SLOTS.length} Loaded`;
+    if (saveToDB) {
+      note.textContent = slot.noSpeedup
+        ? `Clip 5 saved (Natural 1.00x)! Ending auto-set to ${DUR.toFixed(1)}s.`
+        : `${slot.title} browser mein save & sync ho gayi! Refresh par bhi nahi jayegi.`;
+    }
+    render(curT);
+  } catch (err) {
+    slot.subEl.textContent = 'Audio decode error — MP3/WAV try karo.';
+  }
+}
+
 VO_SLOTS.forEach(slot => {
   const row = document.createElement('div');
   row.className = 'slot';
@@ -228,35 +348,53 @@ VO_SLOTS.forEach(slot => {
     </div>
     <label class="pick">Upload<input type="file" accept="audio/*" /></label>
   `;
-  const sub = row.querySelector('.slot-sub');
+  slot.rowEl = row;
+  slot.subEl = row.querySelector('.slot-sub');
   const inp = row.querySelector('input');
   inp.onchange = async (e) => {
     const f = e.target.files[0]; if (!f) return;
     initAudio();
-    sub.textContent = 'Analyzing & syncing...';
-    try {
-      const ab = await f.arrayBuffer();
-      const decoded = await ac.decodeAudioData(ab);
-      const trim = getTrimmedBounds(decoded);
-      // Auto-speedup slightly if clip exceeds scene slot so it never overlaps next speaker
-      const rate = trim.dur > slot.max ? Math.min(1.4, trim.dur / slot.max) : 1.0;
-      slot.buf = decoded;
-      slot.trim = trim;
-      slot.rate = rate;
-      slot.effDur = trim.dur / rate;
-
-      row.classList.add('ok');
-      const speedTxt = rate > 1.02 ? ` • Auto ${rate.toFixed(2)}x fit` : ' • Exact fit';
-      sub.textContent = `✓ Synced @ ${slot.at}s (${slot.effDur.toFixed(2)}s${speedTxt})`;
-      const count = VO_SLOTS.filter(x => x.buf).length;
-      loadedCount.textContent = `${count} / ${VO_SLOTS.length} Loaded`;
-      note.textContent = `${slot.title} auto-synced! Preview dabao ya baaki clips daalo.`;
-    } catch (err) {
-      sub.textContent = 'Audio decode error — MP3/WAV try karo.';
-    }
+    const ab = await f.arrayBuffer();
+    await applyAudioToSlot(slot, ab, true);
   };
   mixerEl.appendChild(row);
 });
+
+// Auto-Restore all saved voices & logo from IndexedDB on page load
+async function restoreSavedAssets() {
+  let restored = 0;
+  for (const slot of VO_SLOTS) {
+    const ab = await dbGet('vo_' + slot.id);
+    if (ab && ab.byteLength) {
+      await applyAudioToSlot(slot, ab, false);
+      restored++;
+    }
+  }
+  const logoBlob = await dbGet('custom_logo');
+  if (logoBlob) {
+    const img = new Image();
+    img.onload = () => { customLogo = img; render(curT); };
+    img.src = URL.createObjectURL(logoBlob);
+  }
+  if (restored > 0) {
+    note.textContent = `✓ ${restored} saved voice clips automatically restored! Direct Play ya Export karo.`;
+  }
+}
+
+clrSavedBtn.onclick = async () => {
+  stop();
+  await dbClear();
+  customLogo = null;
+  updateDurationUI(31);
+  VO_SLOTS.forEach(s => {
+    s.buf = null; s.trim = null; s.rate = 1; s.effDur = 0;
+    s.rowEl.classList.remove('ok');
+    s.subEl.textContent = s.hint;
+  });
+  loadedCount.textContent = `0 / ${VO_SLOTS.length} Loaded`;
+  note.textContent = 'Saari saved clips clear ho gayi.';
+  render(curT);
+};
 
 function playVOClip(slot, offsetSec = 0) {
   if (!ac || !slot.buf) return;
@@ -341,6 +479,10 @@ function noiseBurst(d = 0.45, v = 0.35) {
   s.connect(f); f.connect(g); g.connect(bgmGain); s.start(t); s.stop(t + d);
 }
 
+function getFinaleTime() {
+  return 17 + (DUR - 17) * 0.54;
+}
+
 function tickBGM(t) {
   if (t >= 13.0 && t < 15.6) return;
   const stepDur = 60 / 128 / 2;
@@ -374,7 +516,7 @@ function tickBGM(t) {
     kick(0.65, 150, 42, 0.14);
     snare(0.28 + p * 0.25);
     sweep(220 + p * 950, 320 + p * 1200, 0.14, 'sawtooth', 0.18);
-  } else if (t >= 17.0 && t < 24.85) {
+  } else if (t >= 17.0 && t < DUR - 0.15) {
     const s = Math.floor((t - 17.0) / stepDur);
     const b = s % 8, bar = Math.floor(s / 8) % 4;
     const bass = [73.42, 58.27, 87.31, 65.41];
@@ -407,17 +549,18 @@ function tickSFX(t) {
     ['s4boom', 14.5, () => { kick(1.0, 165, 28, 0.55); sweep(700, 180, 0.22, 'sawtooth', 0.24); }],
     ['s4gl', 15.6, () => { noiseBurst(0.65, 0.42); kick(0.95, 175, 30, 0.45); }],
     ['s5drop', 17.0, () => { kick(1.0, 195, 30, 0.6); noiseBurst(0.22, 0.3); synth(587.33, 0.8, 'sawtooth', 0.22, 4600); }],
-    ['s5fin', 21.2, () => { kick(1.0, 185, 30, 0.65); synth(440, 1.2, 'triangle', 0.24, 4800); synth(659.25, 1.2, 'sine', 0.2, 4800); }]
+    ['s5fin', getFinaleTime(), () => { kick(1.0, 185, 30, 0.65); synth(440, 1.2, 'triangle', 0.24, 4800); synth(659.25, 1.2, 'sine', 0.2, 4800); }]
   ];
   for (const [id, at, fn] of cues) {
     if (t >= at && !fired.has(id)) { fired.add(id); fn(); }
   }
 }
 
-document.getElementById('logoUp').onchange = (e) => {
+document.getElementById('logoUp').onchange = async (e) => {
   const f = e.target.files[0]; if (!f) return;
+  await dbSet('custom_logo', f);
   const img = new Image();
-  img.onload = () => { customLogo = img; note.textContent = 'Custom PNG logo applied!'; render(curT); };
+  img.onload = () => { customLogo = img; note.textContent = 'Custom PNG logo saved & applied!'; render(curT); };
   img.src = URL.createObjectURL(f);
 };
 
@@ -630,13 +773,13 @@ function drawScene5BG(st, pulse) {
   ctx.globalAlpha = 1;
 }
 
-// ================= MAIN RENDER (25 SECONDS) =================
+// ================= MAIN RENDER =================
 function render(t) {
   ctx.clearRect(0, 0, W, H);
   ctx.fillStyle = '#060309'; ctx.fillRect(0, 0, W, H);
   tOut.textContent = t.toFixed(1) + 's';
   scrub.value = t;
-  const ranges = [[0,4],[4,9],[9,13],[13,17],[17,25.1]];
+  const ranges = [[0,4],[4,9],[9,13],[13,17],[17,DUR + 0.2]];
   scEls.forEach((el, i) => el.classList.toggle('active', t >= ranges[i][0] && t < ranges[i][1]));
 
   if (t < 4) {
@@ -789,45 +932,48 @@ function render(t) {
     }
   } else {
     sOut.textContent = 'Scene 5: Hype Beta Reveal';
-    const st = t - 17, pulse = Math.pow(1 - ((st * (128 / 60)) % 1), 3);
+    const st = t - 17;
+    const s5Dur = DUR - 17;
+    const splitT = s5Dur * 0.54;
+    const pulse = Math.pow(1 - ((st * (128 / 60)) % 1), 3);
     drawScene5BG(st, pulse);
 
-    if (st < 4.2) {
-      const ex = st > 3.75 ? easeOut((st - 3.75) / 0.45) : 0;
+    if (st < splitT) {
+      const ex = st > (splitT - 0.5) ? easeOut((st - (splitT - 0.5)) / 0.5) : 0;
       ctx.save(); ctx.globalAlpha = 1 - ex;
       ctx.translate(W / 2, H / 2); ctx.scale(1 + ex * 0.25, 1 + ex * 0.25); ctx.translate(-W / 2, -H / 2);
 
-      const he = easeBack(st / 0.55);
+      const he = easeBack(st / 0.6);
       ctx.save(); ctx.translate(W / 2, 195); ctx.scale(he, he);
       drawLogo(-195, 0, 112, pulse);
       ctx.fillStyle = '#fff'; ctx.font = `900 84px ${F}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       ctx.fillText('ERBIUM', -105, 5); ctx.restore();
 
-      const cp = easeBack((st - 0.15) / 0.55);
+      const cp = easeBack((st - 0.2) / 0.6);
       ctx.save(); ctx.translate(W / 2, 645); ctx.scale(cp * (1 + pulse * 0.025), cp * (1 + pulse * 0.025));
       ctx.fillStyle = 'rgba(24,12,36,0.9)'; rr(-430, -290, 860, 580, 44); ctx.fill();
       ctx.strokeStyle = 'rgba(255,46,99,0.8)'; ctx.lineWidth = 4; ctx.shadowColor = '#ff2e63'; ctx.shadowBlur = 35; ctx.stroke(); ctx.shadowBlur = 0;
 
       ctx.fillStyle = '#ff758f'; ctx.font = `800 28px ${F}`; ctx.textAlign = 'left'; ctx.fillText('HOUSE DINNER • AUTO-SPLIT', -370, -215);
-      const done = st > 1.05;
+      const done = st > 1.35;
       ctx.fillStyle = done ? 'rgba(0,245,212,.2)' : 'rgba(255,46,99,.25)'; rr(140, -246, 235, 56, 28); ctx.fill();
       ctx.fillStyle = done ? '#00f5d4' : '#ff4d79'; ctx.font = `800 26px ${F}`; ctx.textAlign = 'center';
       ctx.fillText(done ? '✓ SETTLED' : 'SPLITTING...', 257, -216);
 
-      const amt = Math.round(3450 * easeOut(st / 1.05));
+      const amt = Math.round(3450 * easeOut(st / 1.35));
       ctx.fillStyle = '#fff'; ctx.font = `900 100px ${F}`; ctx.textAlign = 'left'; ctx.fillText(`₹${amt.toLocaleString('en-IN')}`, -370, -88);
       ctx.fillStyle = '#00f5d4'; ctx.font = `700 32px ${F}`;
       ctx.fillText(done ? '₹862.50 per member • Zero drama' : 'Calculating exact shares...', -370, -8);
 
       ['Scout ✓', 'Yung ✓', 'Gullu ✓', 'You ✓'].forEach((m, i) => {
-        const mp = easeBack((st - 0.45 - i * 0.14) / 0.35);
+        const mp = easeBack((st - 0.6 - i * 0.18) / 0.4);
         ctx.save(); ctx.translate(-285 + i * 190, 82); ctx.scale(mp, mp);
         ctx.fillStyle = 'rgba(255,255,255,0.09)'; rr(-85, -32, 170, 64, 20); ctx.fill();
         ctx.fillStyle = '#fff'; ctx.font = `700 26px ${F}`; ctx.textAlign = 'center'; ctx.fillText(m, 0, 2); ctx.restore();
       });
 
       [0.45, 0.72, 0.58, 0.94, 0.65, 0.85, 0.52].forEach((v, i) => {
-        const bh = 110 * v * easeOut((st - 0.3 - i * 0.08) / 0.45);
+        const bh = 110 * v * easeOut((st - 0.4 - i * 0.1) / 0.55);
         const bx = -355 + i * 105, by = 248 - bh;
         const bg = ctx.createLinearGradient(0, by, 0, 248);
         bg.addColorStop(0, '#ff2e63'); bg.addColorStop(1, '#7209b7');
@@ -836,13 +982,13 @@ function render(t) {
       ctx.restore();
 
       const feats = [
-        ['⚡', 'Split Bills', 'Instant group math', 0.7, '#ff2e63'],
-        ['📊', 'Track Spending', 'Every rupee logged', 1.3, '#00f5d4'],
-        ['🎯', 'Manage Budgets', 'Smart monthly caps', 1.9, '#fee440'],
-        ['💰', 'Track Savings', 'Hit goals faster', 2.5, '#ff758f']
+        ['⚡', 'Split Bills', 'Instant group math', splitT * 0.14, '#ff2e63'],
+        ['📊', 'Track Spending', 'Every rupee logged', splitT * 0.30, '#00f5d4'],
+        ['🎯', 'Manage Budgets', 'Smart monthly caps', splitT * 0.46, '#fee440'],
+        ['💰', 'Track Savings', 'Hit goals faster', splitT * 0.62, '#ff758f']
       ];
       feats.forEach(([ic, ti, sb, dl, cl], i) => {
-        const pop = easeBack((st - dl) / 0.42); if (pop <= 0.01) return;
+        const pop = easeBack((st - dl) / 0.48); if (pop <= 0.01) return;
         ctx.save(); ctx.translate(i % 2 ? 775 : 305, 1140 + Math.floor(i / 2) * 235); ctx.scale(pop, pop);
         ctx.fillStyle = 'rgba(24,14,34,0.92)'; rr(-215, -92, 430, 184, 32); ctx.fill();
         ctx.strokeStyle = cl; ctx.lineWidth = 4; ctx.shadowColor = cl; ctx.shadowBlur = 22 * pulse; ctx.stroke(); ctx.shadowBlur = 0;
@@ -850,8 +996,11 @@ function render(t) {
         ctx.fillStyle = '#b9afc7'; ctx.font = `700 25px ${F}`; ctx.fillText(sb, -184, 36); ctx.restore();
       });
 
+      ctx.save();
+      ctx.globalAlpha = easeOut((st - splitT * 0.72) / 0.5);
       ctx.fillStyle = '#ff8fa3'; ctx.font = `800 36px ${F}`; ctx.textAlign = 'center';
       ctx.fillText('NO MORE BILL DRAMA. EVER.', W / 2, 1655);
+      ctx.restore();
       ctx.restore();
 
       if (st < 0.5) {
@@ -860,34 +1009,34 @@ function render(t) {
         ctx.beginPath(); ctx.arc(W / 2, H / 2, st * 2200, 0, Math.PI * 2); ctx.stroke();
       }
     } else {
-      const ft = st - 4.2;
+      const ft = st - splitT;
       ctx.save(); ctx.translate(W / 2, 560);
       for (let r = 0; r < 3; r++) {
-        const p = (ft * 0.8 + r * 0.33) % 1;
+        const p = (ft * 0.72 + r * 0.33) % 1;
         ctx.strokeStyle = `rgba(255,46,99,${(1 - p) * 0.55})`; ctx.lineWidth = 5;
         ctx.beginPath(); ctx.arc(0, 0, 190 * (1 + p * 1.4), 0, Math.PI * 2); ctx.stroke();
       }
-      const lz = easeBack(ft / 0.55) * (1 + pulse * 0.06); ctx.scale(lz, lz);
+      const lz = easeBack(ft / 0.6) * (1 + pulse * 0.06); ctx.scale(lz, lz);
       drawLogo(0, 0, 310, pulse); ctx.restore();
 
-      const tp = easeBack((ft - 0.15) / 0.5);
+      const tp = easeBack((ft - 0.18) / 0.55);
       ctx.save(); ctx.translate(W / 2, 855); ctx.scale(tp, tp);
       ctx.fillStyle = '#fff'; ctx.font = `900 108px ${F}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.shadowColor = '#ff2e63'; ctx.shadowBlur = 35; ctx.fillText('ERBIUM', 0, 0); ctx.restore();
 
-      const pp = easeBack((ft - 0.35) / 0.5);
+      const pp = easeBack((ft - 0.4) / 0.55);
       ctx.save(); ctx.translate(W / 2, 1055); ctx.scale(pp, pp);
       const bg = ctx.createLinearGradient(-440, 0, 440, 0); bg.addColorStop(0, '#ff2e63'); bg.addColorStop(1, '#d90429');
       ctx.fillStyle = bg; ctx.shadowColor = '#ff2e63'; ctx.shadowBlur = 40 + pulse * 25;
       rr(-440, -68, 880, 136, 68); ctx.fill(); ctx.shadowBlur = 0;
       ctx.save(); rr(-440, -68, 880, 136, 68); ctx.clip();
-      const sx = -600 + ((ft * 680) % 1400); ctx.fillStyle = 'rgba(255,255,255,0.28)';
+      const sx = -600 + ((ft * 620) % 1400); ctx.fillStyle = 'rgba(255,255,255,0.28)';
       ctx.beginPath(); ctx.moveTo(sx, -80); ctx.lineTo(sx + 120, -80); ctx.lineTo(sx + 40, 80); ctx.lineTo(sx - 80, 80); ctx.closePath(); ctx.fill();
       ctx.restore();
       ctx.fillStyle = '#fff'; ctx.font = `900 48px ${F}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText('ERBIUM BETA IS LIVE! 🚀', 0, 2); ctx.restore();
 
-      ctx.save(); ctx.globalAlpha = easeOut((ft - 0.55) / 0.45);
+      ctx.save(); ctx.globalAlpha = easeOut((ft - 0.65) / 0.5);
       ctx.fillStyle = '#f8f9fa'; ctx.font = `700 46px ${F}`; ctx.textAlign = 'center'; ctx.fillText('Manage Money. Simplify Life.', W / 2, 1245);
       const lit = Math.floor(ft * 2.13) % 3;
       ['SPLIT.', 'TRACK.', 'SETTLE.'].forEach((w, i) => {
@@ -924,7 +1073,6 @@ function play() {
   stopAllVO();
   if (curT >= DUR) { curT = 0; fired.clear(); lastStep = -1; }
 
-  // If starting mid-timeline, mark past clips fired & resume any active clip cleanly
   VO_SLOTS.forEach(slot => {
     const key = 'vo_' + slot.id;
     if (curT > slot.at + 0.05) {
@@ -954,8 +1102,8 @@ expBtn.onclick = () => {
   if (exporting) return;
   initAudio(); stop();
   exporting = true; rec.classList.add('on'); expBtn.disabled = true;
-  expBtn.textContent = 'Recording 25s Final Reel...';
-  note.textContent = 'Tab khula rakhna — full 1080×1920 video + BGM + saari synced voices record ho rahi hain!';
+  expBtn.textContent = `Recording ${DUR.toFixed(1)}s Final Reel...`;
+  note.textContent = `Tab khula rakhna — full ${DUR.toFixed(1)}s 1080×1920 video + BGM + synced voices record ho rahi hain!`;
 
   const stream = new MediaStream([
     ...canvas.captureStream(30).getVideoTracks(),
@@ -986,6 +1134,7 @@ if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => render(curT));
 }
 render(0);
+restoreSavedAssets();
 </script>
 </body>
 </html>
